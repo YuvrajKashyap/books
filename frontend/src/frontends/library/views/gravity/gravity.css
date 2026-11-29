@@ -1847,3 +1847,10 @@ html:has(.fx-gravity.is-reading) {
     padding: 6px 18px 8px;
   }
 }
+
+/* Keep the complete printed label inside every binding thickness. */
+.fx-gravity .gw-spine img,
+.fx-gravity .gj-spine img,
+.fx-gravity .gs-shelf.is-spine img {
+  object-fit: contain;
+}

@@ -2067,3 +2067,10 @@ html:has(.fx-rotunda) body {
   left: var(--rail);
   top: var(--top);
 }
+
+/* Keep the complete printed label inside every binding thickness. */
+.fx-rotunda .face.spine img,
+.fx-rotunda .rf.spine img,
+.fx-rotunda .flat-bay.spines img {
+  object-fit: contain;
+}

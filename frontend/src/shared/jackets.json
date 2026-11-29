@@ -627,14 +627,23 @@
     "small": "/shelf-covers/fbfca586eda7c84a.webp",
     "spine": "/bindings/7d3dd295ad0d44d1.webp"
   },
-  "Epictetus|Epictetus": {
-    "cloth": "#979386",
-    "depth": 35,
-    "file": "/jackets/29d5b1126c794ea8.webp",
-    "heightScale": 1.07,
-    "small": "/shelf-covers/5a8283def7f86b0c.webp",
-    "source": "https://openlibrary.org/works/OL10411274W",
-    "spine": "/bindings/e3a0a65fdb451c92.webp"
+  "Epictetus, Volume I: Discourses, Books 1–2|Epictetus": {
+    "cloth": "#263b31",
+    "custom": true,
+    "depth": 23,
+    "file": "/jackets/5b4b9cb53c031be9.webp",
+    "heightScale": 1,
+    "small": "/shelf-covers/5b4b9cb53c031be9.webp",
+    "spine": "/bindings/939e582349b45d0d.webp"
+  },
+  "Epictetus, Volume II: Discourses, Books 3–4, Fragments, Encheiridion|Epictetus": {
+    "cloth": "#31453c",
+    "custom": true,
+    "depth": 30,
+    "file": "/jackets/6fa856e04ef139ef.webp",
+    "heightScale": 1,
+    "small": "/shelf-covers/6fa856e04ef139ef.webp",
+    "spine": "/bindings/f001b5ac3ec23d96.webp"
   },
   "Exceptional|Daniel Cable": {
     "cloth": "#56aab6",
@@ -1213,6 +1222,15 @@
     "source": "https://openlibrary.org/works/OL20573084W",
     "spine": "/bindings/882bbfdc91b75327.webp"
   },
+  "Only the Paranoid Survive|Andrew S. Grove": {
+    "cloth": "#572c2c",
+    "custom": true,
+    "depth": 34,
+    "file": "/jackets/f9cc3e90476314b7.webp",
+    "heightScale": 1,
+    "small": "/shelf-covers/f9cc3e90476314b7.webp",
+    "spine": "/bindings/6a87439d06c821e1.webp"
+  },
   "Open|Andre Agassi": {
     "cloth": "#52402d",
     "depth": 20,
@@ -1724,6 +1742,15 @@
     "source": "https://openlibrary.org/works/OL1968364W",
     "spine": "/bindings/f7b79a563a377b75.webp"
   },
+  "The Autobiography of Benjamin Franklin|Benjamin Franklin": {
+    "cloth": "#1c3541",
+    "custom": true,
+    "depth": 21,
+    "file": "/jackets/8e6dd1135f1a113e.webp",
+    "heightScale": 1,
+    "small": "/shelf-covers/8e6dd1135f1a113e.webp",
+    "spine": "/bindings/6b55f4f0b537661b.webp"
+  },
   "The Bezos Letters|Steve Anderson": {
     "cloth": "#262122",
     "depth": 22,
@@ -2192,6 +2219,15 @@
     "small": "/shelf-covers/5810817280c9fdd9.webp",
     "source": "https://openlibrary.org/works/OL20168722W",
     "spine": "/bindings/202c7e1bb502a2cd.webp"
+  },
+  "The Way to Wealth|Benjamin Franklin": {
+    "cloth": "#3d271f",
+    "custom": true,
+    "depth": 29,
+    "file": "/jackets/5aaa94b89d93a139.webp",
+    "heightScale": 1,
+    "small": "/shelf-covers/5aaa94b89d93a139.webp",
+    "spine": "/bindings/a955e22cec2582a8.webp"
   },
   "The Winner Effect|Ian Robertson": {
     "cloth": "#d1cfc2",

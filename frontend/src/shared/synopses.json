@@ -356,11 +356,17 @@
     "author": "The catalogue credits Frank Hanna, a businessman and philanthropist who wrote What Your Money Means. David York and Andrew Howell wrote Entrusted: Building a Legacy That Lasts.",
     "source": "https://www.davidryork.com/entrusted"
   },
-  "Epictetus|Epictetus": {
+  "Epictetus, Volume I: Discourses, Books 1–2|Epictetus": {
     "id": "0e27a02bb6179a34355f11a1bef9cbc4",
-    "brief": "Epictetus asks where a person's freedom begins when circumstances refuse to cooperate.",
-    "synopsis": "His teaching distinguishes what we can decide from what happens to us. A reputation, an illness or somebody else's anger offers a test of that distinction. This entry does not specify a particular collection.",
-    "author": "Epictetus lived under slavery before teaching philosophy in the Roman world. His student Arrian recorded his teaching, which survives in the Discourses and a shorter handbook."
+    "brief": "Arrian records a teacher questioning his students about what lies within their control.",
+    "synopsis": "The first two books of the Discourses move between classroom arguments and everyday tests of judgment, fear, and freedom.",
+    "author": "Arrian studied under Epictetus and preserved these conversations as a record of his teaching."
+  },
+  "Epictetus, Volume II: Discourses, Books 3–4, Fragments, Encheiridion|Epictetus": {
+    "id": "75aa1939c9fb4cfdc2dcd2e7e43b5fa6",
+    "brief": "The later Discourses sit alongside fragments and a compact handbook of Stoic practice.",
+    "synopsis": "Books three and four return to training, freedom and the uses of judgment. The Encheiridion distills the teaching into short instructions for daily life.",
+    "author": "Arrian preserved the lectures of Epictetus and compiled the handbook from his teachings."
   },
   "Exceptional|Daniel Cable": {
     "id": "6d156805db70127843ad7f3d247c21c7",
@@ -677,6 +683,13 @@
     "synopsis": "He works backward from the offer to the questions a presentation needs to answer. Timing, examples and the transition to a purchase all get attention.",
     "author": "Jason Fladlien built a business selling and teaching through webinars. He wrote for presenters who have to hold an audience long enough to explain an unfamiliar offer."
   },
+  "Only the Paranoid Survive|Andrew S. Grove": {
+    "id": "ac20643d4b57cbdd514a5a3e8d64c272",
+    "brief": "How does a business recognize the moment its old assumptions stop working?",
+    "synopsis": "Grove uses Intel’s experience to examine strategic inflection points and the difficult decisions managers face when technology or competition changes.",
+    "author": "Grove drew these lessons from his years leading Intel.",
+    "source": "https://www.penguinrandomhouse.com/books/72469/only-the-paranoid-survive-by-andrew-grove/"
+  },
   "Open|Andre Agassi": {
     "id": "3a1c6a53de15ca5212a9336a49336132",
     "brief": "Andre Agassi could hit a tennis ball for hours before he was old enough to choose the game.",
@@ -965,6 +978,13 @@
     "synopsis": "He arranges episodes around recurring roles and tactics, with examples drawn from politics as well as romance. His interest lies in how one person can shape another's perception over time.",
     "author": "Robert Greene had previously used court histories to write about power. He returned to several of the same kinds of sources to study influence in more intimate settings."
   },
+  "The Autobiography of Benjamin Franklin|Benjamin Franklin": {
+    "id": "a7d7f32e1045ab4ce08bea73979bce00",
+    "brief": "Franklin looks back on how a printer’s apprentice built a life in Philadelphia.",
+    "synopsis": "The memoir follows his trade, experiments in self-discipline, and civic projects. Franklin wrote it in installments and left the account unfinished.",
+    "author": "Franklin began the memoir as a letter to his son William.",
+    "source": "https://guides.loc.gov/finding-benjamin-franklin/autobiography"
+  },
   "The Bezos Letters|Steve Anderson": {
     "id": "d8da4f8aa3aff55cda2b0ae793f71ef6",
     "brief": "Anderson reads Amazon's shareholder letters as a record of how the company approached growth.",
@@ -1218,6 +1238,13 @@
     "brief": "Belfort sets out the sales script and delivery techniques he calls the Straight Line.",
     "synopsis": "The book follows a call from the opening seconds through objections and a request for commitment. Belfort gives particular weight to the salesperson's voice and the listener's confidence.",
     "author": "Jordan Belfort ran Stratton Oakmont and was convicted of securities fraud. He later taught sales, a relevant piece of context for a book on the persuasive methods he used."
+  },
+  "The Way to Wealth|Benjamin Franklin": {
+    "id": "eb57e8382a3cec81cbe1332618a424a7",
+    "brief": "At an auction, Father Abraham advises his listeners on work, spending, and debt.",
+    "synopsis": "Franklin brings sayings from Poor Richard together in a speech about thrift. The crowd listens appreciatively before the bidding begins.",
+    "author": "Franklin wrote the piece as a preface to the 1758 almanac.",
+    "source": "https://www.loc.gov/exhibits/franklin/franklin-printer.html"
   },
   "The Winner Effect|Ian Robertson": {
     "id": "48eab7c4e00d4e0aee6313d044d9d493",

@@ -1301,7 +1301,7 @@ html:has(.fx-rooms) body {
 .fx-rooms .vol-spine img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .fx-rooms .vol-spine span {
   writing-mode: vertical-rl;
@@ -1561,7 +1561,7 @@ html:has(.fx-rooms) body {
 .fx-rooms .sp-face img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .fx-rooms .sp-face::after {
   content: "";
