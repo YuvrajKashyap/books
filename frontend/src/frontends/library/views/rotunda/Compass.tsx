@@ -67,7 +67,7 @@ export const Compass = memo(function Compass({
           className="disc"
           style={{ width: size, height: size, marginLeft: -size / 2 }}
           onDoubleClick={onNorth}
-          title="Double-click to return to north"
+          title="Return to north: double-click or press Home"
         >
           <div className="rose" ref={roseRef}>
             <svg viewBox="-500 -500 1000 1000" aria-hidden="true">

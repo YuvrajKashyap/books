@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   canonicalShelfParams,
+  hasPublicShelfParams,
   readView,
 } from "../frontend/src/frontends/library/views.ts";
 
@@ -39,4 +40,9 @@ test("old shared book and category links open the current reader and filter", ()
   assert.equal(canonicalShelfParams(current).toString(), current.toString());
   old.set("book", "newer");
   assert.equal(canonicalShelfParams(old).get("book"), "newer");
+});
+
+test("a book-only address selects the public shelf even for a returning owner", () => {
+  assert.equal(hasPublicShelfParams(new URLSearchParams("book=volume")), true);
+  assert.equal(hasPublicShelfParams(new URLSearchParams()), false);
 });

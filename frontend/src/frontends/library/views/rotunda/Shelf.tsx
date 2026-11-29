@@ -103,6 +103,7 @@ const BookSlot = memo(function BookSlot({
         (match ? " match" : "") +
         (out ? " out" : "")
       }
+      inert={sunk}
       ref={(el) => register(book.id, el)}
       style={
         {
@@ -205,6 +206,7 @@ const BookSlot = memo(function BookSlot({
         type="button"
         className="hit"
         data-book={book.id}
+        data-search-match={match || undefined}
         tabIndex={tab ? 0 : -1}
         aria-label={`${art.title} by ${book.author}. Open.`}
         style={{

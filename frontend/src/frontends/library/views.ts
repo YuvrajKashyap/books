@@ -66,3 +66,9 @@ export function canonicalShelfParams(params: URLSearchParams) {
   }
   return next;
 }
+
+export function hasPublicShelfParams(params: URLSearchParams) {
+  return ["book", "pick", "view", "category", "focus", "q"].some((key) =>
+    params.has(key),
+  );
+}

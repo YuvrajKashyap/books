@@ -403,6 +403,8 @@ export const Bookcase = memo(function Bookcase({
                     <button
                       type="button"
                       className="bk-hit"
+                      inert={dim}
+                      data-search-match={matchIds && !dim ? true : undefined}
                       aria-label={art.title + " by " + book.author}
                       onPointerDown={(e) => {
                         lastPointer.current = e.pointerType;

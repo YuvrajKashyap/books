@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, useLocation } from "react-router-dom";
+import { hasPublicShelfParams } from "./frontends/library/views";
 import { ACTIVE, frontends, type Frontend } from "./frontends/registry";
 import { reloadOnStale } from "./shared/reloadOnStale";
 import { sessionMayExist } from "./shared/session";
@@ -38,9 +39,7 @@ function Site({ frontend }: { frontend: Frontend }) {
     pathname === "/shelf" ||
     (pathname === "/" &&
       (preview ||
-        ["pick", "view", "category", "focus", "q"].some((key) =>
-          params.has(key),
-        ) ||
+        hasPublicShelfParams(params) ||
         !sessionMayExist()))
   )
     return <Main />;

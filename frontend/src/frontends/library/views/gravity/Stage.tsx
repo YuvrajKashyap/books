@@ -792,7 +792,7 @@ export function Stage(props: Props) {
         ref={worldRef}
         className="gw-world"
         role="group"
-        aria-label="Books on the shelves"
+        aria-label={searching ? "Search results" : "Books on the shelves"}
       >
         {mounted.map((slot, k) => {
           let delay = delays.current.get(slot.id);

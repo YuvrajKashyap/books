@@ -1874,7 +1874,7 @@ html:has(.fx-lamplit.is-reading) {
     height: 50px;
   }
   .fx-lamplit .pediment {
-    padding-top: calc(33vh + var(--bar));
+    padding-top: calc(clamp(156px, 24svh, 214px) + var(--bar));
     padding-bottom: 4.5vh;
   }
   .fx-lamplit .name,

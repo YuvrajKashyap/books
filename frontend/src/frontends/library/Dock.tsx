@@ -91,6 +91,14 @@ export function focusShelfSearch() {
   window.dispatchEvent(new Event(SEARCH_EVENT));
 }
 
+function focusSearchMatch(input: HTMLInputElement) {
+  const match = input.value.trim()
+    ? document.querySelector<HTMLButtonElement>("[data-search-match]")
+    : null;
+  if (match) match.focus();
+  else input.blur();
+}
+
 function useMedia(query: string) {
   const [on, setOn] = useState(() => matchMedia(query).matches);
   useEffect(() => {
@@ -314,6 +322,7 @@ function Deck({
                 type="button"
                 aria-pressed={v.slug === c.view}
                 title={v.hint}
+                aria-label={v.name}
                 onClick={() => c.setView(v.slug)}
               >
                 <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
@@ -336,7 +345,11 @@ function Deck({
             spellCheck={false}
             onChange={(e) => c.setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") input.current?.blur();
+              if (e.key === "Enter") {
+                e.preventDefault();
+                e.stopPropagation();
+                focusSearchMatch(e.currentTarget);
+              }
               if (e.key === "Escape" && c.typed) {
                 e.stopPropagation();
                 c.setQuery("");
@@ -613,7 +626,8 @@ function TopBar({
                   aria-label={v.name}
                   onClick={() => c.setView(v.slug)}
                 >
-                  <Icon size={17} strokeWidth={1.5} aria-hidden="true" />
+                  <Icon size={15} strokeWidth={1.5} aria-hidden="true" />
+                  <span>{v.name}</span>
                 </button>
               );
             })}
@@ -631,7 +645,11 @@ function TopBar({
               spellCheck={false}
               onChange={(e) => c.setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") input.current?.blur();
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  focusSearchMatch(e.currentTarget);
+                }
               }}
             />
             {c.typed ? (

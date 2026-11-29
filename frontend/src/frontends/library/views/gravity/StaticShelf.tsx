@@ -95,7 +95,10 @@ export function StaticShelf({
 }: Props) {
   const spines = layout === "spines";
   return (
-    <ol className={"gs-shelf" + (spines ? " is-spine" : "")}>
+    <ol
+      aria-label={searching ? "Search results" : "Books on the shelves"}
+      className={"gs-shelf" + (spines ? " is-spine" : "")}
+    >
       {slots.map((slot) => {
         const { art, book, id } = slot;
         const h = Math.round(BOOK_H * art.heightScale);
@@ -104,6 +107,7 @@ export function StaticShelf({
         return (
           <li
             key={id}
+            inert={searching && !slot.match}
             className={
               (searching && !slot.match ? "is-muted" : "") +
               (awayId === id ? " is-away" : "")
@@ -112,6 +116,7 @@ export function StaticShelf({
             <button
               type="button"
               data-book={id}
+              data-search-match={searching && slot.match ? true : undefined}
               aria-label={`${art.title} by ${book.author}`}
               title={`${art.title} · ${book.author}`}
               style={

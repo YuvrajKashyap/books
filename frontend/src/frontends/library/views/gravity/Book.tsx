@@ -84,6 +84,7 @@ export const ShelfBook = memo(function ShelfBook({
       }
       style={style}
       data-book={id}
+      inert={dim}
       onClick={(e) => {
         const hit = e.currentTarget.querySelector(".gw-hit");
         handlers.open(id, (hit ?? e.currentTarget).getBoundingClientRect());
@@ -146,6 +147,7 @@ export const ShelfBook = memo(function ShelfBook({
             <button
               type="button"
               className="gw-hit"
+              data-search-match={searching && slot.match ? true : undefined}
               aria-label={`${art.title} by ${book.author}`}
               onFocus={() => {
                 setFocus(true);

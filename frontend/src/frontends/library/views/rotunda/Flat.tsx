@@ -39,6 +39,8 @@ export function Flat({
                   layout === "spines" ? art.spine : (art.small ?? art.front);
                 return (
                   <button
+                    inert={!!matches && !matches.has(book.id)}
+                    data-search-match={matches?.has(book.id) || undefined}
                     key={book.id}
                     type="button"
                     data-book={book.id}
