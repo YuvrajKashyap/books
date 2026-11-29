@@ -57,6 +57,7 @@ function useViewport(lite: boolean) {
     h: window.innerHeight,
     rail: navRoom("--fx-rail-w"),
     top: navRoom("--fx-top-h"),
+    foot: navRoom("--fx-dock-h"),
   });
   const [size, setSize] = useState(read);
   useEffect(() => {
@@ -67,7 +68,8 @@ function useViewport(lite: boolean) {
         return next.w === cur.w &&
           next.h === cur.h &&
           next.rail === cur.rail &&
-          next.top === cur.top
+          next.top === cur.top &&
+          next.foot === cur.foot
           ? cur
           : next;
       });
@@ -110,7 +112,7 @@ export default function GravityWell() {
   const gl = !reduced && !glFailed;
   const size = useViewport(lite);
   const view = useMemo(() => {
-    const v = viewFor(size.w, size.h, size.rail);
+    const v = viewFor(size.w, size.h, size.rail, size.foot);
     return {
       w: size.w,
       h: size.h,
@@ -121,7 +123,7 @@ export default function GravityWell() {
       top: size.top,
       cols: v.cols,
     };
-  }, [size.w, size.h, size.rail, size.top]);
+  }, [size.w, size.h, size.rail, size.top, size.foot]);
 
   // ---- the view, kept in the address ----
   const q = params.get("q") ?? "";
