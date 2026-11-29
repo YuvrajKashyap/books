@@ -127,6 +127,16 @@ export function pack(
   return { rows, shelfH, bookH, boardH, pad, width };
 }
 
+// A side jacket can be revealed between lamp frames on pointer or focus.
+function copySpineLight(el: HTMLSpanElement | null) {
+  const source = el
+    ?.closest(".bk-box")
+    ?.querySelector<HTMLElement>(".f-spine .glint");
+  if (!el || !source) return;
+  for (const key of ["--gl", "--dx"])
+    el.style.setProperty(key, source.style.getPropertyValue(key));
+}
+
 type Props = {
   packing: Packing;
   layout: Layout;
@@ -233,7 +243,7 @@ export const Bookcase = memo(function Bookcase({
       const rowEl = el.querySelector<HTMLElement>(".row");
       if (!rowEl) return;
       const existing = sceneRows.current.get(row);
-      if (existing?.row === rowEl) {
+      if (existing?.row === rowEl && existing.books[0]?.shadow.isConnected) {
         shelves.push(existing);
         return;
       }
@@ -250,10 +260,18 @@ export const Bookcase = memo(function Bookcase({
         bi: -1,
         books: row.flatMap((p, i) => {
           const b = bookEls.current.get(p.book.id);
-          if (!b) return [];
+          const shadow = b?.querySelector<HTMLElement>(".bk-cast");
+          if (!b || !shadow) return [];
           return [
             {
-              el: b,
+              shadow,
+              glints: b.getElementsByClassName(
+                "glint",
+              ) as HTMLCollectionOf<HTMLElement>,
+              surface: b.querySelector<HTMLElement>(
+                p.art.spine ? ".warm" : ".gilt",
+              ),
+              nook: b.querySelector<HTMLElement>(".nook"),
               cx: p.x + p.w / 2,
               set: p.set,
               l: i ? row[i - 1].set : -8,
@@ -502,7 +520,7 @@ const ShelfRow = memo(function ShelfRow({
                         ) : (
                           <span className="f-plain">{art.title}</span>
                         )}
-                        <span className="glint" />
+                        <span className="glint" ref={copySpineLight} />
                       </span>
                     )}
                     {covers ? (

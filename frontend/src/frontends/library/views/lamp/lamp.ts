@@ -4,7 +4,10 @@
 // in a single requestAnimationFrame pass.
 
 export type SceneBook = {
-  el: HTMLElement;
+  shadow: HTMLElement;
+  glints: HTMLCollectionOf<HTMLElement>;
+  surface: HTMLElement | null;
+  nook: HTMLElement | null;
   cx: number; // centre x inside the shelf row, px
   set: number; // how far the book is pushed back, px
   l: number; // the left neighbour's setback
@@ -16,7 +19,7 @@ export type SceneBook = {
   lit: boolean;
 };
 export type SceneShelf = {
-  row: HTMLElement; // carries --up for the books' wall shadows
+  row: HTMLElement;
   shadeEl: HTMLElement | null;
   glintEl: HTMLElement | null;
   index: number;
@@ -28,6 +31,15 @@ export type SceneShelf = {
   bx: number;
   bi: number;
 };
+// Keep changing material values off the book and row ancestors. Inheriting
+// them through every 3D face forces the entire subtree to resolve styles.
+function highlight(book: SceneBook, amount: number) {
+  const value = amount.toFixed(3);
+  book.surface?.style.setProperty("--gl", value);
+  for (let i = 0; i < book.glints.length; i++)
+    book.glints[i].style.setProperty("--gl", value);
+}
+
 function firstBookAt(books: SceneBook[], x: number) {
   let lo = 0,
     hi = books.length;
@@ -682,8 +694,12 @@ export class Lamp {
       // Lamp above the shelf: the board overhead throws its shadow down.
       const shade = clamp((top - by) / 320, 0, 1);
       const bi = heat * clamp(1 - Math.abs(by - (top + s.shelfH)) / 460, 0, 1);
-      if (Math.abs(up - sh.up) > 0.008)
-        sh.row.style.setProperty("--up", (sh.up = up).toFixed(3));
+      if (Math.abs(up - sh.up) > 0.008) {
+        sh.up = up;
+        const value = up.toFixed(3);
+        for (const book of sh.books)
+          book.shadow.style.setProperty("--up", value);
+      }
       if (sh.shadeEl && Math.abs(shade - sh.shade) > 0.008) {
         sh.shade = shade;
         sh.shadeEl.style.transform = `scaleY(${(0.16 + shade * 1.5).toFixed(3)})`;
@@ -718,22 +734,24 @@ export class Lamp {
             b.lit = false;
             b.gl = 0;
             b.sa = 0;
-            b.el.style.setProperty("--gl", "0");
-            b.el.style.setProperty("--sa", "0");
+            highlight(b, 0);
+            b.nook?.style.setProperty("--sa", "0");
           }
           continue;
         }
         b.lit = true;
-        const bs = b.el.style;
         const dx = clamp(ddx / 380, -1, 1);
         const prox = 1 - Math.sqrt(squared) / R;
         // Gilt answers hardest when the filament is straight in front of it.
         const spec = Math.exp(-((ddx / 64) ** 2)) * vfall;
         const gl = clamp(heat * (prox * prox * 0.55 + spec * 0.75), 0, 1);
-        if (Math.abs(dx - b.dx) > 0.012)
-          bs.setProperty("--dx", (b.dx = dx).toFixed(3));
-        if (Math.abs(gl - b.gl) > 0.012)
-          bs.setProperty("--gl", (b.gl = gl).toFixed(3));
+        if (Math.abs(dx - b.dx) > 0.012) {
+          const value = (b.dx = dx).toFixed(3);
+          b.shadow.style.setProperty("--dx", value);
+          for (let j = 0; j < b.glints.length; j++)
+            b.glints[j].style.setProperty("--dx", value);
+        }
+        if (Math.abs(gl - b.gl) > 0.012) highlight(b, (b.gl = gl));
         if (!lite) {
           // A prouder neighbour between this book and the lamp shades its edge.
           const proud = ddx < 0 ? b.set - b.l : b.set - b.r;
@@ -743,9 +761,9 @@ export class Lamp {
               : 0;
           const sd = ddx < 0 ? 1 : -1;
           if (Math.abs(sa - b.sa) > 0.015)
-            bs.setProperty("--sa", (b.sa = sa).toFixed(3));
+            b.nook?.style.setProperty("--sa", (b.sa = sa).toFixed(3));
           if (sd !== b.sd && sa > 0)
-            bs.setProperty("--sd", String((b.sd = sd)));
+            b.nook?.style.setProperty("--sd", String((b.sd = sd)));
         }
       }
     }
