@@ -70,6 +70,7 @@ export const Sky = memo(
     ref,
   ) {
     const canvas = useRef<HTMLCanvasElement>(null);
+    const skyGlow = useRef<HTMLCanvasElement | null>(null);
     const ringA = useRef<SVGGElement>(null);
     const ringB = useRef<SVGGElement>(null);
     const ringC = useRef<SVGGElement>(null);
@@ -102,12 +103,36 @@ export const Sky = memo(
             // The moon sits still while the stars wheel past it.
             const mx = cx + rx * 0.16,
               my = cy + ry * 0.56;
-            const glow = ctx.createRadialGradient(mx, my, 0, mx, my, rx * 0.5);
-            glow.addColorStop(0, "rgba(214,226,255,0.5)");
-            glow.addColorStop(0.12, "rgba(170,190,240,0.2)");
-            glow.addColorStop(1, "rgba(120,140,220,0)");
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, w, h);
+            let layer = skyGlow.current;
+            if (
+              !layer ||
+              layer.width !== cv.width ||
+              layer.height !== cv.height
+            ) {
+              layer = document.createElement("canvas");
+              layer.width = cv.width;
+              layer.height = cv.height;
+              const paint = layer.getContext("2d")!;
+              paint.setTransform(ratio, 0, 0, ratio, 0, 0);
+              const glow = paint.createRadialGradient(
+                mx,
+                my,
+                0,
+                mx,
+                my,
+                rx * 0.5,
+              );
+              glow.addColorStop(0, "rgba(214,226,255,0.5)");
+              glow.addColorStop(0.12, "rgba(170,190,240,0.2)");
+              glow.addColorStop(1, "rgba(120,140,220,0)");
+              paint.fillStyle = glow;
+              paint.fillRect(0, 0, w, h);
+              skyGlow.current = layer;
+            }
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.drawImage(layer, 0, 0);
+            ctx.restore();
             ctx.lineCap = "round";
             const smear = Math.abs(streak) > 0.006;
             for (const s of stars.current) {

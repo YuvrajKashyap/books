@@ -236,6 +236,22 @@ function ring(
   }
 }
 
+// Store detached rows only. A mounted canvas owns its pixels until it leaves.
+const woodCache = new Map<string, HTMLCanvasElement>();
+const pixelBudget = 4_000_000;
+let cachedPixels = 0;
+function keepWood(key: string, canvas: HTMLCanvasElement) {
+  const pixels = canvas.width * canvas.height;
+  if (pixels > pixelBudget || woodCache.has(key)) return;
+  woodCache.set(key, canvas);
+  cachedPixels += pixels;
+  for (const [old, bitmap] of woodCache) {
+    if (cachedPixels <= pixelBudget) break;
+    cachedPixels -= bitmap.width * bitmap.height;
+    woodCache.delete(old);
+  }
+}
+
 // A canvas that fills its positioned parent with walnut and redraws when
 // the parent changes size. Same seed, same boards.
 export function Walnut({
@@ -245,39 +261,54 @@ export function Walnut({
   seed: number;
   kind?: WoodKind;
 }) {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
-    const c = ref.current;
-    if (!c) return;
+    const host = ref.current;
+    if (!host) return;
     let raf = 0;
-    let w = 0;
-    let h = 0;
+    let key = "";
+    let current: HTMLCanvasElement | undefined;
+    const release = () => {
+      if (!current) return;
+      current.remove();
+      if (kind !== "panel") keepWood(key, current);
+      current = undefined;
+    };
     const draw = () => {
       raf = 0;
-      const cw = c.clientWidth;
-      const ch = c.clientHeight;
-      if (!cw || !ch || (cw === w && ch === h)) return;
-      w = cw;
-      h = ch;
+      const w = host.clientWidth,
+        h = host.clientHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, specs[kind].dpr);
-      c.width = Math.round(cw * dpr);
-      c.height = Math.round(ch * dpr);
-      const ctx = c.getContext("2d");
-      if (!ctx) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawWalnut(ctx, cw, ch, seed, kind);
+      const next = [seed, kind, w, h, dpr].join(":");
+      if (!w || !h || next === key) return;
+      release();
+      key = next;
+      current = woodCache.get(key);
+      if (current) {
+        woodCache.delete(key);
+        cachedPixels -= current.width * current.height;
+      } else {
+        current = document.createElement("canvas");
+        current.width = Math.round(w * dpr);
+        current.height = Math.round(h * dpr);
+        const ctx = current.getContext("2d");
+        if (ctx) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawWalnut(ctx, w, h, seed, kind);
+        }
+      }
+      host.append(current);
     };
-    const ask = () => {
-      if (!raf) raf = requestAnimationFrame(draw);
-    };
-    // Drawn straight away, so the first paint already has its wood.
     draw();
-    const ro = new ResizeObserver(ask);
-    ro.observe(c);
+    const ro = new ResizeObserver(() => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+    ro.observe(host);
     return () => {
       ro.disconnect();
       cancelAnimationFrame(raf);
+      release();
     };
   }, [seed, kind]);
-  return <canvas className="walnut" ref={ref} aria-hidden="true" />;
+  return <span className="walnut" ref={ref} aria-hidden="true" />;
 }

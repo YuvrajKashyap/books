@@ -21,11 +21,24 @@ export type SceneShelf = {
   glintEl: HTMLElement | null;
   index: number;
   books: SceneBook[];
+  litStart: number;
+  litEnd: number;
   up: number;
   shade: number;
   bx: number;
   bi: number;
 };
+function firstBookAt(books: SceneBook[], x: number) {
+  let lo = 0,
+    hi = books.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (books[mid].cx < x) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
 export type Scene = {
   root: HTMLElement; // the element whose top-left the shelf geometry is measured from
   shelfH: number;
@@ -144,6 +157,13 @@ export class Lamp {
   // it, so it stays above the rows it lights.
   private ceiling: HTMLElement | null = null;
   private floorY = Infinity;
+  private sceneTop = 0;
+  private ceilingBottom = Infinity;
+  private geometryDirty = true;
+  private dustCleared = false;
+  private geometryObserver = new ResizeObserver(() => {
+    this.geometryDirty = true;
+  });
   private holeR = -1;
   private frames = 0;
   private watchdog = 0;
@@ -236,6 +256,7 @@ export class Lamp {
     window.clearTimeout(this.watchdog);
     this.off.forEach((f) => f());
     this.off = [];
+    this.geometryObserver.disconnect();
     this.scene = null;
     this.reader = null;
   }
@@ -253,7 +274,10 @@ export class Lamp {
     };
   }
   setCeiling(el: HTMLElement | null) {
+    if (this.ceiling) this.geometryObserver.unobserve(this.ceiling);
     this.ceiling = el;
+    if (el) this.geometryObserver.observe(el);
+    this.geometryDirty = true;
     this.dirty = true;
   }
   setReady(ready: boolean) {
@@ -265,7 +289,10 @@ export class Lamp {
     if (!this.opt.reduced) this.om += (Math.random() > 0.5 ? 1 : -1) * 0.5;
   }
   setScene(scene: Scene | null) {
+    if (this.scene) this.geometryObserver.unobserve(this.scene.root);
     this.scene = scene;
+    if (scene) this.geometryObserver.observe(scene.root);
+    this.geometryDirty = true;
     this.dirty = true;
   }
   setReader(reader: ReaderLight | null) {
@@ -323,6 +350,7 @@ export class Lamp {
     if (left === this.x0 && top === this.y0) return;
     this.x0 = left;
     this.y0 = top;
+    this.geometryDirty = true;
     this.dirty = true;
   }
 
@@ -379,6 +407,7 @@ export class Lamp {
   }
 
   private resize() {
+    this.geometryDirty = true;
     const { els } = this;
     this.readNav();
     this.vw = document.documentElement.clientWidth || window.innerWidth;
@@ -448,11 +477,18 @@ export class Lamp {
       if (Math.abs(goal - this.heat) < 0.0005) this.heat = goal;
     }
 
-    this.box = this.scene ? this.scene.root.getBoundingClientRect() : null;
-    this.floorY =
-      this.ceiling && !this.reading
-        ? this.ceiling.getBoundingClientRect().bottom - this.fixH * 0.22
-        : Infinity;
+    if (this.geometryDirty) {
+      this.box = this.scene?.root.getBoundingClientRect() ?? null;
+      this.sceneTop = (this.box?.top ?? 0) + window.scrollY;
+      this.ceilingBottom =
+        (this.ceiling?.getBoundingClientRect().bottom ?? Infinity) +
+        window.scrollY;
+      this.geometryDirty = false;
+    }
+    if (this.box) this.box.y = this.sceneTop - window.scrollY;
+    this.floorY = this.reading
+      ? Infinity
+      : this.ceilingBottom - window.scrollY - this.fixH * 0.22;
     if (!opt.reduced) this.swing(dt, now);
     else {
       this.px = this.reading ? this.reading.x : this.restX(now, -1);
@@ -476,7 +512,7 @@ export class Lamp {
     if (moved || warmed || this.dirty) {
       this.lastB.x = this.bx;
       this.lastB.y = this.by;
-      this.write(warmed || this.dirty);
+      this.write(warmed || this.shownHeat < 0 || this.holeR < 0);
       this.dirty = false;
     }
     if (this.ctx) this.dust(dt, now);
@@ -634,7 +670,7 @@ export class Lamp {
     const lx = bx - left;
     for (const sh of s.shelves) {
       const top = top0 + sh.index * s.shelfH;
-      if (top > this.vh + 200 || top + s.shelfH < -200) continue;
+      if (top > this.vh || top + s.shelfH < 0) continue;
       const feet = top + s.shelfH - s.boardH;
       const tops = feet - s.bookH;
       // Lamp below the tops of the books: their shadows climb the back wall.
@@ -658,10 +694,22 @@ export class Lamp {
 
       const vd = by - (feet - s.bookH / 2);
       const vfall = Math.exp(-((vd / (s.bookH * 1.2)) ** 2));
-      for (const b of sh.books) {
+      // Rows are sorted by centre. Visit the lit interval plus books that
+      // have just left it, so their last highlight is cleared exactly once.
+      const reach =
+        Math.abs(vd) <= R && heat >= 0.02 ? Math.sqrt(R * R - vd * vd) : -1;
+      const start = reach < 0 ? 0 : firstBookAt(sh.books, lx - reach);
+      const end = reach < 0 ? 0 : firstBookAt(sh.books, lx + reach + 0.000001);
+      const lo =
+        sh.litStart === sh.litEnd ? start : Math.min(start, sh.litStart);
+      const hi = Math.max(end, sh.litEnd);
+      sh.litStart = start;
+      sh.litEnd = end;
+      for (let i = lo; i < hi; i++) {
+        const b = sh.books[i];
         const ddx = lx - b.cx;
-        const dist = Math.hypot(ddx, vd);
-        if (dist > R || heat < 0.02) {
+        const squared = ddx * ddx + vd * vd;
+        if (squared > R * R || heat < 0.02) {
           if (b.lit) {
             b.lit = false;
             b.gl = 0;
@@ -674,7 +722,7 @@ export class Lamp {
         b.lit = true;
         const bs = b.el.style;
         const dx = clamp(ddx / 380, -1, 1);
-        const prox = 1 - dist / R;
+        const prox = 1 - Math.sqrt(squared) / R;
         // Gilt answers hardest when the filament is straight in front of it.
         const spec = Math.exp(-((ddx / 64) ** 2)) * vfall;
         const gl = clamp(heat * (prox * prox * 0.55 + spec * 0.75), 0, 1);
@@ -704,6 +752,8 @@ export class Lamp {
     const ctx = this.ctx;
     if (!ctx) return;
     const { vw, vh, bx, by, heat, dpr } = this;
+    if (heat < 0.03 && this.dustCleared) return;
+    this.dustCleared = heat < 0.03;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, vw, vh);
     if (heat < 0.03) return;
