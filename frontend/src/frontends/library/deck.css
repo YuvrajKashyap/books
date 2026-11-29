@@ -1,0 +1,580 @@
+/* The desktop nav: one low bar across the foot of the room. Everything is
+   named in words and reads left to right: where you are, what you are looking
+   for, which part of the shelf, and how it is arranged.
+
+   Finishes
+     lamp     smoked walnut, brass lettering, a brass plate for what is chosen
+     rotunda  night-blue lacquer, gilt lettering
+     gravity  dark glass, starlight lettering, amber for what is chosen       */
+
+.fx-deck {
+  --k-ink: #f4e2ba;
+  --k-dim: #bfa274;
+  --k-faint: #8d7450;
+  --k-bg: linear-gradient(180deg, #2b1b10f2, #170e08f7);
+  --k-edge: #d8b46a4d;
+  --k-sheen: #ffe2a61f;
+  --k-well: #0d0705b3;
+  --k-well-edge: #d8b46a33;
+  --k-hover: #ffd99a17;
+  --k-on-bg: linear-gradient(180deg, #f8e2a6, #d9b15e 52%, #b98a37);
+  --k-on-ink: #2c1606;
+  --k-on-edge:
+    inset 0 1px 0 #fff5cf99, inset 0 -1px 0 #6b440f80, 0 1px 6px #0008;
+  --k-mark: #e9c46f;
+  --k-shadow: 0 18px 40px -12px #000c, 0 2px 0 #0006;
+  --k-label: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --k-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 60;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  color: var(--k-ink);
+  font: 500 13px/1 var(--k-label);
+  transition:
+    opacity 0.35s ease,
+    translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-deck[data-skin="rotunda"] {
+  --k-ink: #f1e7c6;
+  --k-dim: #a9afcb;
+  --k-faint: #747b9c;
+  --k-bg: linear-gradient(180deg, #111b3df2, #080d22f7);
+  --k-edge: #d9be7650;
+  --k-sheen: #cfdcff1c;
+  --k-well: #050918b8;
+  --k-well-edge: #d9be7633;
+  --k-hover: #cfdcff14;
+  --k-on-ink: #0e1838;
+}
+.fx-deck[data-skin="gravity"] {
+  --k-ink: #e9eef8;
+  --k-dim: #93a0b6;
+  --k-faint: #5f6b80;
+  --k-bg: linear-gradient(180deg, #0c1018e6, #06080df2);
+  --k-edge: #a9c8ff33;
+  --k-sheen: #cfe3ff14;
+  --k-well: #020409b8;
+  --k-well-edge: #a9c8ff26;
+  --k-hover: #cfe3ff12;
+  --k-on-bg: linear-gradient(180deg, #ffc978, #f29a3a);
+  --k-on-ink: #1b0d00;
+  --k-on-edge: inset 0 1px 0 #ffe9c299, 0 0 18px #ff9d3c59;
+  --k-mark: #ffb45a;
+}
+.fx-deck.is-away {
+  opacity: 0;
+  translate: -50% 28px;
+  pointer-events: none;
+}
+.fx-deck *,
+.fx-deck *::before,
+.fx-deck *::after {
+  box-sizing: border-box;
+}
+.fx-deck button,
+.fx-deck input,
+.fx-deck a {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fx-deck button,
+.fx-deck a {
+  cursor: pointer;
+}
+.fx-deck :focus-visible {
+  outline: 2px solid var(--k-mark);
+  outline-offset: 2px;
+}
+
+.fx-deck-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 58px;
+  padding: 7px;
+  border: 1px solid var(--k-edge);
+  border-radius: 16px;
+  background: var(--k-bg);
+  box-shadow:
+    inset 0 1px 0 var(--k-sheen),
+    var(--k-shadow);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+}
+/* A hairline between the groups. */
+.fx-deck-cats,
+.fx-deck-tools {
+  position: relative;
+  margin-left: 6px;
+  padding-left: 12px;
+}
+.fx-deck-cats::before,
+.fx-deck-tools::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background: var(--k-edge);
+}
+
+/* Rooms: a three-way switch, the room you are in set as a plate. */
+.fx-deck-rooms {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+  padding: 3px;
+  border: 1px solid var(--k-well-edge);
+  border-radius: 11px;
+  background: var(--k-well);
+}
+.fx-deck-rooms button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--k-dim);
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.fx-deck-rooms button:hover {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+.fx-deck-rooms button[aria-pressed="true"] {
+  color: var(--k-on-ink);
+  background: var(--k-on-bg);
+  box-shadow: var(--k-on-edge);
+  font-weight: 620;
+}
+
+/* Search: always open, always labelled. */
+.fx-deck-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  width: 232px;
+  min-width: 140px;
+  height: 100%;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--k-well-edge);
+  border-radius: 11px;
+  background: var(--k-well);
+  color: var(--k-dim);
+  cursor: text;
+  transition:
+    border-color 0.2s ease,
+    width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-deck-search:focus-within,
+.fx-deck-search[data-on] {
+  border-color: var(--k-mark);
+  color: var(--k-ink);
+}
+.fx-deck-search:focus-within {
+  width: 288px;
+}
+.fx-deck-search svg {
+  flex: none;
+}
+.fx-deck-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: var(--k-ink);
+  outline: none;
+  appearance: none;
+}
+.fx-deck-search input::placeholder {
+  color: var(--k-faint);
+  opacity: 1;
+}
+.fx-deck-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.fx-deck-search kbd,
+.fx-deck-search output {
+  flex: none;
+  min-width: 22px;
+  padding: 4px 6px;
+  border: 1px solid var(--k-well-edge);
+  border-radius: 6px;
+  color: var(--k-dim);
+  font: 500 11px/1 var(--k-mono);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.fx-deck-search output {
+  border-color: transparent;
+  color: var(--k-mark);
+}
+.fx-deck-search output:empty {
+  display: none;
+}
+.fx-deck-clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--k-dim);
+}
+.fx-deck-clear:hover {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+
+/* Categories: plain words with their counts. */
+.fx-deck-cats {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+}
+.fx-deck-cats button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  height: 100%;
+  padding: 0 11px;
+  border-radius: 9px;
+  color: var(--k-dim);
+  white-space: nowrap;
+  line-height: 42px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.fx-deck-cats button em {
+  color: var(--k-faint);
+  font: 500 10.5px/1 var(--k-mono);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+.fx-deck-cats button::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--k-mark);
+  scale: 0 1;
+  transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-deck-cats button:hover {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+.fx-deck-cats button[aria-pressed="true"] {
+  color: var(--k-ink);
+  font-weight: 620;
+}
+.fx-deck-cats button[aria-pressed="true"] em {
+  color: var(--k-mark);
+}
+.fx-deck-cats button[aria-pressed="true"]::after {
+  scale: 1 1;
+}
+.fx-deck-cats button[data-empty]:not([aria-pressed="true"]) {
+  opacity: 0.45;
+}
+
+/* Order, layout, the room's instrument, the owner's key. */
+.fx-deck-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+.fx-deck-sort {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  padding: 0 11px;
+  border-radius: 9px;
+  color: var(--k-dim);
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.fx-deck-sort:hover,
+.fx-deck-sort[aria-expanded="true"] {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+.fx-deck-sort[data-on] {
+  color: var(--k-mark);
+}
+.fx-deck-layout {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+  padding: 3px;
+  border: 1px solid var(--k-well-edge);
+  border-radius: 11px;
+  background: var(--k-well);
+}
+.fx-deck-layout button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--k-dim);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.fx-deck-layout button:hover {
+  color: var(--k-ink);
+}
+.fx-deck-layout button[aria-pressed="true"] {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+  box-shadow: inset 0 0 0 1px var(--k-edge);
+}
+.fx-deck-slot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  padding: 0 4px;
+  border: 1px solid var(--k-well-edge);
+  border-radius: 11px;
+}
+.fx-deck-slot:empty {
+  display: none;
+}
+.fx-deck .fx-dock-tool {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--k-dim);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.fx-deck .fx-dock-tool:hover:not(:disabled, [aria-disabled="true"]) {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+.fx-deck .fx-dock-tool:disabled,
+.fx-deck .fx-dock-tool[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+/* Gravity travels between shelves in depth; along a bar that reads as left
+   and right. */
+.fx-deck[data-skin="gravity"] .fx-dock-tool svg {
+  rotate: -90deg;
+}
+.fx-deck .fx-dock-read {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 62px;
+  padding: 0 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+.fx-deck .fx-dock-read small {
+  color: var(--k-faint);
+  font: 500 9px/1 var(--k-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.fx-deck .fx-dock-read b {
+  color: var(--k-ink);
+  font: 500 12px/1 var(--k-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fx-deck-owner {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 100%;
+  border-radius: 9px;
+  color: var(--k-faint);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.fx-deck-owner:hover {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+
+/* The order list opens upward from its button. */
+.fx-deck-pop {
+  position: absolute;
+  right: 120px;
+  bottom: calc(100% + 10px);
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--k-edge);
+  border-radius: 12px;
+  background: var(--k-bg);
+  box-shadow:
+    inset 0 1px 0 var(--k-sheen),
+    var(--k-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  outline: none;
+  animation: fx-deck-rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fx-deck-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.fx-deck-pop li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--k-dim);
+  cursor: pointer;
+}
+.fx-deck-pop li.fx-nav-head {
+  padding: 6px 10px 7px;
+  color: var(--k-faint);
+  font: 500 9.5px/1 var(--k-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: default;
+}
+.fx-deck-pop li[data-at] {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+.fx-deck-pop li[aria-selected="true"] {
+  color: var(--k-ink);
+}
+.fx-deck-pop .fx-nav-tick {
+  flex: none;
+  color: var(--k-mark);
+  opacity: 0;
+}
+.fx-deck-pop li[aria-selected="true"] .fx-nav-tick {
+  opacity: 1;
+}
+
+/* Narrower windows: drop words before dropping controls. */
+@media (max-width: 1580px) {
+  .fx-deck-layout button span {
+    display: none;
+  }
+}
+@media (max-width: 1400px) {
+  .fx-deck-search {
+    width: 204px;
+  }
+  .fx-deck-search:focus-within {
+    width: 240px;
+  }
+}
+@media (max-width: 1320px) {
+  .fx-deck-rooms button:not([aria-pressed="true"]) span {
+    display: none;
+  }
+  .fx-deck-sort span {
+    display: none;
+  }
+  .fx-deck-pop {
+    right: 90px;
+  }
+}
+@media (max-width: 1060px) {
+  .fx-deck-search {
+    width: 150px;
+  }
+  .fx-deck-search:focus-within {
+    width: 180px;
+  }
+  .fx-deck-search kbd {
+    display: none;
+  }
+  .fx-deck-cats button {
+    padding: 0 8px;
+  }
+  .fx-deck-cats button::after {
+    left: 8px;
+    right: 8px;
+  }
+  .fx-deck-cats,
+  .fx-deck-tools {
+    margin-left: 2px;
+    padding-left: 8px;
+  }
+}
+/* At about 1024 a room's own instrument (the rotunda's stepper is the
+   widest) would push the key off the bar, so the last words go here. */
+@media (max-width: 1120px) {
+  .fx-deck-rooms button span {
+    display: none;
+  }
+  .fx-deck-slot .fx-dock-read small {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .fx-deck-cats button em {
+    display: none;
+  }
+  .fx-deck-search {
+    width: 118px;
+    min-width: 110px;
+  }
+  .fx-deck-search:focus-within {
+    width: 150px;
+  }
+  .fx-deck-cats button {
+    padding: 0 6px;
+  }
+  .fx-deck-rooms button {
+    padding: 0 9px;
+  }
+  .fx-deck-bar {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-deck,
+  .fx-deck *,
+  .fx-deck-pop {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,15 +1,14 @@
-// The way around the shelf, shared by every room. On a desktop it is a tall
-// book spine standing at the left edge: the rooms at its head, the four
-// categories as its bands (their names run down the spine, the way titles
-// do), and order, layout and the room's own instrument at its foot. Each
-// room binds it in its own material: leather and gold leaf in the study,
-// navy cloth and gilt in the rotunda, glass and amber light in gravity. On a
-// phone it becomes a slim bar at the top that steps aside while you scroll
-// down and comes back when you scroll up.
+// The way around the shelf, shared by every room. On a desktop it is one low
+// bar across the foot of the room with every control named in plain words:
+// the three rooms, search, the four categories, order and layout, and the
+// room's own instrument. Each room finishes it in its own material: brass on
+// walnut in the study, gilt on navy in the rotunda, glass and amber in
+// gravity. On a phone it becomes a slim bar at the top that steps aside while
+// you scroll down and comes back when you scroll up.
 //
 // Everything it sets lives in the address (q, focus, sort, layout, view),
 // which every view already reads. A view lends it one instrument through
-// <DockSlot>, and keeps clear of it with var(--fx-rail-w) (left, desktop)
+// <DockSlot>, and keeps clear of it with var(--fx-dock-h) (foot, desktop)
 // and var(--fx-top-h) (top, phones).
 import {
   createContext,
@@ -53,6 +52,7 @@ import {
 import { useShelfView } from "./ViewSwitch";
 import { views, type ViewSlug } from "./views";
 import "./dock.css";
+import "./deck.css";
 
 const icons = { lamp: Lamp, rotunda: Rotate3d, gravity: Orbit };
 // Each room's own idea of a starting layout.
@@ -189,23 +189,23 @@ export function Dock({
   return phone ? (
     <TopBar c={c} skin={skin} onSlot={onSlot} />
   ) : (
-    <Spine c={c} skin={skin} onSlot={onSlot} />
+    <Deck c={c} skin={skin} onSlot={onSlot} />
   );
 }
 
 // Publish how much room the nav takes, for the views to keep clear of.
-function usePublish(left: string, top: string) {
+function usePublish(left: string, top: string, foot = "0px") {
   useLayoutEffect(() => {
     const s = document.documentElement.style;
     s.setProperty("--fx-rail-w", left);
     s.setProperty("--fx-top-h", top);
-    s.setProperty("--fx-dock-h", "0px");
+    s.setProperty("--fx-dock-h", foot);
     return () => {
       s.removeProperty("--fx-rail-w");
       s.removeProperty("--fx-top-h");
       s.removeProperty("--fx-dock-h");
     };
-  }, [left, top]);
+  }, [left, top, foot]);
 }
 
 function Mats() {
@@ -244,9 +244,11 @@ function countText(c: Controls) {
   return `${c.total} books`;
 }
 
-/* ---------------------------------------------------------------- spine */
+/* ----------------------------------------------------------------- deck */
 
-function Spine({
+// The desktop nav: one low bar across the foot of the room, every control
+// named in plain words. Rooms, search, the four categories, order and layout.
+function Deck({
   c,
   skin,
   onSlot,
@@ -255,243 +257,187 @@ function Spine({
   skin: ViewSlug;
   onSlot: (el: HTMLElement | null) => void;
 }) {
-  usePublish("104px", "0px");
+  usePublish("0px", "0px", "96px");
   const root = useRef<HTMLElement>(null);
-  const findBtn = useRef<HTMLButtonElement>(null);
   const sortBtn = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const [open, setOpen] = useState<null | "find" | "sort">(null);
-  const [at, setAt] = useState(0); // where the open panel hangs from
-
-  function show(which: "find" | "sort") {
-    const btn = which === "find" ? findBtn.current : sortBtn.current;
-    setAt(btn ? btn.offsetTop : 0);
-    setOpen((o) => (o === which ? null : which));
-  }
-  function close(back = true) {
-    const was = open;
-    setOpen(null);
-    if (back) (was === "sort" ? sortBtn : findBtn).current?.focus();
-  }
+  const [sorting, setSorting] = useState(false);
 
   useEffect(() => {
     const go = () => {
-      setAt(findBtn.current?.offsetTop ?? 0);
-      setOpen("find");
-      requestAnimationFrame(() => input.current?.select());
+      input.current?.focus();
+      input.current?.select();
     };
     window.addEventListener(SEARCH_EVENT, go);
     return () => window.removeEventListener(SEARCH_EVENT, go);
   }, []);
   useEffect(() => {
-    if (!open) return;
-    if (open === "find") input.current?.focus();
+    if (!sorting) return;
     const away = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(null);
+      if (!root.current?.contains(e.target as Node)) setSorting(false);
     };
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
-  }, [open]);
+  }, [sorting]);
   useEffect(() => {
-    if (c.reading) setOpen(null);
+    if (c.reading) setSorting(false);
   }, [c.reading]);
 
-  const bands: { f: Focus | null; name: string; n: number | undefined }[] = [
+  const cats: { f: Focus | null; name: string; n: number | undefined }[] = [
     { f: null, name: "All", n: c.searching ? c.found : c.total },
     ...focuses.map((f) => ({ f, name: shortFocus[f], n: c.counts.get(f) })),
   ];
+  const sortLabel = sorts.find((s) => s.value === c.sort)!.label;
 
   return (
-    <aside
+    <nav
       ref={root}
-      className={"fx-rail" + (c.reading ? " is-away" : "")}
+      className={"fx-deck" + (c.reading ? " is-away" : "")}
       data-skin={skin}
       aria-label="Shelf"
       inert={c.reading}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
+        if (e.key === "Escape" && sorting) {
           e.stopPropagation();
-          close();
+          setSorting(false);
+          sortBtn.current?.focus();
         }
       }}
     >
-      <div className="fx-rail-spine">
-        <Mats />
-        <i className="fx-rail-cap" aria-hidden="true" />
-
-        <div className="fx-rail-rooms" role="group" aria-label="Room">
+      <div className="fx-deck-bar">
+        <div className="fx-deck-rooms" role="group" aria-label="Room">
           {views.map((v) => {
             const Icon = icons[v.slug];
             return (
               <button
                 key={v.slug}
                 type="button"
-                className="fx-rail-room"
                 aria-pressed={v.slug === c.view}
-                aria-label={v.name}
+                title={v.hint}
                 onClick={() => c.setView(v.slug)}
               >
-                <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
-                <span className="fx-rail-tip" aria-hidden="true">
-                  <b>{v.name}</b>
-                  <small>{v.hint}</small>
-                </span>
+                <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
+                <span>{v.name}</span>
               </button>
             );
           })}
         </div>
 
-        <i className="fx-rail-band-rule" aria-hidden="true" />
-
-        <button
-          ref={findBtn}
-          type="button"
-          className="fx-rail-find"
-          aria-label={c.typed ? `Search: ${c.typed}` : "Search"}
-          aria-expanded={open === "find"}
-          data-on={c.searching || undefined}
-          onClick={() => show("find")}
-        >
-          <Search size={17} strokeWidth={1.5} aria-hidden="true" />
-          {c.searching && c.ready && (
-            <em className="fx-rail-badge" aria-hidden="true">
-              {c.found}
-            </em>
-          )}
-          <span className="fx-rail-tip" aria-hidden="true">
-            <b>Search</b>
-            <small>Press /</small>
-          </span>
-        </button>
-
-        <nav className="fx-rail-bands" aria-label="Category">
-          {bands.map((b) => (
-            <button
-              key={b.name}
-              type="button"
-              className="fx-rail-band"
-              aria-pressed={c.focus === b.f}
-              aria-label={`${b.f ?? "Every book"}${c.ready ? `, ${b.n ?? 0}` : ""}`}
-              data-empty={(c.ready && !b.n) || undefined}
-              onClick={() => c.setFocus(b.f)}
-            >
-              <span className="fx-rail-name">{b.name}</span>
-              <em>{c.ready ? (b.n ?? 0) : ""}</em>
-            </button>
-          ))}
-        </nav>
-
-        <i className="fx-rail-band-rule" aria-hidden="true" />
-
-        <div className="fx-rail-foot">
-          <button
-            ref={sortBtn}
-            type="button"
-            className="fx-rail-tool"
-            aria-label={`Order: ${sorts.find((s) => s.value === c.sort)!.label}`}
-            aria-haspopup="listbox"
-            aria-expanded={open === "sort"}
-            data-on={c.sort !== "shelf" || undefined}
-            onClick={() => show("sort")}
-          >
-            <ArrowDownUp size={16} strokeWidth={1.5} aria-hidden="true" />
-            <span className="fx-rail-tip" aria-hidden="true">
-              <b>Order</b>
-              <small>{sorts.find((s) => s.value === c.sort)!.label}</small>
-            </span>
-          </button>
-          <div className="fx-rail-layout" role="group" aria-label="Layout">
-            {(["spines", "covers"] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                className="fx-rail-tool"
-                aria-pressed={c.layout === l}
-                aria-label={l === "spines" ? "Spines" : "Covers"}
-                onClick={() => c.setLayout(l)}
-              >
-                {l === "spines" ? (
-                  <Spines />
-                ) : (
-                  <Grid2x2 size={16} strokeWidth={1.5} aria-hidden="true" />
-                )}
-                <span className="fx-rail-tip" aria-hidden="true">
-                  <b>{l === "spines" ? "Spines" : "Covers"}</b>
-                </span>
-              </button>
-            ))}
-          </div>
-          <div className="fx-dock-slot fx-rail-slot" ref={onSlot} />
-          <Link
-            className="fx-rail-tool fx-rail-owner"
-            to="/admin"
-            aria-label="Owner sign in"
-          >
-            <KeyRound size={15} strokeWidth={1.5} aria-hidden="true" />
-            <span className="fx-rail-tip" aria-hidden="true">
-              <b>Owner sign in</b>
-            </span>
-          </Link>
-        </div>
-        <i className="fx-rail-cap is-foot" aria-hidden="true" />
-      </div>
-
-      {open === "find" && (
-        <div
-          className="fx-rail-fly fx-rail-search"
-          style={{ top: Math.max(0, at - 18) }}
-          role="search"
-        >
-          <label>
-            <Search size={18} strokeWidth={1.5} aria-hidden="true" />
-            <input
-              ref={input}
-              type="search"
-              value={c.typed}
-              placeholder="Title or author"
-              aria-label="Search title or author"
-              enterKeyHint="search"
-              autoComplete="off"
-              spellCheck={false}
-              onChange={(e) => c.setQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") close();
-              }}
-            />
-            {c.typed && (
+        <label className="fx-deck-search" data-on={c.searching || undefined}>
+          <Search size={15} strokeWidth={1.7} aria-hidden="true" />
+          <input
+            ref={input}
+            type="search"
+            value={c.typed}
+            placeholder="Search title or author"
+            aria-label="Search title or author"
+            enterKeyHint="search"
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(e) => c.setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") input.current?.blur();
+              if (e.key === "Escape" && c.typed) {
+                e.stopPropagation();
+                c.setQuery("");
+              }
+            }}
+          />
+          {c.typed ? (
+            <>
+              <output aria-live="polite">{c.ready ? c.matching : ""}</output>
               <button
                 type="button"
-                className="fx-nav-clear"
+                className="fx-deck-clear"
                 aria-label="Clear search"
                 onClick={() => {
                   c.setQuery("");
                   input.current?.focus();
                 }}
               >
-                <X size={15} aria-hidden="true" />
+                <X size={14} aria-hidden="true" />
               </button>
-            )}
-          </label>
-          <p aria-live="polite">
-            <span>{countText(c)}</span>
-            <kbd>Esc</kbd>
-          </p>
-        </div>
-      )}
+            </>
+          ) : (
+            <kbd aria-hidden="true">/</kbd>
+          )}
+        </label>
 
-      {open === "sort" && (
+        <div className="fx-deck-cats" role="group" aria-label="Category">
+          {cats.map((b) => (
+            <button
+              key={b.name}
+              type="button"
+              aria-pressed={c.focus === b.f}
+              aria-label={`${b.f ?? "Every book"}${c.ready ? `, ${b.n ?? 0}` : ""}`}
+              title={b.f ?? "Every book"}
+              data-empty={(c.ready && !b.n) || undefined}
+              onClick={() => c.setFocus(b.f)}
+            >
+              <span>{b.name}</span>
+              <em>{c.ready ? (b.n ?? 0) : ""}</em>
+            </button>
+          ))}
+        </div>
+
+        <div className="fx-deck-tools">
+          <button
+            ref={sortBtn}
+            type="button"
+            className="fx-deck-sort"
+            aria-label={`Order: ${sortLabel}`}
+            aria-haspopup="listbox"
+            aria-expanded={sorting}
+            data-on={c.sort !== "shelf" || undefined}
+            onClick={() => setSorting((o) => !o)}
+          >
+            <ArrowDownUp size={15} strokeWidth={1.6} aria-hidden="true" />
+            <span>{sortLabel}</span>
+          </button>
+          <div className="fx-deck-layout" role="group" aria-label="Layout">
+            {(["spines", "covers"] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={c.layout === l}
+                aria-label={l === "spines" ? "Spines" : "Covers"}
+                title={l === "spines" ? "Spines" : "Covers"}
+                onClick={() => c.setLayout(l)}
+              >
+                {l === "spines" ? (
+                  <Spines size={15} />
+                ) : (
+                  <Grid2x2 size={15} strokeWidth={1.6} aria-hidden="true" />
+                )}
+                <span>{l === "spines" ? "Spines" : "Covers"}</span>
+              </button>
+            ))}
+          </div>
+          <div className="fx-dock-slot fx-deck-slot" ref={onSlot} />
+          <Link
+            className="fx-deck-owner"
+            to="/admin"
+            aria-label="Owner sign in"
+            title="Owner sign in"
+          >
+            <KeyRound size={15} strokeWidth={1.6} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
+      {sorting && (
         <SortList
-          className="fx-rail-fly fx-rail-sort"
-          style={{ top: Math.max(0, at - 40) }}
+          className="fx-deck-pop"
           value={c.sort}
           onPick={(s) => {
             c.setSort(s);
-            close();
+            setSorting(false);
+            sortBtn.current?.focus();
           }}
-          onClose={() => close()}
+          onClose={() => setSorting(false)}
         />
       )}
-    </aside>
+    </nav>
   );
 }
 

@@ -384,9 +384,8 @@ export function Stage(props: Props) {
     let lastPast = false;
     let lastTick = 0;
     const mountedAt = performance.now();
-    // Where the scene's floor is. The shared nav no longer sits at the foot
-    // (--fx-dock-h is 0), so this is the bottom of the window; a room taken
-    // at the foot would still be honoured if the nav ever claimed one.
+    // Where the scene's floor is: the top of the shared nav's bar on a
+    // desktop (--fx-dock-h), or the bottom of the window where there is none.
     let floor = live.current.view.h;
     const measureFloor = () => {
       const h = live.current.view.h;

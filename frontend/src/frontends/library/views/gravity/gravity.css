@@ -196,7 +196,7 @@ html:has(.fx-gravity.is-reading) {
   transform: translate3d(0, 0, -240px);
 }
 .fx-gravity .gw-slot.is-heavy .gw-shift {
-  transform: translate3d(0, 0, 70px);
+  transform: translate3d(0, 0, 40px);
 }
 .fx-gravity .gw-slot.is-pulled .gw-shift {
   transform: translate3d(0, -20px, 104px);
@@ -1728,15 +1728,10 @@ html:has(.fx-gravity.is-reading) {
   .fx-gravity .gw-cue {
     display: none;
   }
+  /* The far shelf stands exactly where the fact row would sit, and the same
+     counts are in the nav, so the scene keeps that space. */
   .fx-gravity.is-gl .gw-facts {
-    width: fit-content;
-    margin-inline: auto;
-    padding: 6px 30px 8px;
-    background: radial-gradient(
-      farthest-side,
-      rgba(5, 7, 12, 0.86) 55%,
-      rgba(5, 7, 12, 0)
-    );
+    display: none;
   }
 }
 

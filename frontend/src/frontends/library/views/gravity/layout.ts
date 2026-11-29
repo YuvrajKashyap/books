@@ -67,7 +67,9 @@ export function planShelf(
 ): Plan {
   const { cols, layout } = opts;
   const radius = opts.orbit >= 0 ? ORBITS[opts.orbit % ORBITS.length] : 0;
-  const rowWidth = cols * PITCH_X;
+  // Spines stand larger and lean with the perspective at the ends of a
+  // shelf, so a shelf of them is kept a little narrower than one of covers.
+  const rowWidth = cols * PITCH_X * (layout === "spines" ? 0.82 : 1);
   const slots: Slot[] = [];
 
   // Split into shelves first, then centre each shelf.
@@ -79,7 +81,12 @@ export function planShelf(
       layout === "spines"
         ? Math.round(entry.art.depth * SPINE_SCALE) + 7
         : PITCH_X;
-    if (shelf.length && used + width > rowWidth + 0.5) {
+    // While searching, the matches come first. They keep shelves of their
+    // own, centred, so a lone match stands in the middle of the front shelf
+    // and not at its far left end with the rest trailing after it.
+    const last = shelf[shelf.length - 1];
+    const turn = Boolean(last && last.entry.match && !entry.match);
+    if (shelf.length && (turn || used + width > rowWidth + 0.5)) {
       shelves.push(shelf);
       shelf = [];
       used = 0;
@@ -180,9 +187,11 @@ export function toFabric(cam: Camera, sx: number, sy: number) {
   return { x: t * sx, z: cam.ez + t * (sy * s - cam.P * c) };
 }
 
-// w and h are the whole window; rail is the strip the shared nav keeps at the
-// left edge on a desktop. The scene centres itself in what is left over.
-export function viewFor(w: number, h: number, rail = 0) {
+// w and h are the whole window; rail is a strip the shared nav may keep at
+// the left edge, and foot the bar it keeps along the bottom on a desktop. The
+// scene centres itself in what is left over, and stands its front shelf clear
+// of the bar.
+export function viewFor(w: number, h: number, rail = 0, foot = 0) {
   const free = Math.max(1, w - rail);
   // A phone looks through a longer lens, so three covers fill its width.
   const narrow = w < 760;
@@ -190,7 +199,7 @@ export function viewFor(w: number, h: number, rail = 0) {
     600,
     Math.min(1150, Math.min(free * (narrow ? 1.98 : 0.95), h * 1.3)),
   );
-  const originY = Math.round(h * 0.6);
+  const originY = Math.round(h * 0.6 - foot * 0.75);
   // A quiet margin each side of the near shelf (64px on wide screens),
   // measured inside the free area beside the nav.
   const rails = w >= 900 || rail > 0 ? 128 : 12;
