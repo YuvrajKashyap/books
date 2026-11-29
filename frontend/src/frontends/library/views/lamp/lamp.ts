@@ -81,6 +81,7 @@ type Mote = {
   vx: number;
   vy: number;
   ph: number;
+  color: string;
 };
 
 const PIVOT_Y = -10;
@@ -184,15 +185,18 @@ export class Lamp {
       this.fil = 0.02;
     }
     const n = opt.reduced ? 0 : opt.lite ? 34 : 80;
-    for (let i = 0; i < n; i++)
+    for (let i = 0; i < n; i++) {
+      const z = 0.3 + Math.random() * 0.7;
       this.motes.push({
         x: Math.random() * this.vw,
         y: Math.random() * this.vh,
-        z: 0.3 + Math.random() * 0.7,
+        z,
+        color: `rgb(255,${Math.round(196 + 30 * z)},${Math.round(130 + 40 * z)})`,
         vx: (Math.random() - 0.5) * 8,
         vy: (Math.random() - 0.5) * 6,
         ph: Math.random() * 6.28,
       });
+    }
 
     const listen = <K extends keyof WindowEventMap>(
       type: K,
@@ -758,6 +762,7 @@ export class Lamp {
     ctx.clearRect(0, 0, vw, vh);
     if (heat < 0.03) return;
     const R = this.R * 0.62;
+    const distanceLimit = Math.max(R * R, 260 * 260);
     const stir = this.om * this.L * 0.012;
     const t = now / 1000;
     for (const m of this.motes) {
@@ -765,7 +770,8 @@ export class Lamp {
       m.vy += (Math.cos(t * 0.31 + m.ph * 1.7) * 2.2 - 1.2 - m.vy * 0.4) * dt;
       const ddx = m.x - bx;
       const ddy = m.y - by;
-      const d = Math.hypot(ddx, ddy);
+      const squared = ddx * ddx + ddy * ddy;
+      const d = squared <= distanceLimit ? Math.sqrt(squared) : Infinity;
       if (d < 260) m.vx += stir * (1 - d / 260) * dt * 40; // the swing stirs the air
       m.x += m.vx * m.z * dt;
       m.y += m.vy * m.z * dt;
@@ -783,7 +789,8 @@ export class Lamp {
         0.8 *
         m.z;
       if (a < 0.01) continue;
-      ctx.fillStyle = `rgba(255,${Math.round(196 + 30 * m.z)},${Math.round(130 + 40 * m.z)},${a.toFixed(3)})`;
+      ctx.fillStyle = m.color;
+      ctx.globalAlpha = Math.round(a * 1000) / 1000;
       ctx.beginPath();
       ctx.arc(m.x, m.y, 0.5 + m.z * 1.3, 0, 6.2832);
       ctx.fill();

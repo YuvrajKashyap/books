@@ -383,6 +383,7 @@ export function Stage(props: Props) {
     let frames = 0;
     let lastTagSlot: HTMLElement | undefined;
     let lastTagCamera = "";
+    let lastWorldTransform = "";
     let lastTagPlan: typeof props.plan | undefined;
     let tagDirty = true;
     let tagAnimations: Animation[] = [];
@@ -419,7 +420,9 @@ export function Stage(props: Props) {
       gauge: "",
       gaugeEl: null as HTMLElement | null,
     };
-    const order: { d: number; i: number }[] = [];
+    const order: number[] = [];
+    const distances = new Float64Array(400);
+    const byDistance = (a: number, b: number) => distances[a] - distances[b];
     const staged = new Float32Array(400 * 4);
 
     // One frame of the whole scene. With snap, nothing eases: every value is
@@ -467,7 +470,12 @@ export function Stage(props: Props) {
         stage.style.perspectiveOrigin = `${ox}px ${oy}px`;
         fabric.setOrigin(oy, ox);
       }
-      world.style.transform = `translate3d(${ox}px,${oy}px,0) translateZ(${v.P}px) rotateX(${(-cam.pitch).toFixed(5)}rad) translate3d(0,${cam.eyeH.toFixed(2)}px,${(-cam.ez).toFixed(2)}px)`;
+      const worldTransform = `translate3d(${ox}px,${oy}px,0) translateZ(${v.P}px) rotateX(${(-cam.pitch).toFixed(5)}rad) translate3d(0,${cam.eyeH.toFixed(2)}px,${(-cam.ez).toFixed(2)}px)`;
+
+      if (worldTransform !== lastWorldTransform) {
+        world.style.transform = worldTransform;
+        lastWorldTransform = worldTransform;
+      }
 
       const b = Math.floor(m.s);
       if (b !== lastBase) {
@@ -565,18 +573,17 @@ export function Stage(props: Props) {
         fabric.wells.set(staged.subarray(0, n * 4));
         fabric.wellCount = n;
       } else {
-        order.length = 0;
-        for (let i = 0; i < n; i++)
-          order.push({
-            d:
-              Math.abs(cam.ez - staged[i * 4 + 1] - NEAR) -
-              staged[i * 4 + 2] * 4,
-            i,
-          });
-        order.sort((a, c) => a.d - c.d);
+        order.length = n;
+        for (let i = 0; i < n; i++) {
+          order[i] = i;
+          distances[i] =
+            Math.abs(cam.ez - staged[i * 4 + 1] - NEAR) - staged[i * 4 + 2] * 4;
+        }
+        order.sort(byDistance);
         for (let k = 0; k < max; k++) {
-          const i = order[k].i * 4;
-          fabric.wells.set(staged.subarray(i, i + 4), k * 4);
+          const from = order[k] * 4;
+          for (let j = 0; j < 4; j++)
+            fabric.wells[k * 4 + j] = staged[from + j];
         }
         fabric.wellCount = max;
       }
@@ -693,7 +700,7 @@ export function Stage(props: Props) {
       if (tag && L.target) {
         const slot = regs.current.get(L.target)?.el;
         const camera = [
-          world.style.transform,
+          worldTransform,
           ox,
           oy,
           v.w,

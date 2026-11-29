@@ -3,6 +3,7 @@
 // from the viewport keep only bare buttons so tab order survives.
 import {
   memo,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -360,6 +361,19 @@ const ShelfRow = memo(function ShelfRow({
   width,
 }: RowProps) {
   const covers = layout === "covers";
+  // React keeps the same slot when its detailed faces mount or unmount.
+  // Register only when the slot node itself changes.
+  const registerBook = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!el) return;
+      const id = el.dataset.bookId!;
+      bookEls.current.set(id, el);
+      return () => {
+        bookEls.current.delete(id);
+      };
+    },
+    [bookEls],
+  );
   const [prepared, setPrepared] = useState<Set<string>>(() => new Set());
   // Keep jackets on the visible side of the perspective origin and during turns.
   const hadCovers = useRef(covers);
@@ -410,10 +424,8 @@ const ShelfRow = memo(function ShelfRow({
             <div
               key={book.id}
               className={cls}
-              ref={(el) => {
-                if (el) bookEls.current.set(book.id, el);
-                else bookEls.current.delete(book.id);
-              }}
+              data-book-id={book.id}
+              ref={registerBook}
               style={
                 {
                   left: p.x,
