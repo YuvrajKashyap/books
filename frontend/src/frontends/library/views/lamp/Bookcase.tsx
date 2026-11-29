@@ -74,6 +74,7 @@ export function pack(
   const head = mid ? 30 : 22;
   const shelfH = Math.round(bookH * 1.1) + head + boardH;
   const minGap = covers ? (mid ? 14 : 8) : 1;
+  const minDepth = mid ? 13 : covers ? 11 : 20;
   const maxGap = covers ? 46 : 5;
   const avail = Math.max(120, width - pad * 2);
   const rows: Placed[][] = [];
@@ -83,7 +84,7 @@ export function pack(
     const art = arts.get(book.id);
     if (!art) continue;
     const h = Math.round(bookH * art.heightScale);
-    const t = Math.max(mid ? 13 : 11, Math.round((art.depth * bookH) / 190));
+    const t = Math.max(minDepth, Math.round((art.depth * bookH) / 190));
     const cw = Math.round(h * 0.665);
     const w = covers ? cw : t;
     if (row.length && used + minGap + w > avail) {

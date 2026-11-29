@@ -1856,6 +1856,16 @@ html:has(.fx-lamplit.is-reading) {
 /* --------------------------------------------------------------- phones */
 
 @media (max-width: 719px) {
+  /* Reflected light keeps the printed spines legible beyond the bulb's pool. */
+  .fx-lamplit:not(.is-off):not(.is-reading) .lm-hole {
+    opacity: 0.34;
+  }
+  .fx-lamplit:not(.is-off) .warm {
+    opacity: 0.38;
+  }
+  .fx-lamplit:not(.is-off) .shelf-shade {
+    background: linear-gradient(180deg, #160c0680, #160c062b 36%, transparent);
+  }
   .fx-lamplit {
     --post: 7px;
   }
