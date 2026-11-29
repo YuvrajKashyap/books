@@ -55,14 +55,21 @@ for key, jacket in jackets.items():
     font = ("georgiab","ARIALNB","bahnschrift","palab","impact","georgiai")[seed % 6]
     depth = 20 + seed % 16
     if title in directed: base, ink, accent, font, depth = directed[title]
-    h, w = depth * 4, 684
+    # The shelf derives physical thickness from page count and height from
+    # the edition scale. Typeset at that aspect ratio before mapping the
+    # finished binding edge-to-edge onto its 3D face.
+    depth = jacket.get("depth", depth)
+    pages = jacket.get("pages")
+    thickness = min(62, max(10, int(5 + pages * .057 + .5))) if pages else depth
+    w = 760
+    h = round(w * thickness / (190 * jacket.get("heightScale", 1)))
     art = Image.new("RGB",(w,h),base)
     draw = ImageDraw.Draw(art)
-    # A narrow fragment of the actual jacket becomes the printed tailcap.
+    # Two small foil rules finish the foot without printing a cropped jacket fragment.
     cap = 24 + seed % 23
-    strip = cover.crop((0,int(cover.height*.28),cover.width,int(cover.height*.48))).resize((cap,h))
-    art.paste(strip,(w-cap,0))
-    draw.rectangle((w-cap-5,0,w-cap-1,h),fill=accent)
+    margin = max(5, round(h * .12))
+    draw.line((w-cap, margin, w-cap, h-margin), fill=ink, width=2)
+    draw.line((w-cap+6, margin, w-cap+6, h-margin), fill=accent, width=3)
     if seed % 3 == 0:
         draw.rectangle((0,0,9,h),fill=accent)
     elif seed % 3 == 1:
@@ -71,7 +78,15 @@ for key, jacket in jackets.items():
     lines = textwrap.wrap(label, width=36,break_long_words=False) if len(label)>42 else [label]
     text = "\n".join(lines)
     fs = min(68, int(h*.54)) if len(lines)==1 else min(38,int(h*.34))
-    f = fitted(max(lines,key=len), font, fs, w-cap-40)
+    # Fit every line, including italic overhang and multi-line descenders.
+    while True:
+        f = ImageFont.truetype(str(fonts / (font + ".ttf")), fs)
+        bounds = draw.multiline_textbbox((20, h*.39), text, font=f, anchor="lm", spacing=0)
+        if bounds[0] >= 8 and bounds[1] >= 3 and bounds[2] <= w-cap-12 and bounds[3] <= h*.70:
+            break
+        fs -= 1
+        if fs < 8:
+            raise ValueError(f"Title does not fit: {title}")
     draw.multiline_text((20,h*.39),text,fill=ink,font=f,anchor="lm",spacing=0)
     by = author.upper()
     draw.text((22,h*.83),by,fill=ink,font=fitted(by,"ARIALNB",min(21,int(h*.20)),w-cap-48),anchor="lm")
@@ -81,4 +96,4 @@ for key, jacket in jackets.items():
     filename = hashlib.sha256(raw).hexdigest()[:16]+".webp"
     (out/filename).write_bytes(raw)
     jacket.update(spine="/bindings/"+filename, depth=depth)
-manifest.write_text(json.dumps(jackets,indent=2,sort_keys=True),encoding="utf-8")
+manifest.write_text(json.dumps(jackets,indent=2,sort_keys=True,ensure_ascii=False)+"\n",encoding="utf-8")

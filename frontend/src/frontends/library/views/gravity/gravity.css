@@ -1852,5 +1852,5 @@ html:has(.fx-gravity.is-reading) {
 .fx-gravity .gw-spine img,
 .fx-gravity .gj-spine img,
 .fx-gravity .gs-shelf.is-spine img {
-  object-fit: contain;
+  object-fit: fill;
 }

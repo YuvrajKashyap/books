@@ -2072,5 +2072,5 @@ html:has(.fx-rotunda) body {
 .fx-rotunda .face.spine img,
 .fx-rotunda .rf.spine img,
 .fx-rotunda .flat-bay.spines img {
-  object-fit: contain;
+  object-fit: fill;
 }
