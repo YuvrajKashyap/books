@@ -1,13 +1,12 @@
-/* The shared nav. On a desktop: a book spine standing at the left edge. On a
-   phone: a slim bar at the top. One shape everywhere; each room binds it in
-   its own material, and the bindings crossfade when the room changes.
+/* The phone nav: a slim bar at the top. Each room binds it in its own
+   material, and the bindings crossfade when the room changes. The desktop
+   bar lives in deck.css.
 
    Bindings
      lamp     oxblood leather, raised bands, gold leaf
      rotunda  navy book cloth, double gilt rules, star tooling
      gravity  dark glass, cyan hairline, ruler ticks, amber light       */
 
-.fx-rail,
 .fx-bar {
   /* study: leather and gold leaf (the default binding) */
   --n-ink: #f6e3b8;
@@ -62,7 +61,7 @@
   -webkit-font-smoothing: antialiased;
   transition: color 0.45s ease;
 }
-.fx-rail[data-skin="rotunda"],
+
 .fx-bar[data-skin="rotunda"] {
   /* navy cloth and gilt */
   --n-ink: #f3e7c6;
@@ -91,7 +90,7 @@
   --n-value-style: italic;
   --n-value-size: 18px;
 }
-.fx-rail[data-skin="gravity"],
+
 .fx-bar[data-skin="gravity"] {
   /* glass and amber */
   --n-ink: #e1ecf0;
@@ -121,10 +120,6 @@
   --n-value-size: 13px;
 }
 
-.fx-rail,
-.fx-rail *,
-.fx-rail *::before,
-.fx-rail *::after,
 .fx-bar,
 .fx-bar *,
 .fx-bar *::before,
@@ -230,9 +225,7 @@
 
 /* ---- shared parts ------------------------------------------------------ */
 
-.fx-rail button,
 .fx-bar button,
-.fx-rail a,
 .fx-bar a {
   appearance: none;
   margin: 0;
@@ -244,20 +237,20 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.fx-rail :focus-visible,
+
 .fx-bar :focus-visible {
   outline: 2px solid var(--n-ink);
   outline-offset: 2px;
 }
-.fx-rail input:focus-visible,
+
 .fx-bar input:focus-visible {
   outline: 0;
 }
-.fx-rail svg,
+
 .fx-bar svg {
   flex: none;
 }
-.fx-rail [aria-pressed="true"],
+
 .fx-bar [aria-pressed="true"] {
   color: var(--n-on);
   background: var(--n-on-bg);
@@ -287,432 +280,13 @@
 .fx-nav-tick {
   opacity: 0;
 }
-
-/* ---- the spine (desktop) ---------------------------------------------- */
-
-.fx-rail {
-  position: fixed;
-  left: 14px;
-  top: 14px;
-  bottom: 14px;
-  z-index: 1001; /* above the veil: it stays while rooms change */
-  width: 76px;
-  transition:
-    opacity 0.4s ease,
-    filter 0.4s ease,
-    color 0.45s ease;
-}
-/* While a book is open the spine stays where it is, quiet and out of
-   reach, so the reader can centre in the same free area as the room. */
-.fx-rail.is-away {
-  opacity: 0.32;
-  filter: saturate(0.6) brightness(0.8);
-  pointer-events: none;
-}
-.fx-rail-spine {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 16px 9px;
-  gap: 5px;
-  border-radius: var(--n-radius);
-  isolation: isolate;
-  transition: border-radius 0.5s ease;
-}
-
-/* Head and foot caps: a rolled edge on leather, a gilt star on cloth, a
-   tick on glass. */
-.fx-rail-cap {
-  flex: none;
-  align-self: center;
-  width: 30px;
-  height: 6px;
-  margin: -4px 0 4px;
-  border-radius: 3px;
-  background: var(--n-gold);
-  opacity: 0.75;
-  transition: opacity 0.4s ease;
-}
-.fx-rail-cap.is-foot {
-  margin: 4px 0 -4px;
-}
-[data-skin="lamp"] .fx-rail-cap {
-  height: 3px;
-  width: 40px;
-  box-shadow: 0 5px 0 -1px #e8c46f66;
-}
-[data-skin="rotunda"] .fx-rail-cap {
-  width: 9px;
-  height: 9px;
-  border-radius: 1px;
-  rotate: 45deg;
-  box-shadow: 0 0 10px #e8c56f80;
-}
-[data-skin="gravity"] .fx-rail-cap {
-  width: 18px;
-  height: 1px;
-  border-radius: 0;
-  background: #7fe8ff;
-  box-shadow: 0 0 8px #7fe8ff;
-}
-
-/* A raised band across the spine. */
-.fx-rail-band-rule {
-  flex: none;
-  height: 8px;
-  margin: 3px -9px;
-  background: var(--n-ridge);
-  opacity: 0.9;
-}
-[data-skin="rotunda"] .fx-rail-band-rule,
-[data-skin="gravity"] .fx-rail-band-rule {
-  height: 1px;
-  margin: 8px 4px;
-}
-[data-skin="rotunda"] .fx-rail-band-rule {
-  box-shadow: 0 3px 0 #dcb96a33;
-}
-
-.fx-rail-rooms {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-/* The foot packs two to a row: order and the key, the layout switch, then
-   the room's own instrument. */
-.fx-rail-foot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "order owner"
-    "layout layout"
-    "slot slot";
-  gap: 4px;
-}
-.fx-rail-foot > .fx-rail-tool:first-child {
-  grid-area: order;
-}
-.fx-rail-owner {
-  grid-area: owner;
-}
-.fx-rail-layout {
-  grid-area: layout;
-}
-.fx-rail-slot {
-  grid-area: slot;
-}
-.fx-rail-room,
-.fx-rail-find,
-.fx-rail-tool {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 44px;
-  border-radius: var(--n-item);
-  color: var(--n-dim);
-  transition:
-    color 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.25s ease,
-    border-radius 0.5s ease;
-}
-.fx-rail-tool {
-  height: 38px;
-}
-.fx-rail-room:hover,
-.fx-rail-find:hover,
-.fx-rail-tool:hover {
-  color: var(--n-ink);
-  background-color: var(--n-hover);
-}
-.fx-rail-find[data-on],
-.fx-rail-tool[data-on] {
-  color: var(--n-ink);
-}
-.fx-rail-find[aria-expanded="true"],
-.fx-rail-tool[aria-expanded="true"] {
-  color: var(--n-ink);
-  background-color: var(--n-hover);
-  box-shadow: inset 0 0 0 1px var(--n-rule);
-}
-.fx-rail-badge {
-  position: absolute;
-  right: 5px;
-  top: 5px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 9px;
-  background: var(--n-on-bg);
-  box-shadow: var(--n-on-glow);
-  color: var(--n-on);
-  font: 600 9.5px / 17px var(--n-label);
-  font-style: normal;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The categories, as bands with their names running down the spine. */
-.fx-rail-bands {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-}
-.fx-rail-band {
-  position: relative;
-  display: flex;
-  flex: 1 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 11px 0;
-  border-radius: var(--n-item);
-  color: var(--n-dim);
-  transition:
-    color 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.25s ease,
-    opacity 0.3s ease,
-    flex-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.fx-rail-band + .fx-rail-band::before {
-  /* the hairline between bands */
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  top: 0;
-  height: 1px;
-  background: var(--n-rule);
-}
-.fx-rail-band[aria-pressed="true"]::before,
-.fx-rail-band[aria-pressed="true"] + .fx-rail-band::before {
-  opacity: 0;
-}
-.fx-rail-band[aria-pressed="true"] {
-  flex-grow: 1.35;
-}
-.fx-rail-band:hover {
-  color: var(--n-ink);
-  background-color: var(--n-hover);
-}
-.fx-rail-band[data-empty] {
-  opacity: 0.38;
-}
-.fx-rail-name {
-  writing-mode: vertical-rl;
-  font: var(--n-name-weight) var(--n-name-size) / 1 var(--n-name);
-  letter-spacing: var(--n-name-track);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-/* Leather and cloth: the names are stamped in gold. */
-[data-skin="lamp"] .fx-rail-band:not([aria-pressed="true"]) .fx-rail-name,
-[data-skin="rotunda"] .fx-rail-band:not([aria-pressed="true"]) .fx-rail-name {
-  background: var(--n-gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1px 0 #0000009e);
-}
-[data-skin="lamp"] .fx-rail-band:not([aria-pressed="true"]) .fx-rail-name {
-  font-variation-settings: "opsz" 24;
-}
-/* The count runs alongside the name, like a volume number. */
-.fx-rail-band em {
-  writing-mode: vertical-rl;
-  font: var(--n-value-style) 500 calc(var(--n-value-size) - 3px) / 1
-    var(--n-value);
-  font-variant-numeric: tabular-nums lining-nums;
-  color: inherit;
-  opacity: 0.7;
-}
-.fx-rail-band[aria-pressed="true"] em {
-  opacity: 1;
-}
-
-/* Layout: a little two-key switch. */
-.fx-rail-layout {
-  display: flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: calc(var(--n-item) + 2px);
-  background: var(--n-field);
-  box-shadow: inset 0 0 0 1px var(--n-field-edge);
-}
-.fx-rail-layout .fx-rail-tool {
-  flex: 1;
-  height: 32px;
-}
-
-/* A room's own instrument, stacked to fit the spine. */
-.fx-rail-slot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "read read"
-    "prev next";
-  gap: 2px;
-  padding: 4px 0 2px;
-  border-top: 1px solid var(--n-rule);
-  border-bottom: 1px solid var(--n-rule);
-}
-.fx-rail-slot:empty {
-  display: none;
-}
-.fx-rail-slot > :first-child {
-  grid-area: prev;
-}
-.fx-rail-slot > .fx-dock-read {
-  grid-area: read;
-}
-.fx-rail-slot > :last-child {
-  grid-area: next;
-}
-.fx-rail .fx-dock-tool {
-  display: grid;
-  place-items: center;
-  height: 30px;
-  border-radius: var(--n-item);
-  color: var(--n-dim);
-  transition:
-    color 0.25s ease,
-    background-color 0.25s ease;
-}
-.fx-rail .fx-dock-tool:hover:not(:disabled, [aria-disabled="true"]) {
-  color: var(--n-ink);
-  background-color: var(--n-hover);
-}
-.fx-rail .fx-dock-tool:disabled,
-.fx-rail .fx-dock-tool[aria-disabled="true"] {
-  opacity: 0.3;
-  cursor: default;
-}
-/* The rotunda steps left and right round the room; on a spine that reads as
-   up and down. */
-.fx-rail[data-skin="rotunda"] .fx-dock-tool svg {
-  rotate: 90deg;
-}
-.fx-rail .fx-dock-read {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 0;
-  text-align: center;
-}
-.fx-rail .fx-dock-read small {
-  color: var(--n-faint);
-  font: 500 8.5px / 1 var(--n-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.fx-rail .fx-dock-read b {
-  max-width: 58px;
-  overflow: hidden;
-  color: var(--n-ink);
-  font: var(--n-value-style) 500 calc(var(--n-value-size) - 2px) / 1
-    var(--n-value);
-  font-variant-numeric: tabular-nums lining-nums;
-  white-space: nowrap;
-  text-overflow: clip;
-}
-.fx-rail-owner {
-  color: var(--n-faint);
-}
-
-/* Name tags that slide out beside the spine. */
-.fx-rail-tip {
-  position: absolute;
-  left: calc(100% + 18px);
-  top: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  background: var(--n-pop);
-  box-shadow:
-    0 0 0 1px var(--n-pop-edge),
-    0 14px 30px -6px #000c;
-  white-space: nowrap;
-  text-align: left;
-  opacity: 0;
-  translate: -6px -50%;
-  pointer-events: none;
-  transition:
-    opacity 0.18s ease,
-    translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
-  text-shadow: none;
-}
-.fx-rail-tip b {
-  color: var(--n-ink);
-  font: var(--n-value-style) 500 var(--n-value-size) / 1 var(--n-value);
-}
-.fx-rail-tip small {
-  color: var(--n-faint);
-  font: 500 9.5px / 1 var(--n-label);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-:is(.fx-rail-room, .fx-rail-find, .fx-rail-tool):is(:hover, :focus-visible)
-  > .fx-rail-tip {
-  opacity: 1;
-  translate: 0 -50%;
-}
-:is(.fx-rail-find, .fx-rail-tool)[aria-expanded="true"] > .fx-rail-tip {
-  opacity: 0;
-}
-
-/* Panels that open beside the spine. */
-.fx-rail-fly {
-  position: absolute;
-  left: calc(100% + 14px);
-  margin: 0;
-  padding: 8px;
-  list-style: none;
-  border-radius: 12px;
-  background: var(--n-pop);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow:
-    0 0 0 1px var(--n-pop-edge),
-    0 30px 60px -12px #000e;
-  outline: 0;
-  transform-origin: 0 50%;
-  animation: fx-nav-fly 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
 @keyframes fx-nav-fly {
   from {
     opacity: 0.4;
     transform: translateX(-8px) scale(0.98);
   }
 }
-.fx-rail-search {
-  width: min(380px, calc(100vw - 140px));
-  padding: 10px;
-}
-.fx-rail-search label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0 10px 0 14px;
-  border-radius: 9px;
-  background: var(--n-field);
-  box-shadow: inset 0 0 0 1px var(--n-field-edge);
-  color: var(--n-dim);
-}
-.fx-rail-search label:focus-within {
-  box-shadow:
-    inset 0 0 0 1px var(--n-ink),
-    0 0 0 4px var(--n-rule);
-  color: var(--n-ink);
-}
-.fx-rail-search input,
+
 .fx-bar-search input {
   flex: 1;
   min-width: 0;
@@ -725,110 +299,14 @@
   font: var(--n-value-style) 500 calc(var(--n-value-size) + 4px) / 1.1
     var(--n-value);
 }
-.fx-rail-search input::placeholder,
+
 .fx-bar-search input::placeholder {
   color: var(--n-faint);
   opacity: 1;
 }
-.fx-rail-search input::-webkit-search-cancel-button,
+
 .fx-bar-search input::-webkit-search-cancel-button {
   display: none;
-}
-.fx-rail-search p {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0;
-  padding: 10px 4px 2px;
-  color: var(--n-dim);
-  font: 500 10px / 1 var(--n-label);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.fx-rail-search kbd {
-  padding: 3px 6px;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 1px var(--n-field-edge);
-  color: var(--n-faint);
-  font: 500 9.5px / 1 var(--n-label);
-}
-.fx-rail-sort {
-  min-width: 210px;
-}
-.fx-rail-sort li[role="option"] {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 0 14px 0 10px;
-  border-radius: 7px;
-  color: var(--n-dim);
-  font: var(--n-value-style) 500 var(--n-value-size) / 1 var(--n-value);
-  cursor: pointer;
-}
-.fx-rail-sort li[data-at] {
-  color: var(--n-ink);
-  background: var(--n-hover);
-}
-.fx-rail-sort li[aria-selected="true"] {
-  color: var(--n-ink);
-}
-.fx-rail-sort li[aria-selected="true"] .fx-nav-tick {
-  opacity: 1;
-}
-
-/* Short windows: everything a little tighter. */
-@media (max-height: 820px) {
-  .fx-rail {
-    top: 10px;
-    bottom: 10px;
-  }
-  .fx-rail-spine {
-    padding: 10px 8px;
-    gap: 3px;
-  }
-  .fx-rail-cap {
-    display: none;
-  }
-  .fx-rail-room,
-  .fx-rail-find {
-    height: 34px;
-  }
-  .fx-rail-rooms {
-    gap: 2px;
-  }
-  .fx-rail-tool {
-    height: 30px;
-  }
-  .fx-rail-layout .fx-rail-tool {
-    height: 28px;
-  }
-  .fx-rail .fx-dock-tool {
-    height: 26px;
-  }
-  .fx-rail-band {
-    padding: 7px 0;
-  }
-  .fx-rail-name {
-    font-size: calc(var(--n-name-size) - 1.5px);
-    letter-spacing: calc(var(--n-name-track) - 0.07em);
-  }
-  .fx-rail-band-rule {
-    margin-block: 1px;
-  }
-  [data-skin="rotunda"] .fx-rail-band-rule,
-  [data-skin="gravity"] .fx-rail-band-rule {
-    margin-block: 5px;
-  }
-}
-@media (max-height: 700px) {
-  .fx-rail-spine {
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-  .fx-rail-slot .fx-dock-read small {
-    display: none;
-  }
 }
 
 /* ---- the top bar (phones) ---------------------------------------------- */
@@ -1096,8 +574,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-rail,
-  .fx-rail *,
   .fx-bar,
   .fx-bar *,
   .fx-nav-mat {
