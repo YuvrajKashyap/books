@@ -17,7 +17,6 @@ import {
   type ShelfBook,
 } from "../../../../shared/catalogue";
 import type { Lamp, SceneShelf } from "./lamp";
-import type { PullHandle } from "./Pull";
 import { Walnut } from "./Walnut";
 
 export type Layout = "spines" | "covers";
@@ -147,7 +146,6 @@ type Props = {
   lampRef: RefObject<Lamp | null>;
   bookEls: RefObject<Map<string, HTMLDivElement>>;
   rootRef: RefObject<HTMLDivElement | null>;
-  pullRef: RefObject<PullHandle | null>;
   onOpen: (id: string) => void;
 };
 
@@ -161,16 +159,9 @@ export const Bookcase = memo(function Bookcase({
   lampRef,
   bookEls,
   rootRef,
-  pullRef,
   onOpen,
 }: Props) {
   const { rows, shelfH, bookH, boardH, pad } = packing;
-  // One hover at a time: a short wait so sweeping the pointer along a row
-  // does not drag every book out on the way.
-  const intent = useRef(0);
-  const lastPointer = useRef("mouse");
-  const leftAt = useRef(0); // when the pointer last left a pulled book
-  useEffect(() => () => window.clearTimeout(intent.current), []);
   const [near, setNear] = useState<Set<number>>(() => new Set());
   const shelfEls = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -329,13 +320,9 @@ export const Bookcase = memo(function Bookcase({
             leaving,
             outId,
             bookEls,
-            pullRef,
             onOpen,
             shelfH,
             boardH,
-            intent,
-            lastPointer,
-            leftAt,
             shelfEls,
           }}
           real={near.has(index)}
@@ -354,7 +341,6 @@ type RowProps = Pick<
   | "leaving"
   | "outId"
   | "bookEls"
-  | "pullRef"
   | "onOpen"
 > & {
   row: Placed[];
@@ -363,9 +349,6 @@ type RowProps = Pick<
   width: number;
   shelfH: number;
   boardH: number;
-  intent: RefObject<number>;
-  lastPointer: RefObject<string>;
-  leftAt: RefObject<number>;
   shelfEls: RefObject<(HTMLDivElement | null)[]>;
 };
 
@@ -378,13 +361,9 @@ const ShelfRow = memo(function ShelfRow({
   leaving,
   outId,
   bookEls,
-  pullRef,
   onOpen,
   shelfH,
   boardH,
-  intent,
-  lastPointer,
-  leftAt,
   shelfEls,
   real,
   width,
@@ -403,10 +382,6 @@ const ShelfRow = memo(function ShelfRow({
     },
     [bookEls],
   );
-  const [prepared, setPrepared] = useState<Set<string>>(() => new Set());
-  // Keep jackets on the visible side of the perspective origin and during turns.
-  const prepare = (id: string) =>
-    setPrepared((old) => (old.has(id) ? old : new Set(old).add(id)));
   return (
     <div
       className="shelf"
@@ -427,24 +402,11 @@ const ShelfRow = memo(function ShelfRow({
             (dim ? " is-dim" : matchIds ? " is-match" : "") +
             (leaving !== null && book.focus !== leaving ? " is-leaving" : "") +
             (outId === book.id ? " is-out" : "");
-          const turning = covers || switched || prepared.has(book.id);
+          const turning = covers || switched;
           const showJacket = turning || p.x + p.t <= width / 2 + 8;
           const showBack = turning || p.x >= width / 2 - 8;
           const src =
             covers && p.cw >= 130 ? art.front : (art.small ?? art.front);
-          const pull = (slot: HTMLElement, keyed: boolean, touch = false) =>
-            pullRef.current?.pull({
-              id: book.id,
-              slot,
-              title: art.title,
-              author: book.author,
-              art,
-              h: p.h,
-              t: p.t,
-              layout,
-              keyed,
-              touch,
-            });
           return (
             <div
               key={book.id}
@@ -466,29 +428,7 @@ const ShelfRow = memo(function ShelfRow({
                 } as CSSProperties
               }
               onPointerEnter={(e) => {
-                if (e.pointerType !== "mouse") return;
-                const slot = e.currentTarget;
-                if (!turning) prepare(book.id);
-                window.clearTimeout(intent.current);
-                // Sweeping along a row hands the light from book to
-                // book quickly; arriving from elsewhere waits a beat.
-                const sweeping =
-                  pullRef.current?.current() ||
-                  performance.now() - leftAt.current < 260;
-                intent.current = window.setTimeout(
-                  () => {
-                    warmNote(book.id);
-                    pull(slot, false);
-                  },
-                  sweeping ? 55 : 120,
-                );
-              }}
-              onPointerLeave={(e) => {
-                if (e.pointerType !== "mouse") return;
-                window.clearTimeout(intent.current);
-                if (pullRef.current?.current() === book.id)
-                  leftAt.current = performance.now();
-                pullRef.current?.release(book.id);
+                if (e.pointerType === "mouse" && !dim) warmNote(book.id);
               }}
             >
               {real ? (
@@ -548,45 +488,8 @@ const ShelfRow = memo(function ShelfRow({
                 inert={dim}
                 data-search-match={matchIds && !dim ? true : undefined}
                 aria-label={art.title + " by " + book.author}
-                onPointerDown={(e) => {
-                  lastPointer.current = e.pointerType;
-                }}
-                onKeyDown={() => {
-                  lastPointer.current = "key";
-                }}
-                onClick={(e) => {
-                  const slot = e.currentTarget.parentElement;
-                  // A finger has no hover: the first tap draws the
-                  // book out, the second opens it.
-                  if (
-                    slot &&
-                    lastPointer.current !== "mouse" &&
-                    lastPointer.current !== "key" &&
-                    pullRef.current?.current() !== book.id
-                  ) {
-                    if (!turning) prepare(book.id);
-                    warmNote(book.id);
-                    pull(slot, false, true);
-                    return;
-                  }
-                  window.clearTimeout(intent.current);
-                  onOpen(book.id);
-                }}
-                onFocus={(e) => {
-                  const hit = e.currentTarget;
-                  const slot = hit.parentElement;
-                  // Focus put back by the reader closing stays quiet.
-                  if (hit.dataset.quiet) {
-                    delete hit.dataset.quiet;
-                    return;
-                  }
-                  if (slot && hit.matches(":focus-visible")) {
-                    if (!turning) prepare(book.id);
-                    warmNote(book.id);
-                    pull(slot, true);
-                  }
-                }}
-                onBlur={() => pullRef.current?.release(book.id)}
+                onFocus={() => warmNote(book.id)}
+                onClick={() => onOpen(book.id)}
               />
             </div>
           );

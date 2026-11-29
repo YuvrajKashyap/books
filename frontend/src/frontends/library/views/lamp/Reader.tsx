@@ -18,7 +18,6 @@ import {
 } from "../../../../shared/catalogue";
 import type { Lamp } from "./lamp";
 import type { Layout } from "./Bookcase";
-import { PULLED_TURN } from "./Pull";
 
 const REST_Y = 24;
 const REST_X = -5;
@@ -64,7 +63,7 @@ export function Reader({
   layout: Layout;
   reduced: boolean;
   // Where the book is on the page, and whether its cover already faces out.
-  origin: (id: string) => { rect: DOMRect; facing: boolean } | null;
+  origin: (id: string) => DOMRect | null;
   lampRef: RefObject<Lamp | null>;
   onClose: () => void;
   onClosed: () => void;
@@ -156,13 +155,13 @@ export function Reader({
     const el = flyEl.current;
     if (!el) return;
     const found = origin(book.id);
-    const from = fly && !reduced && found ? found.rect : null;
+    const from = fly && !reduced ? found : null;
     if (from) {
       const box = el.getBoundingClientRect();
       const dx = from.left + from.width / 2 - (box.left + box.width / 2);
       const dy = from.top + from.height / 2 - (box.top + box.height / 2);
       const s = from.height / box.height;
-      spin.ry = found?.facing ? PULLED_TURN : layout === "spines" ? 90 : 0;
+      spin.ry = layout === "spines" ? 90 : 0;
       spin.rx = 0;
       el.animate(
         [
@@ -218,7 +217,7 @@ export function Reader({
     if (!closing) return;
     setOpen(false);
     const el = flyEl.current;
-    const to = el && !reduced ? (origin(book.id)?.rect ?? null) : null;
+    const to = el && !reduced ? origin(book.id) : null;
     let wait = reduced ? 120 : 340;
     let flight: Animation | undefined;
     if (el && to) {

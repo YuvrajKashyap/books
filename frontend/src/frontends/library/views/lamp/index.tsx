@@ -31,7 +31,6 @@ import {
 import { site, useTitle } from "../../../../shared/site";
 import { focusShelfSearch } from "../../Dock";
 import { Bookcase, pack, type Layout } from "./Bookcase";
-import { Pull, type PullHandle } from "./Pull";
 import { LampView } from "./LampView";
 import { Reader } from "./Reader";
 import { Walnut } from "./Walnut";
@@ -82,7 +81,6 @@ export default function OneLamp() {
   const corniceRef = useRef<HTMLDivElement>(null);
   const pedimentRef = useRef<HTMLElement>(null);
   const floorRef = useRef<HTMLDivElement>(null);
-  const pullRef = useRef<PullHandle | null>(null);
 
   const [on, setOn] = useState(true);
   const [adjusted, setAdjusted] = useState(false);
@@ -172,11 +170,6 @@ export default function OneLamp() {
     [order, arts, width, layout],
   );
 
-  // A new arrangement of the case puts any book that is out back first.
-  useEffect(() => {
-    pullRef.current?.release();
-  }, [packing]);
-
   // ---- the lamp follows what the visitor is doing ------------------------
 
   useEffect(() => {
@@ -186,7 +179,6 @@ export default function OneLamp() {
       pedimentRef.current,
       corniceRef.current,
       floorRef.current,
-      pullRef.current?.el() ?? null,
     ]
       .filter((el): el is HTMLElement => Boolean(el))
       .map((el) => lamp.follow(el));
@@ -270,9 +262,6 @@ export default function OneLamp() {
 
   const open = useCallback(
     (id: string) => {
-      const pull = pullRef.current;
-      if (pull?.current() === id) pull.hold(id);
-      else pull?.release();
       setParams(
         (old) => {
           const next = new URLSearchParams(old);
@@ -305,8 +294,6 @@ export default function OneLamp() {
         window.requestAnimationFrame(() => {
           const hit = el?.querySelector<HTMLElement>(".bk-hit");
           if (!hit) return;
-          // Focus comes home with the book; it must not draw it out again.
-          hit.dataset.quiet = "1";
           hit.focus({ preventScroll: true });
         });
       }
@@ -314,29 +301,13 @@ export default function OneLamp() {
     });
   }, []);
   const origin = useCallback((id: string) => {
-    // A book already drawn out flies from where it is held.
-    const held = pullRef.current?.take(id);
-    if (held) return { rect: held, facing: true };
     const el = bookEls.current.get(id);
     if (!el || !el.querySelector(".bk-box")) return null;
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight || r.width === 0)
       return null;
-    return { rect: r, facing: false };
+    return r;
   }, []);
-  const bounds = useCallback(() => {
-    const box = shelvesRef.current?.getBoundingClientRect();
-    // A book drawn out stays clear of the shared nav: the rail down the
-    // left on a desktop, the bar across the top on a phone.
-    const nav = navRoom();
-    return {
-      left: Math.max(box ? box.left : 0, nav.left),
-      right: box ? box.right : document.documentElement.clientWidth,
-      top: nav.top,
-      bottom: window.innerHeight,
-    };
-  }, []);
-
   // ---- small things -------------------------------------------------------
 
   useShelfKeys({
@@ -446,7 +417,6 @@ export default function OneLamp() {
                     lampRef={lampRef}
                     bookEls={bookEls}
                     rootRef={shelvesRef}
-                    pullRef={pullRef}
                     onOpen={open}
                   />
                 )}
@@ -498,7 +468,6 @@ export default function OneLamp() {
         </div>
       )}
 
-      <Pull ref={pullRef} bounds={bounds} onOpen={open} />
 
       {reading && readingBook && readingArt && (
         <Reader
