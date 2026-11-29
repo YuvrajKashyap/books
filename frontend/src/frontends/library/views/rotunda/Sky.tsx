@@ -118,7 +118,8 @@ export const Sky = memo(
               layer = document.createElement("canvas");
               layer.width = cv.width;
               layer.height = cv.height;
-              const paint = layer.getContext("2d")!;
+              const cachedPaint = layer.getContext("2d");
+              const paint = cachedPaint ?? ctx;
               paint.setTransform(ratio, 0, 0, ratio, 0, 0);
               const glow = paint.createRadialGradient(
                 mx,
@@ -133,12 +134,15 @@ export const Sky = memo(
               glow.addColorStop(1, "rgba(120,140,220,0)");
               paint.fillStyle = glow;
               paint.fillRect(0, 0, w, h);
+              layer = cachedPaint ? layer : null;
               skyGlow.current = layer;
             }
-            ctx.save();
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.drawImage(layer, 0, 0);
-            ctx.restore();
+            if (layer) {
+              ctx.save();
+              ctx.setTransform(1, 0, 0, 1, 0, 0);
+              ctx.drawImage(layer, 0, 0);
+              ctx.restore();
+            }
             ctx.lineCap = "round";
             const smear = Math.abs(streak) > 0.006;
             const { cosines, sines } = angles.current;

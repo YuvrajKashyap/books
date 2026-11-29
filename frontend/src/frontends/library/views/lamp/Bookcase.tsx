@@ -139,6 +139,7 @@ function copySpineLight(el: HTMLSpanElement | null) {
 
 type Props = {
   packing: Packing;
+  switched: boolean;
   layout: Layout;
   matchIds: Set<string> | null; // null when nothing is being searched
   leaving: string | null; // the category about to be the only one left
@@ -153,6 +154,7 @@ type Props = {
 export const Bookcase = memo(function Bookcase({
   packing,
   layout,
+  switched,
   matchIds,
   leaving,
   outId,
@@ -322,6 +324,7 @@ export const Bookcase = memo(function Bookcase({
             row,
             index,
             layout,
+            switched,
             matchIds,
             leaving,
             outId,
@@ -345,7 +348,14 @@ export const Bookcase = memo(function Bookcase({
 
 type RowProps = Pick<
   Props,
-  "layout" | "matchIds" | "leaving" | "outId" | "bookEls" | "pullRef" | "onOpen"
+  | "layout"
+  | "switched"
+  | "matchIds"
+  | "leaving"
+  | "outId"
+  | "bookEls"
+  | "pullRef"
+  | "onOpen"
 > & {
   row: Placed[];
   index: number;
@@ -363,6 +373,7 @@ const ShelfRow = memo(function ShelfRow({
   row,
   index,
   layout,
+  switched,
   matchIds,
   leaving,
   outId,
@@ -394,10 +405,6 @@ const ShelfRow = memo(function ShelfRow({
   );
   const [prepared, setPrepared] = useState<Set<string>>(() => new Set());
   // Keep jackets on the visible side of the perspective origin and during turns.
-  const hadCovers = useRef(covers);
-  useLayoutEffect(() => {
-    if (covers) hadCovers.current = true;
-  }, [covers]);
   const prepare = (id: string) =>
     setPrepared((old) => (old.has(id) ? old : new Set(old).add(id)));
   return (
@@ -420,7 +427,7 @@ const ShelfRow = memo(function ShelfRow({
             (dim ? " is-dim" : matchIds ? " is-match" : "") +
             (leaving !== null && book.focus !== leaving ? " is-leaving" : "") +
             (outId === book.id ? " is-out" : "");
-          const turning = covers || hadCovers.current || prepared.has(book.id);
+          const turning = covers || switched || prepared.has(book.id);
           const showJacket = turning || p.x + p.t <= width / 2 + 8;
           const showBack = turning || p.x >= width / 2 - 8;
           const src =
