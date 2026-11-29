@@ -539,12 +539,35 @@
     padding-left: 8px;
   }
 }
-@media (max-width: 940px) {
-  .fx-deck-cats button em {
+/* At about 1024 a room's own instrument (the rotunda's stepper is the
+   widest) would push the key off the bar, so the last words go here. */
+@media (max-width: 1120px) {
+  .fx-deck-rooms button span {
     display: none;
   }
   .fx-deck-slot .fx-dock-read small {
     display: none;
+  }
+}
+@media (max-width: 940px) {
+  .fx-deck-cats button em {
+    display: none;
+  }
+  .fx-deck-search {
+    width: 118px;
+    min-width: 110px;
+  }
+  .fx-deck-search:focus-within {
+    width: 150px;
+  }
+  .fx-deck-cats button {
+    padding: 0 6px;
+  }
+  .fx-deck-rooms button {
+    padding: 0 9px;
+  }
+  .fx-deck-bar {
+    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
