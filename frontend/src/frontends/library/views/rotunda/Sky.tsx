@@ -16,8 +16,8 @@ export type SkyHandle = {
 };
 
 type Star = {
-  r: number;
-  a: number;
+  x: number;
+  y: number;
   s: number;
   b: number;
   p: number;
@@ -34,9 +34,11 @@ function makeStars(count: number) {
   const stars: Star[] = [];
   for (let i = 0; i < count; i++) {
     const big = rnd() > 0.93;
+    const r = Math.sqrt(rnd()) * 1.02,
+      a = rnd() * Math.PI * 2;
     stars.push({
-      r: Math.sqrt(rnd()) * 1.02,
-      a: rnd() * Math.PI * 2,
+      x: r * Math.cos(a),
+      y: r * Math.sin(a),
       s: big ? 1.3 + rnd() * 0.9 : 0.45 + rnd() * 0.7,
       b: big ? 0.9 : 0.35 + rnd() * 0.5,
       p: rnd() * 6.28,
@@ -70,6 +72,7 @@ export const Sky = memo(
     ref,
   ) {
     const canvas = useRef<HTMLCanvasElement>(null);
+    const skyGlow = useRef<HTMLCanvasElement | null>(null);
     const ringA = useRef<SVGGElement>(null);
     const ringB = useRef<SVGGElement>(null);
     const ringC = useRef<SVGGElement>(null);
@@ -78,6 +81,10 @@ export const Sky = memo(
     const irisSvg = useRef<SVGSVGElement>(null);
     const stars = useRef<Star[]>([]);
     const lastIris = useRef(-1);
+    const angles = useRef({
+      cosines: new Float64Array(5),
+      sines: new Float64Array(5),
+    });
     const w = Math.round(width),
       h = Math.round(width * 0.36);
 
@@ -102,19 +109,53 @@ export const Sky = memo(
             // The moon sits still while the stars wheel past it.
             const mx = cx + rx * 0.16,
               my = cy + ry * 0.56;
-            const glow = ctx.createRadialGradient(mx, my, 0, mx, my, rx * 0.5);
-            glow.addColorStop(0, "rgba(214,226,255,0.5)");
-            glow.addColorStop(0.12, "rgba(170,190,240,0.2)");
-            glow.addColorStop(1, "rgba(120,140,220,0)");
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, w, h);
+            let layer = skyGlow.current;
+            if (
+              !layer ||
+              layer.width !== cv.width ||
+              layer.height !== cv.height
+            ) {
+              layer = document.createElement("canvas");
+              layer.width = cv.width;
+              layer.height = cv.height;
+              const cachedPaint = layer.getContext("2d");
+              const paint = cachedPaint ?? ctx;
+              paint.setTransform(ratio, 0, 0, ratio, 0, 0);
+              const glow = paint.createRadialGradient(
+                mx,
+                my,
+                0,
+                mx,
+                my,
+                rx * 0.5,
+              );
+              glow.addColorStop(0, "rgba(214,226,255,0.5)");
+              glow.addColorStop(0.12, "rgba(170,190,240,0.2)");
+              glow.addColorStop(1, "rgba(120,140,220,0)");
+              paint.fillStyle = glow;
+              paint.fillRect(0, 0, w, h);
+              layer = cachedPaint ? layer : null;
+              skyGlow.current = layer;
+            }
+            if (layer) {
+              ctx.save();
+              ctx.setTransform(1, 0, 0, 1, 0, 0);
+              ctx.drawImage(layer, 0, 0);
+              ctx.restore();
+            }
             ctx.lineCap = "round";
             const smear = Math.abs(streak) > 0.006;
+            const { cosines, sines } = angles.current;
+            const steps = smear ? (Math.abs(streak) > 0.14 ? 4 : 2) : 0;
+            // Every star turns through the same angles, including its trail.
+            for (let k = 0; k <= steps; k++) {
+              const angle = steps ? rot - (streak * k) / steps : rot;
+              cosines[k] = Math.cos(angle);
+              sines[k] = Math.sin(angle);
+            }
             for (const s of stars.current) {
-              const a = s.a + rot;
-              const x = cx + Math.cos(a) * s.r * rx;
-              const y = cy + Math.sin(a) * s.r * ry;
-              const twinkle = 0.72 + 0.28 * Math.sin(time * 0.0013 + s.p);
+              const x = cx + (s.x * cosines[0] - s.y * sines[0]) * rx;
+              const y = cy + (s.x * sines[0] + s.y * cosines[0]) * ry;
               const tone =
                 s.hue > 0.82
                   ? "255,224,186"
@@ -126,16 +167,15 @@ export const Sky = memo(
                 ctx.lineWidth = s.s * 1.25;
                 ctx.beginPath();
                 ctx.moveTo(x, y);
-                const steps = Math.abs(streak) > 0.14 ? 4 : 2;
                 for (let k = 1; k <= steps; k++) {
-                  const b = a - (streak * k) / steps;
                   ctx.lineTo(
-                    cx + Math.cos(b) * s.r * rx,
-                    cy + Math.sin(b) * s.r * ry,
+                    cx + (s.x * cosines[k] - s.y * sines[k]) * rx,
+                    cy + (s.x * sines[k] + s.y * cosines[k]) * ry,
                   );
                 }
                 ctx.stroke();
               } else {
+                const twinkle = 0.72 + 0.28 * Math.sin(time * 0.0013 + s.p);
                 ctx.fillStyle = `rgba(${tone},${s.b * twinkle})`;
                 ctx.beginPath();
                 ctx.arc(x, y, s.s, 0, 6.2832);

@@ -114,6 +114,7 @@ export function Stage(props: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
+  const marks = useRef(new Map<number, HTMLElement>());
   const tagRef = useRef<HTMLDivElement>(null);
   const gaugeRef = useRef<HTMLElement>(null);
   const upRef = useRef<HTMLButtonElement>(null);
@@ -380,6 +381,25 @@ export function Stage(props: Props) {
     let lastOx = -1;
     let seenResize = resized.current;
     let frames = 0;
+    let lastTagSlot: HTMLElement | undefined;
+    let lastTagCamera = "";
+    let lastWorldTransform = "";
+    let lastTagPlan: typeof props.plan | undefined;
+    let tagDirty = true;
+    let tagAnimations: Animation[] = [];
+    const tagSize = new ResizeObserver(() => {
+      tagDirty = true;
+    });
+    const trackMotion = (event: Event) => {
+      if (
+        lastTagSlot &&
+        event.target instanceof Element &&
+        lastTagSlot.contains(event.target)
+      )
+        tagDirty = true;
+    };
+    world.addEventListener("transitionrun", trackMotion);
+    world.addEventListener("animationstart", trackMotion);
     let skyName = false;
     let lastPast = false;
     let lastTick = 0;
@@ -400,7 +420,9 @@ export function Stage(props: Props) {
       gauge: "",
       gaugeEl: null as HTMLElement | null,
     };
-    const order: { d: number; i: number }[] = [];
+    const order: number[] = [];
+    const distances = new Float64Array(400);
+    const byDistance = (a: number, b: number) => distances[a] - distances[b];
     const staged = new Float32Array(400 * 4);
 
     // One frame of the whole scene. With snap, nothing eases: every value is
@@ -448,7 +470,12 @@ export function Stage(props: Props) {
         stage.style.perspectiveOrigin = `${ox}px ${oy}px`;
         fabric.setOrigin(oy, ox);
       }
-      world.style.transform = `translate3d(${ox}px,${oy}px,0) translateZ(${v.P}px) rotateX(${(-cam.pitch).toFixed(5)}rad) translate3d(0,${cam.eyeH.toFixed(2)}px,${(-cam.ez).toFixed(2)}px)`;
+      const worldTransform = `translate3d(${ox}px,${oy}px,0) translateZ(${v.P}px) rotateX(${(-cam.pitch).toFixed(5)}rad) translate3d(0,${cam.eyeH.toFixed(2)}px,${(-cam.ez).toFixed(2)}px)`;
+
+      if (worldTransform !== lastWorldTransform) {
+        world.style.transform = worldTransform;
+        lastWorldTransform = worldTransform;
+      }
 
       const b = Math.floor(m.s);
       if (b !== lastBase) {
@@ -546,24 +573,23 @@ export function Stage(props: Props) {
         fabric.wells.set(staged.subarray(0, n * 4));
         fabric.wellCount = n;
       } else {
-        order.length = 0;
-        for (let i = 0; i < n; i++)
-          order.push({
-            d:
-              Math.abs(cam.ez - staged[i * 4 + 1] - NEAR) -
-              staged[i * 4 + 2] * 4,
-            i,
-          });
-        order.sort((a, c) => a.d - c.d);
+        order.length = n;
+        for (let i = 0; i < n; i++) {
+          order[i] = i;
+          distances[i] =
+            Math.abs(cam.ez - staged[i * 4 + 1] - NEAR) - staged[i * 4 + 2] * 4;
+        }
+        order.sort(byDistance);
         for (let k = 0; k < max; k++) {
-          const i = order[k].i * 4;
-          fabric.wells.set(staged.subarray(i, i + 4), k * 4);
+          const from = order[k] * 4;
+          for (let j = 0; j < 4; j++)
+            fabric.wells[k * 4 + j] = staged[from + j];
         }
         fabric.wellCount = max;
       }
 
       // Shelf labels dissolve with their shelf.
-      for (const mk of world.querySelectorAll<HTMLElement>(".gw-mark")) {
+      for (const mk of marks.current.values()) {
         const z = Number(mk.dataset.z);
         const a = past ? 0 : 1 - nearAt(z, cam.ez - z);
         const o = a.toFixed(2);
@@ -672,12 +698,52 @@ export function Stage(props: Props) {
       // The label that follows the book under the pointer.
       const tag = tagRef.current;
       if (tag && L.target) {
-        const el = regs.current.get(L.target)?.el.querySelector(".gw-hit");
-        if (el) {
-          const r = el.getBoundingClientRect();
-          const x = clamp(r.left + r.width / 2, v.rail + 130, v.w - 130);
-          tag.style.transform = `translate3d(${x.toFixed(1)}px,${Math.max(96, r.top - 16).toFixed(1)}px,0)`;
+        const slot = regs.current.get(L.target)?.el;
+        const camera = [
+          worldTransform,
+          ox,
+          oy,
+          v.w,
+          v.h,
+          v.rail,
+          resized.current,
+          window.scrollY,
+        ].join("|");
+        if (slot !== lastTagSlot) {
+          tagSize.disconnect();
+          if (slot) tagSize.observe(slot);
+          tagDirty = true;
         }
+        if (slot && tagDirty)
+          tagAnimations = slot.getAnimations({ subtree: true });
+        // Include the last frame of a finishing animation.
+        const animating = tagAnimations.length > 0;
+        if (animating)
+          tagAnimations = tagAnimations.filter(
+            (a) => a.pending || a.playState === "running",
+          );
+        if (
+          slot &&
+          (camera !== lastTagCamera ||
+            tagDirty ||
+            lastTagPlan !== L.plan ||
+            animating)
+        ) {
+          const el = slot.querySelector(".gw-hit");
+          if (el) {
+            const r = el.getBoundingClientRect();
+            const x = clamp(r.left + r.width / 2, v.rail + 130, v.w - 130);
+            tag.style.transform = `translate3d(${x.toFixed(1)}px,${Math.max(96, r.top - 16).toFixed(1)}px,0)`;
+          }
+        }
+        tagDirty = false;
+        lastTagCamera = camera;
+        lastTagSlot = slot;
+        lastTagPlan = L.plan;
+      } else if (lastTagSlot) {
+        tagSize.disconnect();
+        lastTagSlot = undefined;
+        tagAnimations = [];
       }
     };
 
@@ -729,6 +795,9 @@ export function Stage(props: Props) {
       document.documentElement.removeEventListener("mouseleave", release);
       kickRef.current = null;
       fabric.dispose();
+      tagSize.disconnect();
+      world.removeEventListener("transitionrun", trackMotion);
+      world.removeEventListener("animationstart", trackMotion);
       fabricRef.current = null;
       live.current.onSkyName(false);
     };
@@ -820,6 +889,10 @@ export function Stage(props: Props) {
             .map((mk) => (
               <p
                 key={mk.row}
+                ref={(el) => {
+                  if (el) marks.current.set(mk.row, el);
+                  else marks.current.delete(mk.row);
+                }}
                 className={"gw-mark" + (layout === "spines" ? " is-spine" : "")}
                 aria-hidden="true"
                 data-z={mk.z.toFixed(1)}

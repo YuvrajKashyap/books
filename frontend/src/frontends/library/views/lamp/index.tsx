@@ -437,6 +437,7 @@ export default function OneLamp() {
               <div className="case-inner" ref={innerRef}>
                 {packing && (
                   <Bookcase
+                    switched={switched}
                     packing={packing}
                     layout={layout}
                     matchIds={matchIds}

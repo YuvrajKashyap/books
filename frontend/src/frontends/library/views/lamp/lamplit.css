@@ -371,6 +371,11 @@ html:has(.fx-lamplit.is-reading) {
   isolation: isolate;
   background-color: #2a170b;
 }
+.fx-lamplit .walnut canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .fx-lamplit .walnut {
   position: absolute;
   inset: 0;
@@ -604,6 +609,8 @@ html:has(.fx-lamplit.is-reading) {
   min-height: 40vh;
 }
 .fx-lamplit .shelf {
+  contain: layout paint style;
+  content-visibility: auto;
   position: relative;
   height: var(--shelf-h);
   overflow: clip;
@@ -872,7 +879,7 @@ html:has(.fx-lamplit.is-reading) {
     rgba(255, 220, 160, 0.46) 50%,
     rgba(255, 214, 150, 0) 70%
   );
-  transform: translate3d(calc(var(--dx) * 52%), 0, 0);
+  transform: translateX(calc(var(--dx) * 52%));
   opacity: var(--gl);
   pointer-events: none;
 }
@@ -928,7 +935,7 @@ html:has(.fx-lamplit.is-reading) {
     rgba(255, 226, 170, 0.3) 50%,
     rgba(255, 220, 160, 0) 64%
   );
-  transform: translate3d(calc(var(--dx) * 60%), 0, 0);
+  transform: translateX(calc(var(--dx) * 60%));
 }
 .fx-lamplit .f-plain {
   display: grid;
