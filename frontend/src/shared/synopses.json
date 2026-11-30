@@ -25,7 +25,7 @@
   "12 Rules for Life|Jordan B. Peterson": {
     "id": "11d568848a91338fe1168c986851ca14",
     "brief": "Peterson uses twelve everyday rules to ask what a person owes themselves and other people.",
-    "synopsis": "Advice about posture or telling the truth leads into discussions of resentment, responsibility and suffering. Peterson moves between clinical anecdotes, biblical stories and his own family life.\n\nPeterson moves between a rule, a story and an interpretation. A chapter about telling the truth, for example, asks what repeated small evasions do to the person who has to keep making them.",
+    "synopsis": "Peterson begins with small decisions. Can you admit in a conversation that you do not know something, even when the other person expects an answer? He treats repeated evasions as practice for larger ones. The rules take him from clinical cases and family stories into his readings of the Bible, particularly its accounts of resentment and responsibility.",
     "author": "Jordan Peterson practiced clinical psychology and taught psychology at the University of Toronto. An early version of the rules appeared in an answer he wrote on Quora.",
     "context": "Published in 2018, the book reached readers who already knew Peterson from recorded university lectures and public arguments online. A long lecture could find an audience well beyond the students in the room.",
     "source": "https://www.penguinrandomhouse.com/books/258237/12-rules-for-life-by-jordan-b-peterson--foreword-by-norman-doige-md-illustrated-by-ethan-van-sciver/"
@@ -64,7 +64,7 @@
   "7 Strategies for Wealth & Happiness|Jim Rohn": {
     "id": "cb9851bf57315021bf159b0e7967141a",
     "brief": "Rohn treats keeping a journal and keeping accounts as related habits.",
-    "synopsis": "The seven strategies connect personal goals with the way a person spends money and time. Rohn asks readers to put their intentions on paper so they can compare them with what they actually did.\n\nRohn asks readers to put goals, spending and time on paper. The discrepancies between a stated ambition and an ordinary week's diary do much of the teaching.",
+    "synopsis": "Rohn suggests keeping two records of the same week. One lists what you meant to do. The other shows where your hours and money went. His seven strategies use that discrepancy as a starting point for choosing what to learn, how much to save, and whose company to seek.",
     "author": "Jim Rohn made his career giving business seminars. The book keeps the direct, exercise-based form of advice he delivered to those audiences.",
     "context": "The book belongs to the American business-seminar circuit. A speaker accustomed to addressing a room of salespeople had to give listeners exercises they could take back to work.",
     "source": "https://www.penguinrandomhouse.com/books/156807/7-strategies-for-wealth-and-happiness-by-jim-rohn/9780307833228/"
@@ -72,7 +72,7 @@
   "A Brief History of Time|Stephen Hawking": {
     "id": "e7a4028ca80465f194c7c4cbbcaa3bd5",
     "brief": "Can time have a beginning, and what could tell us if it did?",
-    "synopsis": "Hawking follows what happens when gravity brings matter to extremes, first in collapsing stars and then in theories of the early universe. Black holes give him a concrete puzzle. Quantum theory suggests they can give off radiation.\n\nA collapsing star leads to the book's central puzzle. General relativity predicts a black hole, while quantum theory near its boundary allows radiation to escape. A theory of the very large runs into a theory of the very small.",
+    "synopsis": "If light cannot escape a black hole, how can one gradually lose mass? Hawking leads up to that question through the history of how people measured motion, light and gravity. Answering it requires two theories that otherwise work on very different scales. He returns to their uneasy fit when he asks what it would mean for time itself to have a beginning.",
     "author": "In Cambridge, Stephen Hawking set himself an unusual test for a cosmologist: could he write a book someone would pick up at an airport? During the six years he worked on it, a tracheostomy cost him his speaking voice. A computer and speech synthesizer gave him a way to keep writing and discussing the physics.",
     "source": "https://www.hawking.org.uk/biography",
     "context": "Published in 1988, the book preceded the discovery of the accelerating expansion of the universe and the first image of a black hole. Readers encountered questions that astronomers would later gain new ways to test."
@@ -88,7 +88,7 @@
   "A Happy Pocket Full Of Money|David Cameron Gikandi": {
     "id": "071dd4f021bcb500d7382db74c8c408d",
     "brief": "Gikandi approaches wealth as a question of attention and belief.",
-    "synopsis": "The book asks readers to examine what they imagine when they think about money. Its exercises in visualization come from a spiritual account of abundance and draw analogies with quantum physics.\n\nGikandi asks readers to notice how assumptions about scarcity influence what they attempt and how they behave around money. His appeals to quantum physics belong to his spiritual argument and offer no test of an investment strategy.",
+    "synopsis": "Gikandi asks the reader to picture a purchase they want to make and examine the assumptions hidden in that wish. His exercises in visualization connect a person's sense of scarcity with choices about earning, spending and giving. He invokes quantum physics by analogy in making a spiritual case for abundance.",
     "author": "David Cameron Gikandi wrote this as a work of spiritual self-help. The physics references are part of his philosophical argument about belief and prosperity.",
     "context": "The book draws on the prosperity-writing tradition that links thought, attention and material circumstances. Its scientific vocabulary updates a much older claim about the power of belief.",
     "source": "https://www.simonandschuster.co.uk/books/A-Happy-Pocket-Full-of-Money-Expanded-Study-Edition/David-Cameron-Gikandi/9781571747365"
@@ -119,7 +119,7 @@
   "AI Engineering|Chip Huyen": {
     "id": "aae8fd87fab6c0913bd05c156beee5e3",
     "brief": "A guide to building software around models that can give a different answer on every run.",
-    "synopsis": "Huyen follows a foundation-model application through evaluation, retrieval and deployment. The hard question comes early. What evidence would show that a new answer is better than the last one?\n\nA convincing demo is the easy case. Huyen follows an application through evaluation, retrieval, latency and cost, where changing the prompt or model can quietly change what its users receive.",
+    "synopsis": "A language model gives a persuasive answer in a demo. Before a team puts it in front of customers, what would count as evidence that its next answer will be accurate? Huyen works outward from the evaluation set to retrieval, prompt design and deployment. A change that improves an answer can also slow the service down or make it too costly to run.",
     "author": "Chip Huyen has built machine-learning systems and taught machine learning systems design at Stanford. She wrote this book as pretrained models were changing what an application team had to build itself.",
     "context": "Public access to large pretrained models changed who could build a language application. A small team could call an API while having little control over training data or a provider's next model update.",
     "source": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/colophon01.html"
@@ -182,7 +182,7 @@
   "Bad Blood|John Carreyrou": {
     "id": "0e853cc24db7462c482efb145470f680",
     "brief": "The blood tests Theranos promised investors were a long way from the tests its machines could run.",
-    "synopsis": "Employees, patients and investors saw different pieces of the company. Carreyrou traces how secrecy kept them apart and how former staff helped establish what the technology could actually do.\n\nThe dramatic question is how a laboratory's private doubts survived so long beside its public promises. Carreyrou follows employees, patients and doctors who saw different pieces of the evidence.",
+    "synopsis": "Theranos claimed it could run a battery of medical tests on a drop of blood. Inside the lab, employees saw which tests still depended on conventional machines. At a pharmacy counter, a patient receiving a troubling result had no way to see that distinction. Carreyrou reconstructs how employees and clinicians eventually pieced together enough evidence to challenge the company in public.",
     "author": "John Carreyrou broke the Theranos investigation for The Wall Street Journal in 2015. The book gave him room to reconstruct events that preceded his first story.",
     "context": "His Wall Street Journal investigation broke publicly in 2015. Theranos had already secured influential backers and retail partnerships, while patients had little access to the information investors were being asked to trust.",
     "source": "https://www.penguinrandomhouse.com/books/549478/bad-blood-by-john-carreyrou/"
@@ -228,7 +228,7 @@
   "Built to Sell|John Warrillow": {
     "id": "16b794713e5b28768727950315ea06a8",
     "brief": "Could a buyer run your business after you walked away?",
-    "synopsis": "In Warrillow's business fable, an agency owner wants to sell a company whose clients still depend on him personally. Turning one repeatable service into a product changes what a buyer is willing to pay for.\n\nAn agency owner tries to sell a company whose clients insist on dealing with him personally. A prospective buyer's questions reveal which parts of the business would walk out the door with its founder.",
+    "synopsis": "An advertising-agency owner would like to sell the firm. The trouble becomes obvious the moment he tries to leave a client meeting to someone else: customers believe they hired him. Warrillow follows his fictional owner through the uncomfortable work of giving up custom jobs, training colleagues to deliver one repeatable service, and finding out whether anyone will buy the business that remains.",
     "author": "John Warrillow built and sold businesses before studying what made other owners' firms transferable. He chose a fictional agency so readers could follow a sale from the owner's side.",
     "context": "Service firms often recorded their greatest asset, the owner's relationships, nowhere on the balance sheet. A sale forces a price onto that dependence.",
     "source": "https://www.penguinrandomhouse.com/books/309117/built-to-sell-by-john-warrillow/9781591845829/"
@@ -243,7 +243,7 @@
   "Business Habits that Drive High Performance|Jon R. Katzenbach, James Thomas & Gretchen Anderson": {
     "id": "2b98fd8f259f0c0ded3f70b931381bdf",
     "brief": "Which everyday behaviors give a workplace its character?",
-    "synopsis": "This shelf title points toward the authors' work on organizational culture. Their published book The Critical Few asks managers to choose a small number of observable behaviors and find the colleagues others already follow.\n\nIn The Critical Few, the authors ask managers to watch what respected colleagues actually do. A respected colleague who models a new habit can have more influence over a team than the executive who announced it.",
+    "synopsis": "The shelf title appears related to the authors' work on organizational culture. In their published book The Critical Few, a manager trying to change a habit starts by watching whom colleagues already follow. An executive can announce a new way of working in the morning and undermine it with the person they promote that afternoon.",
     "author": "Jon Katzenbach, James Thomas and Gretchen Anderson worked on organizational culture at the Katzenbach Center. The exact publication behind this catalogue title is uncertain.",
     "source": "https://www.oreilly.com/library/view/the-critical-few/9781523098743/xhtml/title.html",
     "context": "The work grew out of organizational culture consulting. Companies could rewrite a values statement overnight and still find that promotion decisions rewarded the old habits."
@@ -388,7 +388,7 @@
   "DotCom Secrets|Russell Brunson": {
     "id": "3fab3ee3f52d15facec7c49d0643b8ff",
     "brief": "Brunson maps what happens between a stranger landing on a website and becoming a customer.",
-    "synopsis": "The book follows visitors through a sequence of pages and offers. Brunson shows how changing the order of those offers changes what a customer sees and what the seller can learn.\n\nBrunson follows a customer beyond the first click. A page that attracts many visitors can still fail if the next offer assumes a level of trust the seller has not earned.",
+    "synopsis": "Brunson traces what a visitor sees after clicking an advertisement. Someone willing to give a seller an email address may have little reason yet to trust the same person with a major purchase. The book maps those decisions across a sequence of pages, messages and offers, giving the seller a place to look when traffic rises and sales stall.",
     "author": "Russell Brunson co-founded ClickFunnels, software for building these sales sequences. He wrote for sellers who needed to understand the sequence before choosing the software.",
     "context": "Brunson co-founded ClickFunnels in 2014. Software that assembled landing pages, checkout and follow-up messages brought direct-response techniques within reach of small online merchants.",
     "source": "https://www.penguinrandomhouse.com/books/652067/dotcom-secrets-by-russell-brunson/9781401960605/"
@@ -404,7 +404,7 @@
   "Economics in One Lesson|Henry Hazlitt": {
     "id": "28b085949d4a7676a530b40b3a284416",
     "brief": "Hazlitt follows the cost of a policy past the people who benefit first.",
-    "synopsis": "A broken window gives a glazier work, but the shopkeeper must give up another purchase. Hazlitt carries that line of reasoning into tariffs, wages and public spending.\n\nA broken window provides the opening experiment. The glazier visibly gains a job, while the purchase the shopkeeper can no longer afford leaves no receipt for an observer to count.",
+    "synopsis": "A glazier gets paid to replace a broken window. Less obvious is the tailor who loses a sale because the shopkeeper has spent the money intended for a suit. Hazlitt uses that missing transaction to introduce a question about public policy: who else bears the cost, and when will it appear? Tariffs, price controls and public works all get the same examination.",
     "author": "Henry Hazlitt was a financial journalist. He wrote the book in the 1940s in the tradition of Frédéric Bastiat's essays on the visible and unseen effects of economic choices.",
     "context": "Hazlitt published the book in 1946 as wartime controls and public spending gave way to debates about peacetime employment. He adapted an argument associated with the nineteenth-century French writer Frédéric Bastiat."
   },
@@ -425,7 +425,7 @@
   "Enterprise AI Startups are Rewriting the Benchmarks|a16z": {
     "id": "74dd78c02cb5086a48bfaa900ba14ff0",
     "brief": "A venture firm's look at how quickly enterprise AI companies were finding paying customers in 2025.",
-    "synopsis": "The newsletter compares early revenue growth with familiar software benchmarks. It asks what rapid adoption says about staying power when customers can still switch between competing products.\n\nThe useful comparison is between the speed at which customers try a product and the revenue a company keeps after serving them. Rapid adoption alone says little about the computing bill.",
+    "synopsis": "The authors compare enterprise AI companies' early revenue with growth benchmarks drawn from subscription software. A burst of paid trials can look impressive while saying little about renewals or the cost of serving each customer. Those differences matter when investors use last decade's yardstick to value a business whose computing bill rises with use.",
     "author": "Andreessen Horowitz's enterprise team published this dispatch in July 2025. The authors write as investors in the market whose growth they are measuring.",
     "source": "https://a16z.com/newsletter/enterprise-ai-rewrites-benchmarks/",
     "context": "This is a venture firm's analysis of enterprise AI companies. Investor interest in recurring software revenue ran into a newer expense: paying for model inference each time a customer used the product."
@@ -433,7 +433,7 @@
   "Enterprise Sales for Founders|YC Startup Library": {
     "id": "06fb971aab2f4817fc1d9b861d341c19",
     "brief": "What does a founder have to do before a large company will sign?",
-    "synopsis": "This YC lesson follows the enterprise sale beyond the product demonstration. A user who wants the software may still need to persuade a budget owner and get the purchase through procurement.\n\nA buyer who loves a demo may still lack authority to sign. The sequence follows a founder past product interest toward the budget owner and the people who can hold up procurement.",
+    "synopsis": "A founder gives a successful demonstration and hears nothing for weeks. The person who wanted the product still needs a budget, a signature and sometimes a security review. YC's lesson follows a sale through those conversations and asks founders to find out who can authorize the purchase while they still have an interested buyer on the line.",
     "author": "Y Combinator publishes lessons for the founders it funds and for people building their first companies. Its enterprise sales material addresses teams that still rely on founders to close deals.",
     "context": "Y Combinator's material addresses startups selling to established organizations. A small company might be negotiating its first substantial contract with a customer that buys software every week."
   },
@@ -528,7 +528,7 @@
   "Good to Great|Jim Collins": {
     "id": "83464b79cb556755f38b85ce1a2f73dd",
     "brief": "What changed inside companies whose returns broke away after years of ordinary results?",
-    "synopsis": "His team matched these firms with comparison companies and looked for differences in leadership and operations. The cases led to terms such as the hedgehog concept, a way to narrow a company's focus.\n\nThe researchers pair companies whose results diverged and look backward for differences in leadership and operations. That design makes the choice of comparison company as important as the success story.",
+    "synopsis": "Collins's team chose companies whose market returns rose sharply and stayed high, then paired them with companies that had started from similar positions. Leadership transitions, hiring and the decision to narrow a firm's ambitions looked different in the two groups. The comparisons give readers a way to inspect the evidence behind the book's memorable names for those choices.",
     "author": "Jim Collins led the research after coauthoring Built to Last. The historical selection of companies matters when reading the findings as lessons for a different business.",
     "context": "The book came out in 2001, after a bull market had made spectacular returns widely visible. Its classifications describe a historical sample; the companies' subsequent fortunes would continue to change.",
     "source": "https://www.penguin.co.uk/books/367795/good-to-great-by-collins-jim/9780712676090"
@@ -543,7 +543,7 @@
   "High Output Management|Andrew S. Grove": {
     "id": "42a0b5a784135b1527530728ed9571a5",
     "brief": "Grove measures a manager's work by what the team can produce.",
-    "synopsis": "A breakfast order becomes a miniature production line. Grove carries the same reasoning into meetings, one-to-ones and training, where a small amount of managerial time can affect many people's work.\n\nGrove uses a breakfast-making operation to explain constraints before applying the same reasoning to meetings and managerial work. The value of an hour depends on whose output it changes.",
+    "synopsis": "Grove wants a hot egg, toast and coffee to reach a customer together. Timing breakfast around its slowest step gives him a way to talk about an entire factory. When he turns to a manager's calendar, the unit changes: an hour spent training one supervisor may alter the work of a whole shift.",
     "author": "Andrew Grove wrote this while leading operations at Intel. Semiconductor production gave him unusually concrete examples of bottlenecks and of mistakes that become more expensive downstream.",
     "context": "The book first appeared in 1983 while Grove was managing at Intel. Semiconductor manufacturing made bottlenecks, quality problems and the cost of delay unusually visible.",
     "source": "https://www.penguinrandomhouse.com/books/72467/high-output-management-by-andrew-s-grove-former-chairman-and-ceo-of-intel/"
@@ -551,7 +551,7 @@
   "How Asia Works|Joe Studwell": {
     "id": "84aec21e07b508cfedde8d5d14054b19",
     "brief": "Why did government-backed factories thrive in some East Asian economies and languish in others?",
-    "synopsis": "Studwell compares land reform, manufacturing policy and the use of bank credit across countries. The test he follows is whether protected firms eventually had to sell goods that could compete abroad.\n\nStudwell follows the route from land policy through manufacturing to banking. A subsidy that helps an exporter learn can have very different effects when the recipient never has to compete abroad.",
+    "synopsis": "How did a small farm, a factory trying to export its first machine and the bank lending to both fit into the same development strategy? Studwell traces that sequence across East and Southeast Asia. He pays particular attention to the conditions governments attached to cheap credit, and what happened when a protected manufacturer never had to prove itself to a foreign customer.",
     "author": "Joe Studwell spent years reporting on Asian economies. The comparative form lets him examine policies that looked similar on paper but produced very different results.",
     "context": "The comparison spans postwar East Asian development and the later Asian financial crisis. Countries often grouped together as miracle economies made sharply different choices about credit and export performance.",
     "source": "https://profilebooks.com/work/how-asia-works/"
@@ -582,7 +582,7 @@
   "How to Make Money in Stocks|William J. O’Neil": {
     "id": "45e9c7770b08e6755f6c95f7de3b6916",
     "brief": "O'Neil looks for recurring traits in stocks before their largest advances.",
-    "synopsis": "His CAN SLIM method combines earnings growth with price and trading volume. Annotated charts ask readers to inspect what was observable at the time of purchase.\n\nO'Neil puts price and trading volume beside earnings growth. His examples invite the reader to inspect what a chart showed before a major move, with the usual difficulty that the winning stocks are already known in hindsight.",
+    "synopsis": "O'Neil asks the reader to examine an annotated stock chart with the later price rise covered up. His CAN SLIM method combines earnings, trading volume and price movements to identify what a buyer could have seen at the time. Reading the cases also raises a harder question: how many similar-looking charts belonged to companies that went nowhere?",
     "author": "William O'Neil ran a brokerage and founded Investor's Business Daily. He built a historical database of winning stocks to develop the approach he taught individual investors.",
     "context": "O'Neil built a business collecting market data and founded Investor's Business Daily. Comparing historical charts had once demanded access to paper records and specialized publications."
   },
@@ -839,7 +839,7 @@
   "One Up On Wall Street|Peter Lynch": {
     "id": "c89f13f7dee44d31d9b89ce90b0245f0",
     "brief": "Lynch asks when noticing a good business gives an ordinary investor a place to start researching.",
-    "synopsis": "A crowded store or a product people buy repeatedly can be a lead. Lynch then works through the accounts and company type to see whether the stock price already assumes that success.\n\nA crowded checkout line might give an investor a lead. Lynch follows the idea back to the accounts: how much of the company's revenue does that popular product represent, how much debt does the business carry, and what price already assumes success?",
+    "synopsis": "A crowded checkout line gives Lynch the start of an investment idea. The investigation comes next. How much of the company's revenue comes from the product people are lining up for? Can the business finance another store, and how much growth does today's share price already assume? His cases distinguish the things a customer can see for themselves from the questions only the accounts can answer.",
     "author": "Peter Lynch managed Fidelity's Magellan Fund. He wrote with John Rothchild while his experience selecting companies was still part of his daily work.",
     "context": "When Lynch ran Fidelity Magellan, a fund manager could call management and read filings that an ordinary saver had to track down on paper. His argument gave the amateur a specific advantage: the chance to notice a business at work before its story reached Wall Street."
   },
@@ -943,7 +943,7 @@
   "Psycho-Cybernetics|Maxwell Maltz": {
     "id": "73101b8af27beeecdc4017c21f0b1b79",
     "brief": "Maltz asks why a change in appearance does not always change the way a person sees themselves.",
-    "synopsis": "He compares self-image to an internal guidance system and proposes rehearsal and imagery exercises. His case material begins with patients whose confidence did or did not change after surgery.\n\nMaltz begins with an observation from plastic surgery: a changed appearance did not always change how a patient saw themselves. His exercises ask what expectations a person continues to rehearse after the outward change.",
+    "synopsis": "Maltz saw patients whose surgery changed a feature they disliked yet did little to alter the way they felt entering a room. He used the guidance systems of his era as a metaphor for self-image: an old expectation can keep directing behavior after circumstances change. His visualization and rehearsal exercises ask the reader to practise a different response.",
     "author": "Maxwell Maltz was a plastic surgeon. The mismatch he observed between a successful operation and a patient's sense of self prompted him to write beyond the boundaries of his specialty.",
     "context": "The 1960 book borrowed the vocabulary of cybernetics, then associated with feedback and control systems. Its account of the self as a goal-seeking system is an analogy drawn from that period.",
     "source": "https://www.penguinrandomhouse.com/books/318795/psycho-cybernetics-by-maxwell-maltz-md-fics/"
@@ -959,7 +959,7 @@
   "Read People Like a Book|Patrick King": {
     "id": "7918794f7e2c124ae7e9264a2d5bfb79",
     "brief": "King asks what you can reasonably infer about someone from what they say and do.",
-    "synopsis": "He considers motives, body language and repeated behavior. His examples encourage looking at context and patterns before drawing conclusions from one expression or gesture.\n\nKing asks what else could explain a gesture before drawing a conclusion from it. Looking for changes from a person's usual behavior is a different exercise from assigning a fixed meaning to a crossed arm.",
+    "synopsis": "Someone folds their arms during a conversation. Before assigning the gesture a meaning, King asks what the room is like, how the person normally sits, and what was said a moment earlier. He uses examples of speech and body language to show how to build a tentative interpretation and revise it as more evidence comes in.",
     "author": "Patrick King writes and coaches on social skills. He frames observation as a skill readers can practise in everyday conversations.",
     "context": "Popular interest in body language has often outrun the evidence for reliable lie detection. Context and repeated observations matter because the same visible behavior can have several causes."
   },
@@ -982,7 +982,7 @@
   "Reality Transurfing|Vadim Zeland": {
     "id": "48c6238b84cf4ef37259cdc3daf17688",
     "brief": "Zeland imagines life as a set of possible paths a person can learn to navigate.",
-    "synopsis": "The books develop a vocabulary of alternative realities and forces he calls pendulums. Within this metaphysical system, reducing the importance assigned to an outcome is one way to change a person's relationship to it.\n\nZeland asks readers to notice how attention and excessive importance shape their experience of an event. His account of alternative realities is the book's metaphysical premise.",
+    "synopsis": "Zeland calls collective forces that draw people into habitual reactions ‘pendulums.’ In his account, anxiously trying to force a particular result gives such a force more hold over a person's attention. The books combine exercises for loosening that attachment with a metaphysical claim that different versions of a life already exist.",
     "author": "Vadim Zeland is the author associated with the Russian Transurfing series. Reliable biographical detail is scarce, and the system is best read on its own stated metaphysical terms.",
     "context": "The series first reached Russian-language readers before circulating in translation. Its language of possible realities belongs to a spiritual self-help tradition, distinct from experimental claims about physics."
   },
@@ -1112,7 +1112,7 @@
   "Stories That Stick|Kindra Hall": {
     "id": "c1d121e1f77937a4ca54ebc8d8acd7a9",
     "brief": "Hall shows how to find the particular moment that makes a business story worth telling.",
-    "synopsis": "She distinguishes stories about a product's value, a founder, a purpose and a customer. The practical work lies in choosing a scene a listener can picture and understanding whose decision it might affect.\n\nHall distinguishes stories that explain a founder's motive from stories that help a buyer imagine using a product. Choosing the wrong story can leave a listener entertained but unable to make a decision.",
+    "synopsis": "Hall distinguishes the story of why a founder started a business from the story a prospective customer needs to hear before buying. A founder may remember the night the idea came together. A buyer may care more about the first person who tried it and what happened next. Hall works through how to find that scene and decide whose perspective belongs at its center.",
     "author": "Kindra Hall worked as a storyteller and speaker before writing for business audiences. Her examples come from the kinds of presentations in which a polished claim often fails to stick.",
     "context": "A brand's customers could increasingly publish their own accounts alongside a company's advertising. Who told a story and what they stood to gain became important parts of how it was heard."
   },
@@ -1201,7 +1201,7 @@
   "The Almanack of Naval Ravikant|Eric Jorgenson": {
     "id": "5907a830e16722df7d4ea51ab8caa6ed",
     "brief": "A collection of Naval Ravikant's remarks on building wealth and living with one's own decisions.",
-    "synopsis": "Short excerpts on ownership, judgment and happiness sit alongside longer passages. The arrangement lets a reader follow one subject across conversations that originally took place years apart.\n\nJorgenson assembles short remarks into sustained arguments about ownership, judgment and contentment. The editorial arrangement lets a reader compare statements originally made to quite different audiences.",
+    "synopsis": "Jorgenson draws on years of interviews and short public posts by the investor Naval Ravikant. Put side by side, remarks on owning part of a business and remarks on wanting fewer things start to speak to each other. The arrangement lets a reader follow one question through different conversations and hear where the underlying assumptions change.",
     "author": "Eric Jorgenson selected and organized material from Ravikant's interviews and public writing. The result is an edited reader rather than a continuous memoir written by Ravikant.",
     "context": "Ravikant's interviews and online posts circulated separately before Jorgenson collected them. The book is an edited record of public conversations, not a memoir written in a single period.",
     "source": "https://www.simonandschuster.com/books/The-Almanack-of-Naval-Ravikant/Eric-Jorgenson/9798893310948"
@@ -1314,7 +1314,7 @@
   "The Innovator’s Dilemma|Clayton M. Christensen": {
     "id": "751c6958b63a8f9d9a66c517d0234c85",
     "brief": "Christensen asks why a well-run company can listen to its best customers and still lose its market.",
-    "synopsis": "The disk-drive industry supplies his central puzzle. A smaller drive can initially look inferior to established buyers while being useful enough for a different market where it has time to improve.\n\nChristensen's disk-drive cases turn on a paradox: a well-run supplier can lose by listening carefully to its best customers. A smaller, initially inferior drive finds buyers who value something else.",
+    "synopsis": "An established disk-drive maker can do everything its biggest customer asks and still lose its position. The smaller drive that customer dismisses as inadequate can serve a new market where size matters more than capacity. Christensen follows successive generations of drives to show why funding the new design makes so little sense inside the incumbent until it is too late.",
     "author": "Clayton Christensen developed the argument through doctoral research at Harvard Business School after working in industry. He wanted to explain patterns of failure that poor management alone could not account for.",
     "context": "The 1997 book grew out of research on successive generations of disk drives. Rapid changes in size and capacity let a researcher observe several competitive cycles within a single industry.",
     "source": "https://www.oreilly.com/library/view/the-innovators-dilemma/9781647826772/xhtml/abouttheauthor.xhtml"
