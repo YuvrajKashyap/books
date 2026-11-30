@@ -1541,3 +1541,7 @@
     padding-inline: 8px;
   }
 }
+
+.fx-rooms .room-progress, .fx-rooms .room-finished li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 12px; }
+.fx-rooms .room-progress input { width: 5em; padding: 6px; font: inherit; }
+.fx-rooms .room-finished { list-style: none; padding: 0; }

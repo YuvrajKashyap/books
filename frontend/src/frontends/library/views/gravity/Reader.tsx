@@ -1,3 +1,4 @@
+import { ReaderOwnerLink } from "../../ownerDoor";
 // The reader: the chosen book falls out of its shelf toward the viewer, and
 // what is known about it prints beneath like an instrument readout.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -339,7 +340,8 @@ export function Reader(props: Props) {
             <p className="gr-key">Category</p>
             <p className="gr-val gr-fact">{book.focus}</p>
           </div>
-          {art.pages && art.edition && (
+          <ReaderOwnerLink />
+{art.pages && art.edition && (
             <div className="gr-row">
               <p className="gr-key">Edition</p>
               <p className="gr-val gr-fact">

@@ -11,6 +11,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { useOwnerDoor } from "../../ownerDoor";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, MousePointer2 } from "lucide-react";
 import "@fontsource/cormorant-garamond/latin-500.css";
@@ -85,6 +86,7 @@ function useMedia(query: string) {
 export default function Rotunda() {
   const shelf = useShelf();
   const navigate = useNavigate();
+  const door = useOwnerDoor();
   const location = useLocation();
   const [params, setParams] = useSearchParams();
   const q = params.get("q") ?? "";
@@ -599,7 +601,7 @@ export default function Rotunda() {
   useShelfKeys({
     paused: Boolean(shown),
     search: focusShelfSearch,
-    enter: () => navigate("/admin"),
+    enter: () => navigate(door.to, { state: door.state }),
   });
 
   const held = useRef({ key: "", start: 0, spinning: false });

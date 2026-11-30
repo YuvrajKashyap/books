@@ -18,3 +18,5 @@ Choose the smallest interaction that delivers a real benefit. Put visual and eng
 Opening a book places its full 3D jacket at the top center. Drag the book to inspect it and tap the jacket to open or close it. The brief synopsis sits underneath. Show more opens the full synopsis, the author’s life and work around the time of writing, and a separate historical context section in that order. For uncertain editions or poorly documented lives, describe what the sources establish. The category and edition link finish the entry. The public shelf and the owner’s book details share this reading experience.
 
 Visitors can browse titles, authors, covers and the four categories through GET /api/shelf. This read-only catalogue uses separate public book identifiers. Reading activity, notes, queue order, backups and mutations require authorized private access. The owner signs in at /admin.
+
+Signing in from the shelf returns Yuvraj to the open book and view. Study, Rotunda and Gravity remain accessible. The owner's Reading Room adds current progress, completion actions, the next pick, editable category queues and completed history.

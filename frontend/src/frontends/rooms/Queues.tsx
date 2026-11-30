@@ -26,8 +26,8 @@ import { Orbit } from "./Instruments";
 import { Face } from "./Volume";
 import { cx, shortFocus, useRooms } from "./util";
 
-export function Queues() {
-  useTitle("Queues");
+export function Queues({ embedded = false }: { embedded?: boolean }) {
+  useTitle(embedded ? "Reading room" : "Queues");
   const { library, owner, open } = useRooms();
   const books = library.books;
   const lists = useMemo(() => focuses.map((f) => queue(books, f)), [books]);
@@ -78,57 +78,68 @@ export function Queues() {
 
   return (
     <div className="queues">
-      <header className="page-head">
-        <div>
-          <p className="eyebrow">The queues</p>
-          <h1 className="display display-2">
-            What waits, <em>and in what order.</em>
-          </h1>
-        </div>
-      </header>
-
-      <section className="rot" aria-labelledby="rot-title">
-        <div className="rot-words">
-          <p className="eyebrow">Rotation</p>
-          <h2 id="rot-title" className="title">
-            Next from {shortFocus(focuses[library.rotation])}
-          </h2>
-          <p className="note">
-            The rotation runs Wealth, then Identity, then Behavior. Press a stop
-            to choose it, then confirm. Nothing changes until you confirm.
-          </p>
-          {proposal !== null && (
-            <div className="rot-ask" role="group" aria-label="Confirm rotation">
-              <b>Set next category to {focuses[proposal]}?</b>
-              <div className="row">
-                <button
-                  type="button"
-                  className="btn btn-brass"
-                  disabled={owner.saving}
-                  onClick={() => void confirmRotation()}
-                >
-                  Set next to {shortFocus(focuses[proposal])}
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => setProposed(null)}
-                >
-                  Cancel
-                </button>
-              </div>
+      {embedded ? (
+        <h2 className="title">Reading queues</h2>
+      ) : (
+        <>
+          <header className="page-head">
+            <div>
+              <p className="eyebrow">The queues</p>
+              <h1 className="display display-2">
+                What waits, <em>and in what order.</em>
+              </h1>
             </div>
-          )}
-        </div>
-        <Orbit
-          next={library.rotation}
-          selected={proposal ?? library.rotation}
-          onSelect={(i) => setProposed(i === library.rotation ? null : i)}
-          counts={lists.slice(0, 3).map((l) => l.length)}
-          disabled={owner.saving}
-          verb="Choose"
-        />
-      </section>
+          </header>
+
+          <section className="rot" aria-labelledby="rot-title">
+            <div className="rot-words">
+              <p className="eyebrow">Rotation</p>
+              <h2 id="rot-title" className="title">
+                Next from {shortFocus(focuses[library.rotation])}
+              </h2>
+              <p className="note">
+                The rotation runs Wealth, then Identity, then Behavior. Press a
+                stop to choose it, then confirm. Nothing changes until you
+                confirm.
+              </p>
+              {proposal !== null && (
+                <div
+                  className="rot-ask"
+                  role="group"
+                  aria-label="Confirm rotation"
+                >
+                  <b>Set next category to {focuses[proposal]}?</b>
+                  <div className="row">
+                    <button
+                      type="button"
+                      className="btn btn-brass"
+                      disabled={owner.saving}
+                      onClick={() => void confirmRotation()}
+                    >
+                      Set next to {shortFocus(focuses[proposal])}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => setProposed(null)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+            <Orbit
+              next={library.rotation}
+              selected={proposal ?? library.rotation}
+              onSelect={(i) => setProposed(i === library.rotation ? null : i)}
+              counts={lists.slice(0, 3).map((l) => l.length)}
+              disabled={owner.saving}
+              verb="Choose"
+            />
+          </section>
+        </>
+      )}
 
       <div className="tabs" role="tablist" aria-label="Queues">
         {focuses.map((f, i) => (

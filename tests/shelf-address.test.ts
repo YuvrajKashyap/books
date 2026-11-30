@@ -46,3 +46,15 @@ test("a book-only address selects the public shelf even for a returning owner", 
   assert.equal(hasPublicShelfParams(new URLSearchParams("book=volume")), true);
   assert.equal(hasPublicShelfParams(new URLSearchParams()), false);
 });
+
+test("sign-in from an open shelf book returns to that view and book", async () => {
+  const { shelfDestination } =
+    await import("../frontend/src/shared/session.ts");
+  assert.equal(typeof shelfDestination, "function");
+  assert.equal(
+    shelfDestination({ shelfSearch: "?view=rotunda&book=volume" }),
+    "/?view=rotunda&book=volume",
+  );
+  assert.equal(shelfDestination(null), "/room");
+  assert.equal(shelfDestination({ shelfSearch: "//another.site" }), "/room");
+});

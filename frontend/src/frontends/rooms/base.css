@@ -1775,7 +1775,7 @@ html:has(.fx-rooms) body {
 }
 @media (max-width: 900px) {
   .fx-rooms .mast-public {
-    display: none;
+    display: inline-flex;
   }
   .fx-rooms .mast-link {
     padding: 0 10px;

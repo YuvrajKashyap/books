@@ -1,18 +1,13 @@
 // The reading room: what is open on the desk, and what comes next.
-import {
-  useEffect,
-  useMemo,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { focuses, nextPick, queue, type Book } from "../../shared/owner";
 import { bookArt } from "../../shared/catalogue";
 import { useTitle } from "../../shared/site";
 import { Orbit, ProgressDial } from "./Instruments";
-import { Face, Spine, Volume } from "./Volume";
+import { Queues } from "./Queues";
+import { Face, Volume } from "./Volume";
 import { cx, shortFocus, useMedia, useRooms } from "./util";
 
 export function ReadingRoom() {
@@ -22,6 +17,13 @@ export function ReadingRoom() {
   const books = library.books;
   const reading = useMemo(
     () => books.filter((b) => b.status === "Reading"),
+    [books],
+  );
+  const finished = useMemo(
+    () =>
+      books
+        .filter((b) => b.status === "Completed")
+        .sort((a, b) => (b.finished ?? "").localeCompare(a.finished ?? "")),
     [books],
   );
   const counts = useMemo(
@@ -127,36 +129,33 @@ export function ReadingRoom() {
 
       <section className="strip" aria-labelledby="strip-title">
         <header className="section-head">
-          <div>
-            <p className="eyebrow">The shelf</p>
-            <h2 id="strip-title" className="title">
-              First along the wall
-            </h2>
-          </div>
-          <Link to="/collection" className="btn">
-            All {books.length} books
-            <ArrowRight size={16} aria-hidden="true" />
+          <h2 id="strip-title" className="title">
+            Completed books
+          </h2>
+          <Link to="/history" className="btn">
+            Full history <ArrowRight size={16} />
           </Link>
         </header>
-        {books.length ? (
-          <div
-            className="strip-run"
-            style={{ "--row": (phone ? 168 : 206) + "px" } as CSSProperties}
-          >
-            <div className="shelf shelf-spines">
-              {books.slice(0, phone ? 40 : 90).map((b) => (
-                <span className="slot" key={b.id}>
-                  <Spine book={b} size={phone ? 128 : 162} onOpen={open} />
-                </span>
-              ))}
-            </div>
-          </div>
+        {finished.length ? (
+          <ul className="room-finished">
+            {finished.slice(0, 5).map((book) => (
+              <li key={book.id}>
+                <button className="btn" onClick={() => open(book.id)}>
+                  {bookArt(book).title}
+                </button>
+                {book.finished ? (
+                  <time dateTime={book.finished}>{book.finished}</time>
+                ) : (
+                  <span>Undated</span>
+                )}
+              </li>
+            ))}
+          </ul>
         ) : (
-          <p className="empty">
-            The shelves are bare. Add the first book and it will stand here.
-          </p>
+          <p className="empty">Your completed books will appear here.</p>
         )}
       </section>
+      <Queues embedded />
     </div>
   );
 }
@@ -205,6 +204,10 @@ function Desk({
   pager: ReactNode;
 }) {
   const art = bookArt(book);
+  const { owner } = useRooms();
+  const [progress, setProgress] = useState(String(book.progress ?? ""));
+  useEffect(() => setProgress(String(book.progress ?? "")), [book.progress]);
+
   return (
     <div className="desk-grid">
       <div className="desk-stage">
@@ -259,14 +262,61 @@ function Desk({
             </div>
           </dl>
         </div>
+        <form
+          className="room-progress"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void owner.mutate({
+              op: "save",
+              id: book.id,
+              book: { ...book, progress: Number(progress) },
+            });
+          }}
+        >
+          <label>
+            Progress (%){" "}
+            <input
+              type="number"
+              required
+              min="0"
+              max="100"
+              step="1"
+              value={progress}
+              onChange={(event) => setProgress(event.target.value)}
+            />
+          </label>
+          <button
+            className="btn"
+            disabled={
+              owner.saving ||
+              progress === "" ||
+              Number(progress) === book.progress
+            }
+          >
+            Save progress
+          </button>
+        </form>
         <div className="row">
           <button
             type="button"
             className="btn btn-brass btn-big"
             onClick={onContinue}
           >
-            Continue
+            Book details
             <ArrowRight size={17} aria-hidden="true" />
+          </button>
+          <button
+            className="btn"
+            disabled={owner.saving}
+            onClick={() =>
+              void owner.mutate({
+                op: "save",
+                id: book.id,
+                book: { ...book, status: "Completed" },
+              })
+            }
+          >
+            Mark complete
           </button>
           {pager}
         </div>

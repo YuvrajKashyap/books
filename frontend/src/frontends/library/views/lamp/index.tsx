@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useOwnerDoor } from "../../ownerDoor";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   bookArt,
@@ -43,6 +44,7 @@ export default function OneLamp() {
   const { books, state, reload } = useShelf();
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
+  const door = useOwnerDoor();
   const location = useLocation();
 
   const [env] = useState(() => ({
@@ -286,7 +288,7 @@ export default function OneLamp() {
   useShelfKeys({
     paused: Boolean(reading),
     search: focusShelfSearch,
-    enter: () => navigate("/admin"),
+    enter: () => navigate(door.to, { state: door.state }),
   });
   const readingBook = reading ? byId.get(reading.id) : undefined;
   const readingArt = reading ? arts.get(reading.id) : undefined;

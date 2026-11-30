@@ -28,6 +28,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useOwner, type Owner } from "../../shared/owner";
+import { shelfDestination } from "../../shared/session";
 import { site } from "../../shared/site";
 import { Field } from "./Field";
 import { Gate, Loading } from "./Gate";
@@ -94,7 +95,7 @@ export default function Rooms() {
     ) : (
       <Gate owner={owner} reduced={reduced} />
     );
-  else if (!room) return <Navigate to="/room" replace />;
+  else if (!room) return <Navigate to={shelfDestination(location.state)} replace />;
   else scene = <Shell owner={owner} path={room.path} reduced={reduced} />;
 
   return (
@@ -122,6 +123,10 @@ function Shell({
   reduced: boolean;
 }) {
   const library = owner.library!;
+  const [shelf] = useState(() => {
+    try { return shelfDestination({ shelfSearch: sessionStorage.getItem("books.shelfSearch") ?? "" }); }
+    catch { return "/"; }
+  });
   const sheet = useBookParam();
   const [settings, setSettings] = useState(false);
   // The browser's Back button would close the editor and lose what was
@@ -189,8 +194,8 @@ function Shell({
           ))}
         </nav>
         <div className="mast-tools">
-          <Link to="/shelf" className="mast-public">
-            View public shelf
+          <Link to={shelf} className="mast-public">
+            Public shelf
           </Link>
           <button
             type="button"

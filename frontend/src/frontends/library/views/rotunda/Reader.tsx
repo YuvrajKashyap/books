@@ -1,3 +1,4 @@
+import { ReaderOwnerLink } from "../../ownerDoor";
 // The reader: the chosen book hangs under the oculus light at the centre of
 // the room, free to turn in the hand, with its text on a brass-edged card.
 import {
@@ -379,7 +380,8 @@ function Synopsis({ book, art }: { book: ShelfBook; art: BookArt }) {
       )}
       <footer className="imprint">
         <span>{book.focus}</span>
-        {art.pages && art.edition && (
+        <ReaderOwnerLink />
+{art.pages && art.edition && (
           <a href={art.edition} target="_blank" rel="noreferrer">
             {art.pages} pages · {art.editionLabel}
             <ArrowUpRight size={12} aria-hidden="true" />

@@ -1,6 +1,7 @@
 // Gravity Well: the public shelf, standing on a sheet of spacetime that every
 // book bends in proportion to its page count.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useOwnerDoor } from "../../ownerDoor";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
@@ -96,6 +97,7 @@ export default function GravityWell() {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const door = useOwnerDoor();
 
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const lite = useMedia("(max-width: 760px), (pointer: coarse)");
@@ -298,7 +300,7 @@ export default function GravityWell() {
   useShelfKeys({
     paused: Boolean(shown),
     search: focusShelfSearch,
-    enter: () => navigate("/admin"),
+    enter: () => navigate(door.to, { state: door.state }),
   });
   const openArt = readingId ? arts.get(readingId) : undefined;
   useTitle(openArt?.title);

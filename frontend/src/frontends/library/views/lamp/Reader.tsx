@@ -1,3 +1,4 @@
+import { ReaderOwnerLink } from "../../ownerDoor";
 // The reader: the chosen book leaves its shelf, turns in the lamplight above
 // a desk, and its notes lie beneath it on a card.
 import {
@@ -561,7 +562,8 @@ export function Reader({
           )}
           <footer className="rd-foot">
             <span className="rd-plate">{book.focus}</span>
-            {art.pages && art.edition && (
+            <ReaderOwnerLink />
+{art.pages && art.edition && (
               <a href={art.edition} target="_blank" rel="noreferrer">
                 {art.pages} pages · {art.editionLabel}
                 <ArrowUpRight size={13} aria-hidden="true" />

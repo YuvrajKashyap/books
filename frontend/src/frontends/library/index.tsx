@@ -14,6 +14,9 @@ import { reloadOnStale } from "../../shared/reloadOnStale";
 import { Dock, DockSlotProvider } from "./Dock";
 import "./library.css";
 
+import { sessionMayExist } from "../../shared/session";
+const OwnerSession = lazy(() => import("./OwnerSession"));
+
 const loaded = new Map<ViewSlug, ComponentType>();
 function viewComponent(slug: ViewSlug) {
   if (!loaded.has(slug))
@@ -29,6 +32,9 @@ export default function Library() {
   const location = useLocation();
   const [params] = useSearchParams();
   const canonical = canonicalShelfParams(params);
+  useEffect(() => {
+    try { sessionStorage.setItem("books.shelfSearch", location.search); } catch { /* storage unavailable */ }
+  }, [location.search]);
   if (canonical.toString() !== params.toString())
     return (
       <Navigate
@@ -41,7 +47,8 @@ export default function Library() {
         }}
       />
     );
-  return <ShelfRoom asked={readView(params)} />;
+  const shelf = <ShelfRoom asked={readView(params)} />;
+  return sessionMayExist() ? <OwnerSession>{shelf}</OwnerSession> : shelf;
 }
 
 function ShelfRoom({ asked }: { asked: ViewSlug }) {

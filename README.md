@@ -38,6 +38,43 @@ Visitors can browse titles, authors, covers and the four categories through GET 
 
 Public book notes live in `frontend/src/shared/synopses.json`. Each entry has a readable title and byline plus the book's stable public ID from `/api/shelf`. The build publishes one small file per book. When adding a title, write one sentence for the closed view, a short synopsis, and a separate note about the author's relationship to the work. For uncertain attributions, identify the uncertainty and link the source.
 
-The Vite client lives in frontend/, the Hono service in backend/, the deployment entry point in api/, and portable types and library rules in shared/. The public room loads more shelves as you scroll. Jacket source records live in frontend/src/shelf/jackets.json. Original library jackets are identified in the book inspector. The oak material comes from the three.js example texture collection.
+The Vite client lives in frontend/, the Hono service in backend/, the deployment entry point in api/, and portable types and library rules in shared/. The public room loads more shelves as you scroll. Jacket source records live in frontend/src/shared/jackets.json. Original library jackets are identified in the book inspector. The oak material comes from the three.js example texture collection.
 
 An authorized command may request the updated library with the header `Prefer: return=representation`. The response includes the committed revision, optional book ID and library snapshot. Omitting the header returns the compact receipt.
+
+## Adding a book to the collection
+
+Yuvraj can use **Add a book** in the signed-in reading room or ask Codex, for example, “Add *The Creative Act* by Rick Rubin.” An ISBN or edition link helps when the translation, volume or cover matters. Agents handling that request should follow the same procedure each time.
+
+1. **Identify the book.** Search the collection by title and author first. Check alternate spellings, subtitles and translations. If the intended book already exists, return its shelf entry. Ask about the edition only when the distinction affects the request.
+2. **Prepare the record.** Use the supplied category or infer the best fit among the four in northstar.md. Default a new addition to To Read unless Yuvraj gives a status. Leave unknown personal details blank. Verify edition details before filling them in. The cover field accepts a 13-digit ISBN or an empty string. Personal reading notes belong in the private record.
+3. **Add it once.** In the reading room, choose Add a book, fill in the fields and save. In Codex, read GET /api/library and use the authorized save command documented above with its revision, all fields from shared/model.ts and no id. After a conflict or an uncertain response, reread and check for the intended book before retrying. Record the returned private ID for subsequent edits.
+4. **Check the public entry.** Find the title and author in GET /api/shelf, capture its public ID and open the entry from the shelf. A database save makes the catalogue entry available independently of a frontend release. Check the category and the cover that actually renders.
+5. **Finish the public presentation.** For a collection-ready addition, prepare the public brief, synopsis and author background in frontend/src/shared/synopses.json under the displayed title and byline, using the public ID. Use a publisher, author or edition source and write original copy. Inspect frontend/src/shared/jackets.json and the existing artwork assets for the matching edition. Verify the jacket, attribution and edition link, or report which remain outstanding. A private note or an ISBN alone does not supply this public material.
+6. **Verify and hand back.** Run npm test and npm run build for editorial or artwork changes. Open the book in the public reader and check the collapsed and expanded text, jacket and edition link. Report the title, category, reading status and whether the public presentation is live or awaiting release. Follow the project's release process for build-time changes.
+
+### Requests in this chat
+
+- **“Check my Notion bookshelf.”** Read the current Notion collection, including all result pages, and compare it with the current Books library. The original import archive is historical. Report missing books, ambiguous matches and existing entries that appear unfinished. A check is read-only.
+- **“Sync my Notion additions.”** Run the same comparison and add each confidently identified missing book using the procedure above. Prepare the edition, artwork and copy before saving when practical. Recheck the library before each addition. Existing matches keep their shelf IDs, personal fields and order. Report possible duplicates, conflicting personal details and missing enrichment separately. Sync runs on request and flows from Notion into Books.
+- **“Add [book].”** Start from the title directly and prepare the same complete entry. If a title already has a partial shelf entry, finish it under its existing ID. If several works plausibly match, ask about that title and continue with the others.
+
+Use the connected live Notion bookshelf when requested. If its identity is unclear, ask for the collection link. Carry over explicitly supplied reading details where Books can represent them faithfully. Check how the save command handles completion dates before adding a historically completed book with an unknown date. Flag any case that would invent a date. Treat personal notes as private.
+
+### Copy and artwork for every addition
+
+Read a few comparable entries in frontend/src/shared/synopses.json and preserve Yuvraj's edits. Use the following house style as the starting point.
+
+| Reader element | What to prepare |
+| --- | --- |
+| Closed-book brief | One original sentence identifying the central question, premise or tension. Give the reader a reason to open this particular book. |
+| Expanded synopsis | Usually two short paragraphs. Start with what the author actually follows, argues or depicts. Develop one concrete idea, example or conflict that shows how the book works. Keep fiction spoiler-light. |
+| Context | Where it adds something distinct, explain the historical setting, practical problem or conversation behind the work. |
+| About the author | Explain the author's connection to this specific work. Verify biographical details and unusual attributions. Keep promotional claims and imagined personal reactions out of the copy. |
+| Edition and jacket | Match the credited author, translator or volume where relevant. Check the edition link, ISBN and page count against the chosen edition. Follow frontend/src/shared/jackets.json for the full jacket, shelf thumbnail, spine and source. Check the rendered art at both sizes. Identify an original library jacket or an unresolved cover explicitly. |
+
+Use publisher, author, library or edition sources. Paraphrase in the shelf's voice. When reporting a batch, distinguish existing entries, new entries verified live, entries awaiting release, and specific unresolved items. For each new release, check the public ID, rendered copy and art after deployment. A successful save or build alone verifies only that stage.
+
+### Role of admin
+
+Use this chat for collection curation and the owner room for direct additions and everyday changes such as reading status, progress and notes. Revisit admin improvements around the tasks Yuvraj actually wants to do there after using the chat workflow. An MCP adapter is optional if an additional agent client needs access.

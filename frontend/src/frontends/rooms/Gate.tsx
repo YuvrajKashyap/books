@@ -1,14 +1,16 @@
 // The door to the study. The room is dark; one light finds the form.
 import { useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, KeyRound, LoaderCircle } from "lucide-react";
 import type { Owner } from "../../shared/owner";
+import { shelfDestination } from "../../shared/session";
 import { site, useTitle } from "../../shared/site";
 import { Field } from "./Field";
 import { Filament } from "./Instruments";
 
 export function Gate({ owner, reduced }: { owner: Owner; reduced: boolean }) {
   useTitle("Sign in");
+  const shelf = shelfDestination(useLocation().state);
   const root = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [username, setUsername] = useState("yuvraj");
@@ -136,7 +138,7 @@ export function Gate({ owner, reduced }: { owner: Owner; reduced: boolean }) {
           </form>
         )}
 
-        <Link to="/shelf" className="gate-back">
+        <Link to={shelf === "/room" ? "/" : shelf} className="gate-back">
           <ArrowLeft size={15} aria-hidden="true" />
           Back to the shelf
         </Link>

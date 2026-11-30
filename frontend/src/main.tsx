@@ -1,10 +1,8 @@
 import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, useLocation } from "react-router-dom";
-import { hasPublicShelfParams } from "./frontends/library/views";
+import { BrowserRouter, useLocation } from "react-router-dom";
 import { ACTIVE, frontends, type Frontend } from "./frontends/registry";
 import { reloadOnStale } from "./shared/reloadOnStale";
-import { sessionMayExist } from "./shared/session";
 
 // "/" wears the active frontend. "/d/<slug>" previews any of them, and
 // "/directions" lists them all.
@@ -28,25 +26,9 @@ function once(load: Frontend["load"]) {
 function Site({ frontend }: { frontend: Frontend }) {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
-  const params = new URLSearchParams(location.search);
   const Main = once(frontend.load);
   if (!frontend.rooms) return <Main />;
-  // A paired frontend: the public page at "/", the owner's rooms elsewhere.
-  // A signed-in owner goes straight to the reading room, except in a preview,
-  // where "/" always shows the public page so it can be reviewed. "/shelf"
-  // shows the public page to anyone.
-  if (
-    pathname === "/shelf" ||
-    (pathname === "/" &&
-      (preview ||
-        hasPublicShelfParams(params) ||
-        !sessionMayExist()))
-  )
-    return <Main />;
-  if (pathname === "/")
-    return (
-      <Navigate to={{ pathname: "/room", search: location.search }} replace />
-    );
+  if (pathname === "/" || pathname === "/shelf") return <Main />;
   const Rooms = once(frontend.rooms);
   return <Rooms />;
 }
