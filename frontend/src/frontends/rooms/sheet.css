@@ -644,12 +644,13 @@
 }
 
 @media (max-width: 900px) {
+  /* One scrolling column. A grid here would squeeze the rows to the
+     sheet's height and let the form spill out of its paper. */
   .fx-rooms .ed-body {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
+    display: block;
     overflow-y: auto;
     overscroll-behavior: contain;
-    align-content: start;
+    -webkit-overflow-scrolling: touch;
   }
   .fx-rooms .ed-plate,
   .fx-rooms .ed-paper {
@@ -669,11 +670,24 @@
   .fx-rooms .sheet {
     border-left: 0;
   }
+  .fx-rooms .ed-plate {
+    padding: 14px 16px 22px;
+    gap: 14px;
+  }
+  .fx-rooms .ed-stage {
+    min-height: 0;
+    padding: 16px 0 10px;
+  }
   .fx-rooms .ed-paper {
     grid-template-columns: minmax(0, 1fr);
-    margin: 0 0 12px;
+    gap: 20px;
+    margin: 0;
     border-radius: 0;
-    padding: 22px 16px;
+    padding: 24px 16px 30px;
+  }
+  .fx-rooms .ed-foot {
+    gap: 8px;
+    padding-inline: 16px;
   }
   .fx-rooms .ed-foot kbd {
     display: none;

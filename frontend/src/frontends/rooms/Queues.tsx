@@ -160,7 +160,10 @@ export function Queues() {
               document.getElementById("queue-tab-" + to)?.focus();
             }}
           >
-            <span>{f}</span>
+            <span>
+              <i className="tab-long">{f}</i>
+              <i className="tab-short">{shortFocus(f)}</i>
+            </span>
             <b>{lists[i].length}</b>
             {i === library.rotation && <small>next</small>}
           </button>

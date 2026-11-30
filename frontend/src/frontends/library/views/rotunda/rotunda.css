@@ -1211,6 +1211,33 @@ html:has(.fx-rotunda) body {
   user-select: none;
   -webkit-user-select: none;
 }
+@media (max-width: 560px) {
+  /* One row: step back, the place, step on, then close at the edge. The
+     place rides on its own plate so it stays legible over the card. */
+  .fx-rotunda .reader-bar {
+    gap: 8px;
+    padding: 12px 14px 0;
+  }
+  .fx-rotunda .reader-bar .round {
+    flex: none;
+  }
+  .fx-rotunda .round.close {
+    position: static;
+    margin-left: 6px;
+  }
+  .fx-rotunda .reader-place {
+    flex: 1;
+    padding: 9px 10px;
+    border: 1px solid rgba(201, 163, 90, 0.28);
+    border-radius: 99px;
+    background: rgba(8, 11, 32, 0.78);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+  }
+}
 .fx-rotunda .reader-stage {
   position: relative;
   display: grid;

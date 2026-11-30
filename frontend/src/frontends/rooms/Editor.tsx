@@ -268,7 +268,7 @@ function Form({
           <div className="ed-stage">
             <Volume
               book={preview}
-              height={phone ? 250 : 330}
+              height={phone ? 214 : 330}
               enter
               reduced={reduced}
             />

@@ -903,6 +903,12 @@
   font-weight: 420;
   line-height: 1.15;
 }
+.fx-rooms .tab i {
+  font-style: normal;
+}
+.fx-rooms .tab-short {
+  display: none;
+}
 .fx-rooms .tab b {
   font-family: var(--mono);
   font-size: 20px;
@@ -1384,19 +1390,25 @@
   }
 }
 @media (max-width: 760px) {
+  .fx-rooms .room {
+    gap: 44px;
+  }
   .fx-rooms .desk {
     min-height: 0;
   }
   .fx-rooms .desk-grid {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 20px;
   }
+  /* The book, its title and Continue all fit above the fold. */
   .fx-rooms .desk-stage {
-    min-height: 400px;
-    gap: 40px;
+    min-height: 0;
+    gap: 20px;
+    padding-top: 18px;
   }
   .fx-rooms .desk-ring {
-    width: min(112%, 430px);
+    top: 43%;
+    width: min(92%, 340px);
   }
   .fx-rooms .desk-light {
     left: -30%;
@@ -1404,47 +1416,172 @@
     top: -12%;
     height: 70%;
   }
+  .fx-rooms .desk-words {
+    gap: 10px;
+    justify-items: stretch;
+  }
+  .fx-rooms .desk-words .display {
+    font-size: clamp(30px, 8.6vw, 38px);
+  }
+  .fx-rooms .desk-words .display-2 {
+    font-size: clamp(26px, 7.4vw, 32px);
+    line-height: 1.02;
+  }
+  .fx-rooms .desk-words .display-3 {
+    font-size: clamp(22px, 6.2vw, 27px);
+    line-height: 1.06;
+  }
+  .fx-rooms .desk-words .byline {
+    font-size: 16px;
+  }
+  .fx-rooms .desk-words > .row {
+    flex-wrap: nowrap;
+    margin-top: 8px;
+  }
+  .fx-rooms .desk-words > .row .btn-big {
+    flex: 1;
+    min-height: 50px;
+  }
+  .fx-rooms .pager {
+    gap: 8px;
+  }
+  /* The instrument reading follows the action, as one quiet strip. */
+  .fx-rooms .desk-read {
+    order: 1;
+    flex-wrap: nowrap;
+    gap: 18px;
+    margin: 8px 0 0;
+    padding: 14px 16px 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(14, 10, 7, 0.55);
+  }
   .fx-rooms .dial {
-    width: 150px;
+    width: 104px;
+  }
+  .fx-rooms .dial-mark {
+    display: none;
   }
   .fx-rooms .dial-read b {
-    font-size: 38px;
+    font-size: 30px;
+  }
+  .fx-rooms .dial-read b i {
+    font-size: 13px;
+  }
+  .fx-rooms .dial-read span {
+    font-size: 8px;
+    letter-spacing: 0.16em;
+  }
+  .fx-rooms .facts {
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+  }
+  .fx-rooms .facts > div:first-child {
+    display: none;
+  }
+  .fx-rooms .facts dt {
+    font-size: 9.5px;
+  }
+  .fx-rooms .facts dd {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .fx-rooms .desk-empty {
+    padding: 34px 0 8px;
+    gap: 16px;
   }
   .fx-rooms .desk-empty .desk-ring {
     right: -60%;
     width: 420px;
     opacity: 0.6;
   }
-  .fx-rooms .tally {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .fx-rooms .desk-empty .row,
+  .fx-rooms .desk-empty .row .btn {
+    width: 100%;
   }
+  /* Four readings on one rule. */
   .fx-rooms .tally-cell {
-    padding: 22px 12px 18px 0;
+    padding: 20px 4px 14px 0;
+    gap: 6px;
+    align-content: start;
   }
   .fx-rooms .tally-cell + .tally-cell {
-    padding-left: 16px;
+    padding-left: 10px;
   }
-  .fx-rooms .tally-cell:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
+  .fx-rooms .tally-cell b {
+    font-size: clamp(30px, 9.4vw, 40px);
   }
-  .fx-rooms .tally-cell:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
+  .fx-rooms .tally-cell span {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
+  }
+  .fx-rooms .orbit {
+    margin: 46px 0 28px;
   }
   .fx-rooms .orbit-stop b {
     font-size: 15px;
   }
+  .fx-rooms .next-grid {
+    gap: 18px;
+  }
+  .fx-rooms .next-orbit .note {
+    text-align: center;
+    text-wrap: balance;
+  }
   .fx-rooms .next-card {
-    flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+    min-height: 0;
+    padding: 16px;
+  }
+  .fx-rooms .next-card .title {
+    font-size: 20px;
+  }
+  .fx-rooms .next-card .byline {
+    font-size: 15px;
+  }
+  .fx-rooms .next-words {
+    gap: 8px;
+    flex: 1;
+  }
+  .fx-rooms .next-words .row {
+    margin-top: 4px;
+  }
+  .fx-rooms .views {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .fx-rooms .views::-webkit-scrollbar {
+    display: none;
+  }
+  .fx-rooms .views > * {
+    flex: none;
+  }
+  /* Naming a view needs the whole line, not a place in the scroller. */
+  .fx-rooms .views:has(.views-form) {
+    flex-wrap: wrap;
+  }
+  .fx-rooms .views-form {
+    flex: 1 1 100%;
+  }
+  .fx-rooms .views-form input {
+    flex: 1;
+    min-width: 0;
   }
   .fx-rooms .bar {
     position: static;
     margin-inline: 0;
+    margin-bottom: 24px;
     padding: 10px;
   }
   .fx-rooms .bar-search {
     flex-basis: 100%;
+    min-height: 44px;
   }
   .fx-rooms .bar-search kbd {
     display: none;
@@ -1462,42 +1599,140 @@
     max-width: none;
     width: 100%;
   }
+  .fx-rooms .bar > .btn,
+  .fx-rooms .bar > .pop-wrap {
+    flex: 1 1 42%;
+  }
+  .fx-rooms .bar > .pop-wrap > .btn {
+    width: 100%;
+  }
   .fx-rooms .pop {
     right: auto;
     left: 0;
   }
+  /* The ledger turns into a list: jacket, title, then the facts on a line. */
   .fx-rooms .ledger {
-    max-height: 72vh;
-    margin-inline: calc(var(--pad) * -1);
+    max-height: none;
+    overflow: visible;
+    border: 0;
     border-radius: 0;
-    border-inline: 0;
+    background: none;
   }
-  .fx-rooms .ledger .col-title {
-    min-width: 200px;
-    max-width: 230px;
+  .fx-rooms .ledger table,
+  .fx-rooms .ledger tbody {
+    display: block;
+  }
+  .fx-rooms .ledger thead {
+    display: none;
+  }
+  .fx-rooms .ledger tbody tr {
+    position: relative;
+    display: block;
+    min-height: 68px;
+    padding: 11px 0 11px 50px;
+    border-bottom: 1px solid rgba(214, 176, 104, 0.12);
+  }
+  .fx-rooms .ledger td,
+  .fx-rooms .ledger tbody th {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+  .fx-rooms .ledger tbody .col-title {
+    position: static;
+    display: block;
+    min-width: 0;
+    max-width: none;
+    background: none;
   }
   .fx-rooms .ledger .col-title button {
-    font-size: 15px;
-    gap: 10px;
+    display: block;
+    font-size: 16.5px;
+  }
+  .fx-rooms .ledger .col-title .face {
+    position: absolute;
+    left: 0;
+    top: 11px;
+    min-width: 0;
+    max-width: 38px;
+    overflow: hidden;
+  }
+  .fx-rooms .ledger td {
+    display: inline;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .fx-rooms .ledger td:empty {
+    display: none;
+  }
+  .fx-rooms .ledger td.col-author {
+    display: block;
+    min-width: 0;
+    margin: 1px 0 3px;
+    font-size: 13.5px;
+  }
+  .fx-rooms .ledger td:not(.col-author) {
+    display: inline-block;
+    margin-right: 14px;
+  }
+  .fx-rooms .ledger .stars {
+    display: inline-flex;
+    vertical-align: -2px;
   }
   .fx-rooms .arr-grid {
     gap: 16px 10px;
     justify-content: space-between;
   }
+  .fx-rooms .rot {
+    gap: 4px;
+    margin-bottom: 26px;
+    padding: 18px 16px 6px;
+  }
+  .fx-rooms .rot .orbit {
+    margin: 50px 0 34px;
+  }
+  /* Four short tabs on one line. */
   .fx-rooms .tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: calc(var(--pad) - 8px);
   }
   .fx-rooms .tab {
-    padding: 10px 10px 12px;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: start;
+    gap: 3px;
+    padding: 12px 2px 12px;
+    text-align: center;
+  }
+  .fx-rooms .tab span {
+    font-size: 15px;
   }
   .fx-rooms .tab b {
-    font-size: 16px;
+    font-size: 13px;
+  }
+  .fx-rooms .tab small {
+    font-size: 8.5px;
+    letter-spacing: 0.16em;
+  }
+  .fx-rooms .tab-long {
+    display: none;
+  }
+  .fx-rooms .tab-short {
+    display: inline;
+  }
+  .fx-rooms .queue-note {
+    margin: 14px 0 16px;
   }
   .fx-rooms .qrow {
     grid-template-columns: auto minmax(0, 1fr) auto;
-    padding: 8px 8px 8px 2px;
-    gap: 6px 8px;
+    padding: 8px 8px 8px 0;
+    gap: 6px 4px;
+  }
+  .fx-rooms .qrow.is-head {
+    padding-block: 14px;
+  }
+  .fx-rooms .qrow-grip {
+    width: 30px;
   }
   .fx-rooms .qrow-n {
     display: none;
@@ -1505,11 +1740,39 @@
   .fx-rooms .qrow-open {
     gap: 12px;
   }
+  /* Every jacket sits in the same column so the titles line up. */
+  .fx-rooms .qrow-open .face {
+    width: 46px;
+    min-width: 0;
+    height: auto;
+    max-height: 72px;
+    overflow: hidden;
+  }
+  .fx-rooms .qrow.is-head .qrow-open .face {
+    width: 62px;
+    max-height: 100px;
+  }
+  .fx-rooms .qrow-open .face img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
   .fx-rooms .qrow-moves {
     flex-direction: column;
+    gap: 4px;
   }
   .fx-rooms .qrow-words b {
     font-size: 16px;
+  }
+  .fx-rooms .qrow.is-head .qrow-words b {
+    font-size: clamp(16.5px, 4.9vw, 19px);
+  }
+  .fx-rooms .qrow-words > span {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .fx-rooms .scale {
+    margin-bottom: 34px;
   }
   .fx-rooms .scale-run {
     height: 120px;
@@ -1521,9 +1784,19 @@
   .fx-rooms .scale-bar span {
     font-size: 9.5px;
   }
+  .fx-rooms .line {
+    padding-left: 22px;
+  }
+  .fx-rooms .line::before {
+    left: 4px;
+  }
+  .fx-rooms .line-now::before {
+    left: -24px;
+  }
   .fx-rooms .yr {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
+    padding-bottom: 40px;
   }
   .fx-rooms .yr-mark {
     position: static;
@@ -1531,13 +1804,40 @@
     align-items: baseline;
     gap: 14px;
   }
+  .fx-rooms .yr-mark h2 {
+    font-size: 52px;
+  }
   .fx-rooms .yr-cone {
-    top: 28px;
+    left: -18px;
+    top: 26px;
+  }
+  .fx-rooms .yr-cone::before,
+  .fx-rooms .yr-cone::after {
+    left: -11px;
+    width: 22px;
   }
   .fx-rooms .frame {
     flex: 0 0 50%;
   }
   .fx-rooms .frame > button {
     padding-inline: 8px;
+  }
+  .fx-rooms .frame-date {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .fx-rooms .tally-cell + .tally-cell {
+    padding-left: 8px;
+  }
+  .fx-rooms .tally-cell span {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .fx-rooms .desk-read {
+    gap: 12px;
+  }
+  .fx-rooms .dial {
+    width: 92px;
   }
 }

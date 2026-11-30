@@ -213,7 +213,7 @@ function Desk({
         </div>
         <Volume
           book={book}
-          height={phone ? 300 : 430}
+          height={phone ? 236 : 430}
           enter={first}
           reduced={reduced}
         />
@@ -279,6 +279,7 @@ function Desk({
 // stop is local to this page; nothing is saved from here.
 function NextUp() {
   const { library, open } = useRooms();
+  const phone = useMedia("(max-width: 760px)");
   const books = library.books;
   const rotation = library.rotation;
   const heads = useMemo(
@@ -333,7 +334,7 @@ function NextUp() {
                 onClick={() => open(shown.id)}
                 aria-label={"Open " + bookArt(shown).title}
               >
-                <Face book={shown} size={220} />
+                <Face book={shown} size={phone ? 124 : 220} />
               </button>
               <div className="next-words">
                 <p className="eyebrow">
