@@ -12,7 +12,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, MousePointer2 } from "lucide-react";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
@@ -334,7 +334,7 @@ export default function Rotunda() {
       const n = tier.books.length;
       const next = tier.books[(f.index + by + n) % n];
       const wasOnBook = document.activeElement?.classList.contains("hit");
-      face(next.id, 300);
+      face(next.id, 160);
       if (wasOnBook)
         registry.current
           .get(next.id)
@@ -810,10 +810,12 @@ export default function Rotunda() {
         }
       }
       const arrow = held.current;
-      if (arrow.key && !L.reading && now - arrow.start >= 240) {
+      if (arrow.key && !L.reading && now - arrow.start >= 175) {
         if (!arrow.spinning) m.grab();
         arrow.spinning = true;
-        m.dragBy((arrow.key === "ArrowRight" ? 1 : -1) * dt * 0.85, now);
+        const ramp = clamp((now - arrow.start - 175) / 325, 0, 1);
+        const speed = 1.6 + 1.8 * ramp;
+        m.dragBy((arrow.key === "ArrowRight" ? 1 : -1) * dt * speed, now);
       }
       m.step(dt, now);
 
@@ -1177,7 +1179,9 @@ export default function Rotunda() {
         }}
       >
         <p className="rotation-hint">
-          Tap ← or → to move one book. Hold to spin. ↑ and ↓ change tiers.
+          <span><MousePointer2 size={15} aria-hidden="true" /> Click and drag to explore</span>
+          <span><kbd>←</kbd><kbd>→</kbd> Tap to step · hold to spin</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> Change tier</span>
         </p>
         <div className="stage" ref={stage}>
           <div className="cam" ref={cam}>
