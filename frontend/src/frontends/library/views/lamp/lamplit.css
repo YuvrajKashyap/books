@@ -2283,41 +2283,87 @@ html:has(.fx-lamplit.is-reading) {
 }
 
 @media (max-width: 719px) {
+  .fx-lamplit .case { padding-inline: max(8px, 2.4vw); }
   .fx-lamplit .case-inner { min-height: 0; }
+  .fx-lamplit .pediment { padding: calc(var(--bar) + 136px) 10px 20px; }
+  .fx-lamplit .name, .fx-lamplit .name-shadow { font-size: clamp(32px, 10.6vw, 58px); }
+  .fx-lamplit .hint { margin: 8px auto 0; font-size: 11px; color: #c9ad80; }
+  .fx-lamplit .cornice { min-height: 14px; }
   .fx-lamplit .phone-case { position: relative; isolation: isolate; }
-  .fx-lamplit .phone-wall { position: absolute; inset: 0; overflow: hidden; }
+  .fx-lamplit .phone-wall {
+    position: absolute; inset: 0; isolation: isolate; overflow: hidden; background: #372519;
+  }
   .fx-lamplit .phone-wall::after {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at calc(var(--lx, 50vw) - 70px) 0%, transparent, #1a0903a6),
-      linear-gradient(#1a0a0380, transparent 75%, #1107008c);
+    background: radial-gradient(ellipse at var(--lx,50%) 10%, transparent, #1a09038c),
+      linear-gradient(#190d0899, transparent 40%, #160a0599);
   }
   .fx-lamplit .phone-rail {
-    position: relative; display: flex; height: 218px;
-    overflow: auto hidden; overscroll-behavior-x: contain;
-    overflow-anchor: none; scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom;
+    position: relative; height: 248px; overflow: hidden; isolation: isolate;
+    touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none;
+    cursor: grab;
   }
-  .fx-lamplit .phone-rail::-webkit-scrollbar { display: none; }
-  .fx-lamplit .phone-run { display: flex; flex: none; align-items: flex-end; }
+  .fx-lamplit .phone-rail:active { cursor: grabbing; }
   .fx-lamplit .phone-book {
-    position: relative; flex: none; margin-right: 1px;
-    overflow: hidden; border-radius: 2px 2px 0 0; box-shadow: 2px 2px 6px #130801;
+    position: absolute; bottom: 11px; perspective: 900px;
+    transform: translateY(var(--pull)); -webkit-tap-highlight-color: transparent;
   }
-  .fx-lamplit.is-covers .phone-book { margin-right: 5px; }
+  .fx-lamplit .phone-book::before {
+    content: ""; position: absolute; bottom: -3px; left: -10%; width: 135%; height: 8px;
+    background: #110800a8; border-radius: 50%; filter: blur(4px);
+  }
   .fx-lamplit .phone-book .bk-hit {
-    transform: none; width: 100%; height: 100%; padding: 0; color: #ffdfa8;
-    background: transparent; border: 0; outline-offset: -3px;
+    width: 100%; height: 100%; padding: 0; transform: none; transform-style: preserve-3d;
+    color: #fce7bd; border: 0; background: transparent; cursor: inherit;
   }
-  .fx-lamplit .phone-book img { width: 100%; height: 100%; display: block; object-fit: fill; }
-  .fx-lamplit.is-covers .phone-book img { object-fit: contain; }
-  .fx-lamplit.is-spines .phone-book span { writing-mode: vertical-rl; }
-  .fx-lamplit .phone-book .bk-hit::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, #1e100a50, #ffd7a118 12%, transparent 45%, #19070333);
+  .fx-lamplit .phone-volume {
+    position: absolute; left: 50%; top: 0; height: 100%; width: var(--jacket);
+    transform: translateX(-50%) rotateX(-7deg) rotateY(var(--turn)); transform-style: preserve-3d;
+    pointer-events: none;
   }
-  .fx-lamplit .phone-book .bk-hit:active { filter: brightness(1.15); }
-  .fx-lamplit .phone-board { position: relative; height: 14px; overflow: hidden; }
-}
-.fx-lamplit .phone-swipe {
-  position: absolute; top: 8px; right: 9px; z-index: 1; pointer-events: none;
-  color: #f3d7a8; font: 500 11px/1.2 var(--text); text-shadow: 0 1px 3px #160903;
+  .fx-lamplit .phone-binding, .fx-lamplit .phone-jacket, .fx-lamplit .phone-pages {
+    position: absolute; display: grid; place-items: center; overflow: hidden;
+    background: var(--cloth); backface-visibility: hidden;
+  }
+  .fx-lamplit .phone-jacket {
+    inset: 0; transform: translateZ(calc(var(--depth) / 2));
+    border-radius: 1px 3px 2px 0;
+  }
+  .fx-lamplit .phone-binding {
+    inset: 0 auto 0 0; width: var(--depth); writing-mode: vertical-rl;
+    transform: translateX(-50%) rotateY(-90deg);
+  }
+  .fx-lamplit .phone-volume img { width: 100%; height: 100%; display: block; object-fit: fill; }
+  .fx-lamplit .phone-jacket::after, .fx-lamplit .phone-binding::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg,#13090044, #fff0c51a 9%, transparent 24%, #2d130318);
+    box-shadow: inset 0 0 0 1px #fff2cf24;
+  }
+  .fx-lamplit .phone-pages {
+    top: 0; left: 1px; right: 2px; height: var(--depth);
+    transform: translateY(-50%) rotateX(90deg);
+    background: repeating-linear-gradient(#bcac93 0 1px,#e6dac6 1px 3px);
+    border: 1px solid var(--cloth);
+  }
+  .fx-lamplit .phone-board {
+    position: relative; isolation: isolate; height: 15px; overflow: hidden;
+    border-top: 2px solid #9c744a; border-bottom: 3px solid #301a0c;
+    box-shadow: 0 4px 8px #190d09;
+  }
+  .fx-lamplit .phone-selection {
+    position: relative; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center;
+    padding: 10px 6px; min-height: 78px; text-align: center;
+    background: linear-gradient(90deg,#25160e,#423020,#25160e);
+    border-bottom: 1px solid #a57a436b;
+  }
+  .fx-lamplit .phone-selection strong { display: block; font: 400 24px/1.05 var(--serif); color: #ffe9bc; text-wrap: balance; }
+  .fx-lamplit .phone-selection small { display: block; margin-top: 5px; font: 500 12px/1.2 var(--sans); color: #d6bd94; }
+  .fx-lamplit .phone-selection button { display: grid; place-items: center; width: 44px; height: 44px; color: #e3bf81; }
+  .fx-lamplit .phone-selection button:disabled { visibility: hidden; }
+  .fx-lamplit .plinth { margin-inline: 0; padding: 18px 8px 22px; }
+  .fx-lamplit .plinth-name { display: none; }
+  .fx-lamplit .plinth-plate { padding: 0; background: none; box-shadow: none; border: 0; }
+  .fx-lamplit .plinth-plate::before, .fx-lamplit .plinth-plate::after { display: none; }
+  .fx-lamplit .plinth-count { margin: 0; color: #d2b992; }
+  .fx-lamplit .plinth-out { margin-top: 12px; }
 }

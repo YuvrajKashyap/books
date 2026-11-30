@@ -334,7 +334,7 @@ export class Lamp {
   }
 
   private restL() {
-    return this.y0 + this.vh * (this.vw < 720 ? 0.2 : 0.24);
+    return this.y0 + (this.vw < 720 ? 76 : this.vh * 0.24);
   }
 
   // The middle of the room: the window less the nav rail.
