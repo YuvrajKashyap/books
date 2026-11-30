@@ -134,17 +134,8 @@ export default function Rotunda() {
       layTier(t, focuses[t], g.books, g.arts, layout, dims),
     );
     const lap = Math.max(...rows.map((row) => row.lap));
-    const bay = Math.min(...rows.map((row) => row.bay));
-    // Share the plaque bay and spread surplus space between books.
-    for (const row of rows) {
-      const extra = lap - bay - (row.lap - row.bay);
-      row.angle = row.angle.map((angle, i, books) =>
-        angle + (books.length > 1 ? extra * i / (books.length - 1) : 0),
-      );
-      row.lap = lap;
-      row.bay = bay;
-      row.seam = -bay / 2;
-    }
+    // All tiers wrap together. Shorter runs leave the rest of their shelf empty.
+    for (const row of rows) row.lap = lap;
     // Re-anchor the entire room to the active book on resize or layout change.
     const active = clamp(Math.round(motion.lift), 0, rows.length - 1);
     const before = prevTiers.current[active];

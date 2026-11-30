@@ -117,15 +117,7 @@ export function layTier(
   // turned, can reach it.
   const plateBay = (dims.phone ? 112 + 2 * 64 : 112 + 2 * 104) * u;
   const minLap = (2 * dims.phiMount + 0.4) * R;
-  const spineGap = Math.max(2, 3 * u);
-  const n = arts.length;
-  let gap = layout === "spines" ? spineGap : 18 * u;
-  if (layout === "covers" && n > 1) {
-    // A short tier spreads its books evenly round the lap rather than
-    // bunching them up and leaving a bare wall.
-    const room = (minLap - plateBay - n * dims.coverW) / (n - 1);
-    if (room > gap) gap = Math.min(dims.coverW * 1.6, room);
-  }
+  const gap = Math.max(2, 3 * u);
   let x = 0;
   const angle: number[] = [];
   for (const art of arts) {
@@ -133,11 +125,8 @@ export function layTier(
     angle.push((x + w / 2) / R);
     x += w + gap;
   }
-  const lastEnd = n ? x - gap : 0;
+  const lastEnd = arts.length ? x - gap : 0;
   const lap = Math.max(lastEnd + plateBay, minLap);
-  // The plate sits in the middle of whatever wall is left between the last
-  // book and the first one round again.
-  const seamAt = (lastEnd + lap) / 2;
   return {
     index,
     focus,
@@ -145,10 +134,10 @@ export function layTier(
     arts,
     angle,
     lap: lap / R,
-    seam: seamAt / R,
-    bay: (lap - lastEnd) / R,
+    seam: -plateBay / (2 * R),
+    bay: plateBay / R,
     layout,
-    spaced: layout === "covers" && gap > dims.coverW * 0.45,
+    spaced: false,
   };
 }
 
