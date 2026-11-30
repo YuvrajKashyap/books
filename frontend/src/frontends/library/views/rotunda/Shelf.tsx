@@ -376,7 +376,7 @@ export const Ring = memo(function Ring({
         if (t < win.lo || t > win.hi) return null;
         const slots = [];
         const lead =
-          t === active ? tier.books.findIndex((b) => b.id === frontId) : -1;
+          tier.books.findIndex((b) => b.id === frontId);
         for (let i = 0; i < tier.books.length; i++) {
           const book = tier.books[i];
           let ang = near(tier, tier.angle[i], win.c);
@@ -401,7 +401,7 @@ export const Ring = memo(function Ring({
               full={full || tier.layout === "covers"}
               // Every book on the tier you stand at carries its cover, so
               // whichever one turns to face you already has it loaded.
-              face={t === active || hit}
+              face={t === active || hit || i === lead}
               lead={i === lead}
               spaced={tier.spaced}
               tab={t === active && Math.abs(off) < phiVis * 0.94}

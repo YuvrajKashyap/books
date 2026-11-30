@@ -7,7 +7,6 @@ import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import {
   canonicalShelfParams,
   readView,
-  rememberView,
   views,
   type ViewSlug,
 } from "./views";
@@ -51,7 +50,6 @@ function ShelfRoom({ asked }: { asked: ViewSlug }) {
   const dark = asked !== shown || ready !== shown;
 
   useEffect(() => {
-    rememberView(asked);
     if (asked === shown) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) {

@@ -242,9 +242,6 @@ html:has(.fx-lamplit.is-reading) {
 .fx-lamplit .lm-fixture.is-held {
   cursor: grabbing;
 }
-.fx-lamplit.is-calm .lm-fixture {
-  cursor: default;
-}
 .fx-lamplit .lm-bulb {
   display: block;
   width: 100%;

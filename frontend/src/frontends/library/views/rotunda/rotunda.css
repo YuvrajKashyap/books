@@ -282,13 +282,9 @@ html:has(.fx-rotunda) body {
 .fx-rotunda .slot[data-front] .rise {
   transform: translate3d(0, -5px, 18px);
 }
-.fx-rotunda .slot:hover .rise,
-.fx-rotunda .slot:focus-within .rise {
-  transform: translate3d(0, -7px, 26px);
-}
 /* Once the room is still, the spine ahead is drawn out of the row and turned
    so its cover catches the light. */
-.fx-rotunda.settled.as-spines .tier.on .slot[data-front]:not(.sunk) .rise {
+.fx-rotunda.settled.as-spines .tier .slot[data-front]:not(.sunk) .rise {
   transform: translate3d(calc(var(--cw) * -0.2), -4px, calc(var(--cw) * 0.84))
     rotateY(-40deg);
   transition: transform 0.85s cubic-bezier(0.3, 0.9, 0.25, 1) 0.12s;
@@ -318,7 +314,7 @@ html:has(.fx-rotunda) body {
     inset 0 0 0 1px rgba(214, 226, 255, 0.75),
     inset 0 0 18px rgba(214, 226, 255, 0.35);
 }
-.fx-rotunda.settled.as-spines .tier.on .slot.match[data-front] .rise {
+.fx-rotunda.settled.as-spines .tier .slot.match[data-front] .rise {
   transition-delay: 0.12s;
 }
 .fx-rotunda .slot.sunk:hover .rise,
@@ -2073,4 +2069,38 @@ html:has(.fx-rotunda) body {
 .fx-rotunda .rf.spine img,
 .fx-rotunda .flat-bay.spines img {
   object-fit: fill;
+}
+
+.fx-rotunda .rotation-hint {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-rotunda.phase-live:not(.phone):not(.reading) .space:hover .rotation-hint {
+    display: block;
+    position: absolute;
+    z-index: 5;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 80%;
+    margin: 0;
+    padding: 7px 12px;
+    border-radius: 5px;
+    background: rgb(18 18 27 / 88%);
+    color: #f4ead7;
+    font: 14px/1.45 system-ui, sans-serif;
+    text-align: center;
+    pointer-events: none;
+    animation: rotunda-key-hint 6s both;
+  }
+}
+@keyframes rotunda-key-hint {
+  0%, 100% { opacity: 0; }
+  4%, 94% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-rotunda.phase-live .space:hover .rotation-hint {
+    animation-timing-function: steps(1, end);
+  }
 }

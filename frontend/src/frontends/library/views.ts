@@ -10,16 +10,16 @@ export const views: {
   load: () => Promise<{ default: ComponentType }>;
 }[] = [
   {
-    slug: "lamp",
-    name: "Study",
-    hint: "A walnut case under one lamp",
-    load: () => import("./views/lamp"),
-  },
-  {
     slug: "rotunda",
     name: "Rotunda",
     hint: "A round library you turn",
     load: () => import("./views/rotunda"),
+  },
+  {
+    slug: "lamp",
+    name: "Study",
+    hint: "A walnut case under one lamp",
+    load: () => import("./views/lamp"),
   },
   {
     slug: "gravity",
@@ -28,27 +28,10 @@ export const views: {
     load: () => import("./views/gravity"),
   },
 ];
-export const firstView: ViewSlug = "lamp";
-const remembered = "books-view";
+export const firstView: ViewSlug = "rotunda";
 
 export function readView(params: URLSearchParams): ViewSlug {
-  const asked = params.get("view");
-  const known = (slug: string | null) => views.find((v) => v.slug === slug);
-  if (known(asked)) return asked as ViewSlug;
-  try {
-    const last = localStorage.getItem(remembered);
-    if (known(last)) return last as ViewSlug;
-  } catch {
-    // Storage can be unavailable; the first view is a fine answer.
-  }
-  return firstView;
-}
-export function rememberView(view: ViewSlug) {
-  try {
-    localStorage.setItem(remembered, view);
-  } catch {
-    // Nothing to do: the address still carries the choice.
-  }
+  return views.find((view) => view.slug === params.get("view"))?.slug ?? firstView;
 }
 
 // Give each history entry a stable view and translate bookmarks saved on

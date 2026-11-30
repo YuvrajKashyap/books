@@ -97,8 +97,6 @@ type Mote = {
 };
 
 const PIVOT_Y = -10;
-const GRAVITY = 5200; // px/s², tuned so a 400px cord swings in about 1.8s
-const MAX_SWING = 1.35;
 const HOLE = 640; // the unscaled size of the darkness texture
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -128,29 +126,15 @@ export class Lamp {
   bx = 0; // the filament, in viewport px
   by = 0;
   private px = 0; // the pivot's place on its rail
-  private pxV = 0;
   private L = 200;
-  private LV = 0;
-  private th = 0;
-  private om = 0;
-  private chainA = 0;
-  private chainV = 0;
   private heat = 0;
   private fil = 0;
   private shownHeat = -1;
   private shownFil = -1;
   private on = true;
   private ready = false;
-  private grabbed = false;
-  private grab = { x: 0, y: 0 };
   private user: Target | null = null; // where the visitor left the lamp
-  private search: { y: number } | null = null;
-  private side: -1 | 1 = -1; // which case side the lamp rests beside
-  private sideAsk = 0;
-  private reading: Target | null = null;
-  private ptr = { x: 0, y: 0, t: -1e9 };
   private scrollY = 0;
-  private scrolled = 0;
   private fixH = 136;
   private R = 800;
   private S = 4;
@@ -166,12 +150,7 @@ export class Lamp {
   private lastB = { x: 0, y: 0 };
   private box: DOMRect | null = null;
   private followers = new Set<HTMLElement>();
-  // The foot of the pediment. The bulb never hangs lower than just over
-  // it, so it stays above the rows it lights.
-  private ceiling: HTMLElement | null = null;
-  private floorY = Infinity;
   private sceneTop = 0;
-  private ceilingBottom = Infinity;
   private geometryDirty = true;
   private dustCleared = false;
   private geometryObserver = new ResizeObserver(() => {
@@ -220,7 +199,6 @@ export class Lamp {
     };
     listen("resize", () => {
       this.resize();
-      this.user = null;
     });
     listen("scroll", () => this.onScroll(), { passive: true });
     // The nav publishes its size on <html> when it mounts or changes shape.
@@ -230,16 +208,6 @@ export class Lamp {
       attributeFilter: ["style"],
     });
     this.off.push(() => nav.disconnect());
-    listen(
-      "pointermove",
-      (e) => {
-        if (e.pointerType !== "mouse") return;
-        this.ptr.x = e.clientX;
-        this.ptr.y = e.clientY;
-        this.ptr.t = performance.now();
-      },
-      { passive: true },
-    );
     const vis = () => {
       cancelAnimationFrame(this.raf);
       this.raf = 0;
@@ -289,20 +257,12 @@ export class Lamp {
       this.followers.delete(el);
     };
   }
-  setCeiling(el: HTMLElement | null) {
-    if (this.ceiling) this.geometryObserver.unobserve(this.ceiling);
-    this.ceiling = el;
-    if (el) this.geometryObserver.observe(el);
-    this.geometryDirty = true;
-    this.dirty = true;
-  }
   setReady(ready: boolean) {
     this.ready = ready;
   }
   setOn(on: boolean) {
     this.on = on;
     this.dirty = true;
-    if (!this.opt.reduced) this.om += (Math.random() > 0.5 ? 1 : -1) * 0.5;
   }
   setScene(scene: Scene | null) {
     if (this.scene) this.geometryObserver.unobserve(this.scene.root);
@@ -315,45 +275,12 @@ export class Lamp {
     this.reader = reader;
     this.dirty = true;
   }
-  // Send the lamp down its side of the case to a height measured from the
-  // top of the shelves.
-  setSearchTarget(t: { y: number } | null) {
-    this.search = t;
-    if (t) this.user = null;
+  moveTo(x: number, y: number) {
+    this.user = { x, y };
   }
-  // Send the lamp to a point in the viewport while a book is open.
-  setReadingTarget(t: Target | null) {
-    this.reading = t;
-  }
-  kick(v: number) {
-    if (this.opt.reduced) return;
-    this.om += v;
-  }
-  grabAt(x: number, y: number) {
-    if (this.opt.reduced) return;
-    this.grabbed = true;
-    this.grab.x = x;
-    this.grab.y = y;
-  }
-  dragTo(x: number, y: number) {
-    this.grab.x = x;
-    this.grab.y = y;
-  }
-  release() {
-    if (!this.grabbed) return;
-    this.grabbed = false;
-    this.user = { x: this.px, y: this.L + PIVOT_Y };
-    this.om = clamp(this.om, -9, 9);
-  }
-
-  // ---- geometry ----------------------------------------------------------
 
   private restL() {
-    const p = clamp(this.scrollY / (this.vh * 0.8), 0, 1);
-    return (
-      this.y0 +
-      (this.vw < 720 ? this.vh * (0.2 + 0.1 * p) : this.vh * (0.24 + 0.2 * p))
-    );
+    return this.y0 + this.vh * (this.vw < 720 ? 0.2 : 0.24);
   }
 
   // The middle of the room: the window less the nav rail.
@@ -368,58 +295,6 @@ export class Lamp {
     this.y0 = top;
     this.geometryDirty = true;
     this.dirty = true;
-  }
-
-  // Where the lamp hangs when nobody has moved it. Over the name at the
-  // top of the page; after that beside the case, on the side the visitor
-  // is working, so it lights the shelves without hanging in front of them.
-  private restX(now: number, side?: -1 | 1) {
-    const box = this.box;
-    const p = clamp(this.scrollY / (this.vh * 0.8), 0, 1);
-    if (
-      !box ||
-      !this.scene ||
-      (side === undefined && p < 0.3 && !this.opt.reduced)
-    )
-      return this.mid();
-    if (side === undefined && !this.opt.lite && now - this.ptr.t < 6000) {
-      const w = this.vw - this.x0;
-      const ask =
-        this.ptr.x > this.x0 + w * 0.62
-          ? 1
-          : this.ptr.x < this.x0 + w * 0.38
-            ? -1
-            : 0;
-      if (!ask || ask === this.side) this.sideAsk = 0;
-      else if (!this.sideAsk) this.sideAsk = now;
-      else if (now - this.sideAsk > 650) {
-        this.side = ask;
-        this.sideAsk = 0;
-      }
-    }
-    const half = this.fixH * 0.316; // half the bulb's width
-    const pad = this.scene.pad;
-    // A little further out than the first spine, so its sway clears them.
-    const out = half + 14;
-    return (side ?? this.side) < 0
-      ? Math.max(this.minX(), box.left + pad - out)
-      : Math.min(this.vw - half * 0.5, box.right - pad + out);
-  }
-
-  // The furthest left the pivot may run: clear of the nav rail, with room
-  // for half the bulb.
-  private minX() {
-    const half = this.fixH * 0.316;
-    return this.x0 ? this.x0 + half + 8 : half * 0.5;
-  }
-
-  // The pivot's rail stops short of the nav rail.
-  private fence() {
-    const lo = this.minX();
-    if (this.x0 && this.px < lo) {
-      this.px = lo;
-      this.pxV = Math.max(0, this.pxV);
-    }
   }
 
   private resize() {
@@ -461,12 +336,6 @@ export class Lamp {
     this.scrollY = y;
     this.dirty = true;
     if (this.opt.reduced) return;
-    this.scrolled += Math.abs(d);
-    if (this.scrolled > 60) {
-      this.user = null; // scrolling takes the lamp back
-      this.scrolled = 0;
-    }
-    if (!this.grabbed) this.om += clamp(d, -80, 80) * 0.0012;
     for (const m of this.motes) m.y -= d * m.z * 0.35;
   }
 
@@ -496,29 +365,14 @@ export class Lamp {
     if (this.geometryDirty) {
       this.box = this.scene?.root.getBoundingClientRect() ?? null;
       this.sceneTop = (this.box?.top ?? 0) + window.scrollY;
-      this.ceilingBottom =
-        (this.ceiling?.getBoundingClientRect().bottom ?? Infinity) +
-        window.scrollY;
       this.geometryDirty = false;
     }
     if (this.box) this.box.y = this.sceneTop - window.scrollY;
-    this.floorY = this.reading
-      ? Infinity
-      : this.ceilingBottom - window.scrollY - this.fixH * 0.22;
-    if (!opt.reduced) this.swing(dt, now);
-    else {
-      this.px = this.reading ? this.reading.x : this.restX(now, -1);
-      this.L = this.reading
-        ? this.reading.y - PIVOT_Y
-        : Math.min(
-            this.y0 + this.vh * (this.vw < 720 ? 0.26 : 0.36),
-            this.maxL(),
-          );
-      this.th = 0;
-    }
-
-    this.bx = this.px + this.L * Math.sin(this.th);
-    this.by = PIVOT_Y + this.L * Math.cos(this.th);
+    const margin = this.fixH * 0.32;
+    this.bx = clamp(this.user?.x ?? this.mid(), this.x0 + margin, this.vw - margin);
+    this.by = clamp(this.user?.y ?? PIVOT_Y + this.restL(), this.y0 + this.fixH * 0.64, this.vh - this.fixH * 0.4);
+    this.px = this.bx;
+    this.L = this.by - PIVOT_Y;
     const moved =
       Math.abs(this.bx - this.lastB.x) > 0.05 ||
       Math.abs(this.by - this.lastB.y) > 0.05;
@@ -534,113 +388,15 @@ export class Lamp {
     if (this.ctx) this.dust(dt, now);
   };
 
-  // The longest the cord may be: down to the foot of the pediment.
-  private maxL() {
-    return Math.max(
-      this.vh * 0.08,
-      Math.min(this.vh * 0.94, this.floorY - PIVOT_Y),
-    );
-  }
-
-  private swing(dt: number, now: number) {
-    const target =
-      this.reading ??
-      (this.search && this.box
-        ? { x: this.restX(now, -1), y: this.search.y + this.box.top }
-        : null) ??
-      this.user;
-    const steps = 2;
-    const h = dt / steps;
-    for (let i = 0; i < steps; i++) {
-      let ax = 0;
-      if (this.grabbed) {
-        // The bulb is in the hand. The pivot runs along its rail after it.
-        const gx = this.grab.x;
-        const gy = Math.max(this.grab.y, PIVOT_Y + 50);
-        ax = 60 * (gx - this.px) - 13 * this.pxV;
-        this.pxV += ax * h;
-        this.px += this.pxV * h;
-        this.fence();
-        const want = clamp(
-          Math.atan2(gx - this.px, gy - PIVOT_Y),
-          -MAX_SWING,
-          MAX_SWING,
-        );
-        const prev = this.th;
-        this.th += (want - this.th) * Math.min(1, h * 40);
-        this.om = mix(this.om, (this.th - prev) / h, 0.3);
-        const len = clamp(
-          Math.hypot(gx - this.px, gy - PIVOT_Y),
-          this.vh * 0.08,
-          this.maxL(),
-        );
-        this.L += (len - this.L) * Math.min(1, h * 40);
-        this.LV = 0;
-      } else {
-        const tx = target ? target.x : this.restX(now);
-        const tl = clamp(
-          target ? target.y - PIVOT_Y : this.restL(),
-          this.vh * 0.08,
-          this.maxL(),
-        );
-        ax = 26 * (tx - this.px) - 9.5 * this.pxV;
-        this.pxV += ax * h;
-        this.px += this.pxV * h;
-        this.fence();
-        this.LV += (30 * (tl - this.L) - 10 * this.LV) * h;
-        this.L += this.LV * h;
-        let al =
-          -(GRAVITY / this.L) * Math.sin(this.th) -
-          (clamp(ax, -6000, 6000) / this.L) * Math.cos(this.th) -
-          0.85 * this.om;
-        // A pointer nearby and the lamp leans toward it.
-        // Not while it is tucked up at its ceiling: there it keeps clear
-        // of the spines.
-        if (
-          !this.opt.lite &&
-          now - this.ptr.t < 1800 &&
-          this.heat > 0.5 &&
-          this.L < this.maxL() - 24
-        ) {
-          const lean =
-            clamp((this.ptr.x - this.bx) / this.vw, -0.5, 0.5) * 0.12;
-          al += 5 * (lean - this.th * 0.25);
-        }
-        this.om += al * h;
-        this.th += this.om * h;
-        if (this.th > MAX_SWING || this.th < -MAX_SWING) {
-          this.th = clamp(this.th, -MAX_SWING, MAX_SWING);
-          this.om *= -0.3;
-        }
-      }
-      // The bulb swings no further left than the nav rail: it knocks
-      // against it and comes back.
-      if (this.x0 && this.L > 0) {
-        const edge = this.x0 + this.fixH * 0.316;
-        const least = Math.asin(clamp((edge - this.px) / this.L, -1, 1));
-        if (this.th < least) {
-          this.th = least;
-          if (this.om < 0) this.om *= -0.3;
-        }
-      }
-      // The pull-chain trails the bulb as a small pendulum of its own.
-      this.chainV +=
-        (-70 * this.chainA - 5 * this.chainV - 1.4 * this.om) * h * 4;
-      this.chainV = clamp(this.chainV, -6, 6);
-      this.chainA = clamp(this.chainA + this.chainV * h, -0.7, 0.7);
-    }
-  }
-
   private write(warm: boolean) {
     const { els, bx, by, heat } = this;
     // Reads first.
     const sceneBox = this.box;
     const stageBox = this.reader?.stage.getBoundingClientRect();
 
-    els.arm.style.transform = `translate3d(${this.px.toFixed(2)}px,${PIVOT_Y}px,0) rotate(${(-this.th).toFixed(4)}rad)`;
+    els.arm.style.transform = `translate3d(${this.px.toFixed(2)}px,${PIVOT_Y}px,0)`;
     els.cord.style.height =
       Math.max(0, this.L - this.fixH * 0.632).toFixed(1) + "px";
-    els.chain.style.transform = `rotate(${(this.th + this.chainA).toFixed(4)}rad)`;
     els.anchor.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0)`;
     // The pool of light reaches a little further into the room than a true
     // point source would, so a lamp beside the case still lights its far end.
@@ -781,7 +537,7 @@ export class Lamp {
     if (heat < 0.03) return;
     const R = this.R * 0.62;
     const distanceLimit = Math.max(R * R, 260 * 260);
-    const stir = this.om * this.L * 0.012;
+
     const t = now / 1000;
     for (const m of this.motes) {
       m.vx += (Math.sin(t * 0.4 + m.ph) * 3 - m.vx * 0.4) * dt;
@@ -790,7 +546,6 @@ export class Lamp {
       const ddy = m.y - by;
       const squared = ddx * ddx + ddy * ddy;
       const d = squared <= distanceLimit ? Math.sqrt(squared) : Infinity;
-      if (d < 260) m.vx += stir * (1 - d / 260) * dt * 40; // the swing stirs the air
       m.x += m.vx * m.z * dt;
       m.y += m.vy * m.z * dt;
       if (m.x < -20) m.x += vw + 40;

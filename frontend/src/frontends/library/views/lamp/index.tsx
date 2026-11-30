@@ -182,26 +182,8 @@ export default function OneLamp() {
     ]
       .filter((el): el is HTMLElement => Boolean(el))
       .map((el) => lamp.follow(el));
-    // The lamp hangs above the case: the bulb never drops below the foot of
-    // the pediment, so it rests over the crown and never over a spine. Once
-    // the pediment has scrolled away it tucks up at the top of the window,
-    // beside the rows.
-    lamp.setCeiling(pedimentRef.current);
-    return () => {
-      stops.forEach((stop) => stop());
-      lamp.setCeiling(null);
-    };
+    return () => stops.forEach((stop) => stop());
   }, [ok, env]);
-
-  useEffect(() => {
-    const lamp = lampRef.current;
-    if (!lamp) return;
-    if (!matches?.length || !packing) {
-      lamp.setSearchTarget(null);
-      return;
-    }
-    lamp.setSearchTarget({ y: packing.shelfH * 0.42 });
-  }, [matches, packing]);
 
   useEffect(() => {
     // A search brings the top of the case into view, where the light
@@ -241,25 +223,6 @@ export default function OneLamp() {
   }, [bookId, ok, byId, patch]);
 
   const isReading = Boolean(reading && !reading.closing);
-  useEffect(() => {
-    const lamp = lampRef.current;
-    if (!lamp) return;
-    if (!isReading) {
-      lamp.setReadingTarget(null);
-      return;
-    }
-    // The reader stands right of the nav rail (desktop only; it is 0 on
-    // a phone, where the top bar steps away while a book is open).
-    const left = navRoom().left;
-    const vw = document.documentElement.clientWidth;
-    const w = vw - left;
-    const small = vw < 720;
-    lamp.setReadingTarget({
-      x: small ? vw * 0.17 : left + w / 2 - Math.min(w * 0.3, 380),
-      y: window.innerHeight * (small ? 0.1 : 0.15),
-    });
-  }, [isReading]);
-
   const open = useCallback(
     (id: string) => {
       setParams(
@@ -357,16 +320,8 @@ export default function OneLamp() {
             </span>
             <h1 className="name">{site.name}</h1>
           </div>
-          <p className="lede">
-            {ok
-              ? `A personal library. ${total} books in four categories, kept under one lamp.`
-              : "A personal library, kept under one lamp."}
-          </p>
           <p className="hint">
-            <span>The lamp is yours</span>
-            {env.reduced
-              ? "Pull its chain to put the light out."
-              : "Take hold of it and let it swing. Pull its chain to put the light out."}
+            Drag the bulb to move it. Pull the chain to switch the light.
           </p>
         </header>
 
@@ -437,7 +392,6 @@ export default function OneLamp() {
                 </p>
               </div>
               <p className="plinth-out">
-                That is the whole case.
                 <button type="button" onClick={() => setOn((v) => !v)}>
                   {on ? "Put the light out" : "Light the lamp"}
                 </button>

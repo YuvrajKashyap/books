@@ -596,9 +596,18 @@ export default function Rotunda() {
     enter: () => navigate("/admin"),
   });
 
+  const held = useRef({ key: "", start: 0, spinning: false });
+
   // ---- keys --------------------------------------------------------------
   useEffect(() => {
     if (flat) return;
+    const stop = () => {
+      if (held.current.spinning) motion.turnTo(motion.snap(motion.turn), 150, performance.now());
+      held.current = { key: "", start: 0, spinning: false };
+    };
+    const release = (e: KeyboardEvent) => {
+      if (e.key === held.current.key) stop();
+    };
     const key = (e: KeyboardEvent) => {
       if (live.current.reading || e.defaultPrevented) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -617,10 +626,24 @@ export default function Rotunda() {
       if (!move) return;
       e.preventDefault();
       if (intro.current) endIntro();
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        if (e.repeat) return;
+        stop();
+        held.current = { key: e.key, start: performance.now(), spinning: false };
+      }
       move();
     };
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    window.addEventListener("keyup", release);
+    window.addEventListener("blur", stop);
+    document.addEventListener("visibilitychange", stop);
+    return () => {
+      stop();
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("keyup", release);
+      window.removeEventListener("blur", stop);
+      document.removeEventListener("visibilitychange", stop);
+    };
   }, [flat, stepBook, ride, bay, north, endIntro, motion]);
 
   // ---- pointer: drag across to turn, drag up and down to ride ------------
@@ -749,6 +772,7 @@ export default function Rotunda() {
       wasSettled = false,
       lastSkyTurn = NaN,
       lastIris = -1;
+    const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let lastFrameAt = performance.now();
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
@@ -778,6 +802,12 @@ export default function Rotunda() {
           intro.current = null;
           setPhase("live");
         }
+      }
+      const arrow = held.current;
+      if (arrow.key && !L.reading && now - arrow.start >= 240) {
+        if (!arrow.spinning) m.grab();
+        arrow.spinning = true;
+        m.dragBy((arrow.key === "ArrowRight" ? 1 : -1) * dt * 0.85, now);
       }
       m.step(dt, now);
 
@@ -818,7 +848,8 @@ export default function Rotunda() {
       if (tier?.books.length) {
         const f = frontOf(tier, m.turn);
         const book = tier.books[f.index];
-        const el = registry.current.get(book.id);
+        const preview = hoverPointer.matches ? peek.current : book;
+        const el = preview ? registry.current.get(preview.id) : undefined;
         if (el !== frontEl) {
           if (frontEl) delete frontEl.dataset.front;
           if (el) el.dataset.front = "1";
@@ -835,11 +866,11 @@ export default function Rotunda() {
           wasSettled = settled;
           root.current?.classList.toggle("settled", settled);
         }
-        if (settled && book.id !== shownFront) {
-          shownFront = book.id;
-          setFrontId(book.id);
+        if (settled && (preview?.id ?? "") !== shownFront) {
+          shownFront = preview?.id ?? "";
+          setFrontId(shownFront);
         }
-        const seen = peek.current ?? book;
+        const seen = preview ?? book;
         if (seen.id !== plateId && plateTitle.current && plateAuthor.current) {
           plateId = seen.id;
           const at = L.where.get(seen.id);
@@ -1144,6 +1175,9 @@ export default function Rotunda() {
           }
         }}
       >
+        <p className="rotation-hint">
+          Tap ← or → to move one book. Hold to spin. ↑ and ↓ change tiers.
+        </p>
         <div className="stage" ref={stage}>
           <div className="cam" ref={cam}>
             <div className="ring" ref={ring}>

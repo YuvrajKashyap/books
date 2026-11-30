@@ -88,7 +88,7 @@ export function LampView({
 
   function down(e: PointerEvent<HTMLDivElement>) {
     const lamp = lampRef.current;
-    if (!lamp || reduced || (e.pointerType === "mouse" && e.button !== 0))
+    if (!lamp || (e.pointerType === "mouse" && e.button !== 0))
       return;
     if ((e.target as HTMLElement).closest(".lm-pull")) return;
     e.preventDefault();
@@ -98,12 +98,11 @@ export function LampView({
       oy: e.clientY - lamp.by,
       id: e.pointerId,
     };
-    lamp.grabAt(lamp.bx, lamp.by);
     setHeld(true);
   }
   function move(e: PointerEvent<HTMLDivElement>) {
     if (hold.current.id !== e.pointerId) return;
-    lampRef.current?.dragTo(
+    lampRef.current?.moveTo(
       e.clientX - hold.current.ox,
       e.clientY - hold.current.oy,
     );
@@ -111,7 +110,6 @@ export function LampView({
   function up(e: PointerEvent<HTMLDivElement>) {
     if (hold.current.id !== e.pointerId) return;
     hold.current.id = -1;
-    lampRef.current?.release();
     setHeld(false);
   }
   function pull() {
@@ -139,6 +137,7 @@ export function LampView({
           onPointerMove={move}
           onPointerUp={up}
           onPointerCancel={up}
+          onLostPointerCapture={up}
         >
           <svg className="lm-bulb" viewBox="0 0 120 190" aria-hidden="true">
             <defs>
@@ -272,13 +271,21 @@ export function LampView({
                 aria-pressed={on}
                 aria-label={
                   on
-                    ? "Pull the chain to turn the lamp off. Arrow keys swing it."
-                    : "Pull the chain to turn the lamp on. Arrow keys swing it."
+                    ? "Pull the chain to turn the lamp off. Arrow keys move it."
+                    : "Pull the chain to turn the lamp on. Arrow keys move it."
                 }
                 onClick={pull}
                 onKeyDown={(e) => {
-                  if (e.key === "ArrowLeft") lampRef.current?.kick(-1.8);
-                  if (e.key === "ArrowRight") lampRef.current?.kick(1.8);
+                  const lamp = lampRef.current;
+                  const delta: Record<string, [number, number]> = {
+                    ArrowLeft: [-24, 0], ArrowRight: [24, 0],
+                    ArrowUp: [0, -24], ArrowDown: [0, 24],
+                  };
+                  const step = delta[e.key];
+                  if (lamp && step) {
+                    e.preventDefault();
+                    lamp.moveTo(lamp.bx + step[0], lamp.by + step[1]);
+                  }
                 }}
               >
                 <span aria-hidden="true" />

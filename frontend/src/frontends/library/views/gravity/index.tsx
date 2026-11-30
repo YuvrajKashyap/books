@@ -360,19 +360,11 @@ export default function GravityWell() {
           }
         >
           <header className="gw-hero">
-            <p className="gw-kicker">
-              <i className="gw-dot" aria-hidden="true" />
-              {site.monogram} · A personal library
-            </p>
             <h1 className="gw-name" ref={nameRef}>
               <span>{first}</span> <em>{rest.join(" ")}</em>
             </h1>
             {state === "ok" && (
               <>
-                <p className="gw-lede">
-                  A personal library of {books.length} books in four categories.
-                  Each one bends the sheet by its page count.
-                </p>
                 <dl className="gw-facts">
                   <div>
                     <dt>Bodies</dt>
@@ -447,10 +439,6 @@ export default function GravityWell() {
         )}
 
         <footer className="gw-foot">
-          <p className="gw-kicker">
-            <i className="gw-dot" aria-hidden="true" />
-            Past the last shelf
-          </p>
           <p className="gw-foot-name">
             <span>{first}</span> <em>{rest.join(" ")}</em>
           </p>
@@ -458,8 +446,7 @@ export default function GravityWell() {
             <>
               <p className="gw-lede">
                 {books.length} books in four categories. {num(stats.pages)}{" "}
-                pages across the {stats.measured} with a known count. Without
-                them the sheet lies flat.
+                pages across the {stats.measured} with a known count.
               </p>
               <table className="gw-ledger">
                 <thead>
