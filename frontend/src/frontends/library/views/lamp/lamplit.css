@@ -2254,3 +2254,25 @@ html:has(.fx-lamplit.is-reading) {
     transform: translate3d(calc(var(--lx, 50vw) - 310px), 0, 0);
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-lamplit:not(.is-reading) .lm.has-cursor .lm-dark {
+    mask-image: radial-gradient(circle at var(--cursor-x) var(--cursor-y),
+      transparent 155px, #000 315px);
+  }
+  .fx-lamplit:not(.is-reading) .lm.has-cursor::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 560px;
+    height: 560px;
+    transform: translate3d(calc(var(--cursor-x) - 280px), calc(var(--cursor-y) - 280px), 0);
+    z-index: 21;
+    pointer-events: none;
+    background: radial-gradient(circle, rgb(255 217 159 / 9%), transparent 70%);
+  }
+  .fx-lamplit .bk:hover .f-cover::before {
+    opacity: 0.2;
+  }
+}

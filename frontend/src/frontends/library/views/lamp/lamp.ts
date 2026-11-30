@@ -148,6 +148,7 @@ export class Lamp {
   private ready = false;
   private user: Target | null = null; // where the visitor left the lamp
   private scrollY = 0;
+  private parked = false;
   private fixH = 136;
   private R = 800;
   private S = 4;
@@ -214,6 +215,45 @@ export class Lamp {
       this.resize();
     });
     listen("scroll", () => this.onScroll(), { passive: true });
+    const hero = els.root.closest(".fx-lamplit")?.querySelector(".pediment");
+    if (hero) {
+      const watchHero = new IntersectionObserver(([entry]) => {
+        const pastHero = entry.boundingClientRect.bottom <= 0;
+        if (pastHero === this.parked) return;
+        this.parked = pastHero;
+        if (!this.inHand) {
+          this.user = null;
+          this.angularSpeed = pastHero ? 1.25 : -0.85;
+        }
+      });
+      watchHero.observe(hero);
+      this.off.push(() => watchHero.disconnect());
+    }
+    let lightFrame = 0;
+    let cursorX = 0, cursorY = 0;
+    const hideCursor = () => {
+      cancelAnimationFrame(lightFrame);
+      lightFrame = 0;
+      els.root.classList.remove("has-cursor");
+    };
+    listen("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || !(event.target instanceof Element) ||
+          !event.target.closest(".fx-lamplit .case-body")) {
+        hideCursor();
+        return;
+      }
+      cursorX = event.clientX;
+      cursorY = event.clientY;
+      if (!lightFrame) lightFrame = requestAnimationFrame(() => {
+        lightFrame = 0;
+        els.root.style.setProperty("--cursor-x", cursorX + "px");
+        els.root.style.setProperty("--cursor-y", cursorY + "px");
+        els.root.classList.add("has-cursor");
+      });
+    }, { passive: true });
+    listen("pointerout", e => { if (!e.relatedTarget) hideCursor(); });
+    listen("blur", hideCursor);
+    this.off.push(hideCursor);
     // The nav publishes its size on <html> when it mounts or changes shape.
     const nav = new MutationObserver(() => this.readNav());
     nav.observe(document.documentElement, {
@@ -382,7 +422,7 @@ export class Lamp {
     }
     if (this.box) this.box.y = this.sceneTop - window.scrollY;
     const margin = this.fixH * 0.32;
-    this.bx = clamp(this.user?.x ?? this.mid(), this.x0 + margin, this.vw - margin);
+    this.bx = clamp(this.user?.x ?? (this.parked ? this.x0 + margin + 18 : this.mid()), this.x0 + margin, this.vw - margin);
     this.by = clamp(this.user?.y ?? PIVOT_Y + this.restL(), this.y0 + this.fixH * 0.64, this.vh - this.fixH * 0.4);
     const drop = this.by - PIVOT_Y;
     if (this.inHand && !opt.reduced) {
@@ -395,7 +435,7 @@ export class Lamp {
       this.L = drop / Math.cos(this.angle);
     } else {
       const targetX = this.bx;
-      if (opt.reduced || !this.user) {
+      if (opt.reduced) {
         this.px = targetX;
         this.angle = this.angularSpeed = 0;
       } else {
