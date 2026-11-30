@@ -54,7 +54,6 @@ import { Flat } from "./Flat";
 import { DockSlot, focusShelfSearch } from "../../Dock";
 
 type Phase = "dark" | "opening" | "live";
-const THIRD = (Math.PI * 2) / 3;
 const short = (focus: string) => focus.split(" + ")[0];
 
 // The free area beside the shared nav: width, height, left, top. Read off
@@ -372,17 +371,16 @@ export default function Rotunda() {
     };
   }, [motion, reduce]);
 
-  // First placement: face the owner's front row, a shared book, or a match.
+  // Plain visits start on the highest occupied tier in display order.
   useLayoutEffect(() => {
     if (placed.current || shelf.state !== "ok" || !total) return;
     placed.current = true;
     const deep = bookParam ? where.get(bookParam) : undefined;
     const hit = found?.length ? where.get(found[0].id) : undefined;
-    const first = where.get(shelf.books[0].id);
-    const at =
-      deep ??
-      hit ??
-      (lit !== null ? { t: lit, i: 0 } : (first ?? { t: 0, i: 0 }));
+    const at = deep ?? hit ?? {
+      t: lit ?? tiers.findIndex((tier) => tier.books.length > 0),
+      i: 0,
+    };
     const home = tiers[at.t].angle[at.i] ?? 0;
     motion.lift = motion.liftTarget = at.t;
     const quiet = reduce || flat || Boolean(deep);
@@ -392,7 +390,9 @@ export default function Rotunda() {
       setPhase("live");
       setEntering(false);
     } else {
-      motion.turn = home - THIRD;
+      // Begin among the neighboring books, even on a sparsely filled tier.
+      const angles = tiers[at.t].angle;
+      motion.turn = angles[Math.min(at.i + 3, angles.length - 1)] ?? home;
       intro.current = { t0: performance.now(), stage: 0, home };
       // The entrance is also on a clock, so it ends even if no frame is drawn.
       introTimers.current = [
