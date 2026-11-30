@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
   type RefObject,
 } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -24,6 +25,14 @@ type Props = {
 };
 
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
+const clamp = (v: number, lo: number, hi: number) =>
+  Math.max(lo, Math.min(hi, v));
+
+// How the shelf coasts after a flick. The time constant is the one a phone's
+// own scrolling uses, so a swipe here carries as far as a swipe anywhere else.
+const GLIDE = 0.46; // seconds for a glide to lose about two thirds of its way
+const FASTEST = 150; // books per second
+const SAMPLE = 110; // ms of finger history a release speed is read from
 
 export function PhoneShelf({
   books,
@@ -41,93 +50,134 @@ export function PhoneShelf({
   // gesture can cross either end repeatedly without moving a native scrollbar.
   const pos = useRef(0);
   const [position, setPosition] = useState(0);
+  const [railH, setRailH] = useState(248);
   const frame = useRef(0);
+  const paint = useRef(0);
   const wheelTimer = useRef(0);
+  const pitch = useRef(32); // px of shelf one book takes, away from the centre
   const drag = useRef<{
     id: number;
     x: number;
-    y: number;
     last: number;
-    time: number;
-    speed: number;
     moved: boolean;
+    trail: { t: number; x: number }[];
   } | null>(null);
   const suppressClick = useRef(false);
-  const stride = layout === "covers" ? 132 : 32;
   const count = books.length;
   const center = Math.round(position);
   const current = count ? books[wrap(center, count)] : null;
   const lastBooks = useRef(books);
   const selected = useRef<string | undefined>(undefined);
 
+  // Books stand as tall as the shelf allows, so a tall phone gets large
+  // jackets and a short one still fits everything on one screen.
+  const bookH = clamp(railH - 46, 120, 292);
+  const scale = bookH / 196;
+
+  // Many pointer events can arrive inside one frame; the shelf is drawn once.
   function move(value: number) {
+    pos.current = value;
+    if (paint.current) return;
+    paint.current = requestAnimationFrame(() => {
+      paint.current = 0;
+      setPosition(pos.current);
+    });
+  }
+  function place(value: number) {
+    cancelAnimationFrame(paint.current);
+    paint.current = 0;
     pos.current = value;
     setPosition(value);
   }
   function stop() {
     cancelAnimationFrame(frame.current);
+    frame.current = 0;
     clearTimeout(wheelTimer.current);
   }
-  function settle(target: number, speed = 0) {
+  // Glide to rest on a whole book. `speed` is in books per second: a flick
+  // carries as far as its speed deserves, and the landing place is chosen
+  // first so the shelf decelerates smoothly onto it with no late correction.
+  function settle(to: number | null, speed = 0) {
     stop();
-    if (count < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      move(count < 2 ? 0 : target);
-      return;
-    }
-    const start = pos.current;
-    const time = performance.now();
-    const duration = Math.min(680, 240 + Math.abs(speed) * 25);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (count < 2) return place(0);
+    const from = pos.current;
+    const v = clamp(speed, -FASTEST, FASTEST);
+    const target = to ?? Math.round(from + v * GLIDE);
+    if (still || Math.abs(target - from) < 0.001) return place(target);
+    // Match the glide to the finger's own speed where there is one, so the
+    // shelf leaves the hand at exactly the pace it was moving.
+    const tau =
+      Math.abs(v) > 0.5 && Math.sign(target - from) === Math.sign(v)
+        ? clamp((target - from) / v, 0.2, 0.75)
+        : 0.16;
+    const began = performance.now();
     const tick = (now: number) => {
-      const t = Math.min(1, (now - time) / duration);
-      move(target + (start - target) * (1 - t) ** 3);
-      if (t < 1) frame.current = requestAnimationFrame(tick);
+      const left = (target - from) * Math.exp(-(now - began) / 1000 / tau);
+      if (Math.abs(left) < 0.004) {
+        frame.current = 0;
+        place(target);
+        return;
+      }
+      move(target - left);
+      frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
   }
+
   useLayoutEffect(() => {
     stop();
     drag.current = null;
     const id =
       reading || (lastBooks.current === books ? selected.current : undefined);
     const index = id ? books.findIndex((b) => b.id === id) : 0;
-    move(Math.max(0, index));
+    place(Math.max(0, index));
     lastBooks.current = books;
     return stop;
   }, [books, layout, reading]);
   useLayoutEffect(() => {
     selected.current = current?.id;
   }, [current]);
+  useEffect(() => () => cancelAnimationFrame(paint.current), []);
+
+  useLayoutEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    const read = () => setRailH(Math.round(el.getBoundingClientRect().height));
+    read();
+    const watch = new ResizeObserver(read);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+
   useEffect(() => {
     const el = rail.current;
     if (!el) return;
     const wheel = (event: WheelEvent) => {
       if (event.ctrlKey || count < 2) return;
-      const dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+      const dx = event.deltaX || event.deltaY;
       if (!dx) return;
       event.preventDefault();
       stop();
-      const scale =
+      const unit =
         event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? width : 1;
-      move(pos.current + (dx * scale) / stride);
-      wheelTimer.current = window.setTimeout(
-        () => settle(Math.round(pos.current)),
-        110,
-      );
+      move(pos.current + (dx * unit) / pitch.current);
+      wheelTimer.current = window.setTimeout(() => settle(null), 110);
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => {
       el.removeEventListener("wheel", wheel);
       stop();
     };
-  }, [count, stride, width]);
+  }, [count, width]);
 
   useLayoutEffect(() => {
     const lamp = lampRef.current;
     if (!lamp || !wood.current || !rail.current) return;
     lamp.setScene({
       root: rail.current,
-      shelfH: 248,
-      bookH: 196,
+      shelfH: railH,
+      bookH,
       boardH: 14,
       pad: 0,
       shelves: [],
@@ -137,32 +187,38 @@ export function PhoneShelf({
       unfollow();
       lamp.setScene(null);
     };
-  }, [lampRef]);
+  }, [lampRef, railH, bookH]);
 
   // Pack the projected widths. As the central book turns toward the viewer
   // its neighbors slide aside by precisely the room its jacket needs.
+  const covers = layout === "covers";
+  const gap = covers ? 6 : 2;
   const radius =
-    count > 1
-      ? Math.ceil(width / (2 * (layout === "covers" ? 92 : 21))) + 2
-      : 0;
+    count > 1 ? Math.ceil(width / (2 * (covers ? 92 : 21) * scale)) + 2 : 0;
   const visible = [];
   let edge = 0;
   let origin = 0;
+  let resting = 0;
+  let restingN = 0;
   const base = Math.floor(position);
   for (let i = base - radius; count && i <= base + radius; i++) {
     const book = books[wrap(i, count)];
     const art = arts.get(book.id)!;
-    const height = Math.round(196 * art.heightScale);
+    const height = Math.round(bookH * art.heightScale);
     const jacket = Math.round(height * 0.665);
-    const depth = Math.max(22, Math.min(38, art.depth));
+    const depth = Math.round(clamp(art.depth, 22, 38) * scale);
     const distance = Math.abs(i - position);
     const reveal = Math.max(0, 1 - distance);
-    const angle = layout === "spines" ? 88 - 73 * reveal : 23 - 12 * reveal;
+    const angle = covers ? 23 - 12 * reveal : 88 - 73 * reveal;
     const radians = (angle * Math.PI) / 180;
     const slotWidth = jacket * Math.cos(radians) + depth * Math.sin(radians);
     const middle = edge + slotWidth / 2;
     if (i === base) origin += middle * (1 - (position - base));
     if (i === base + 1) origin += middle * (position - base);
+    if (distance >= 1) {
+      resting += slotWidth + gap;
+      restingN++;
+    }
     visible.push({
       i,
       book,
@@ -175,8 +231,58 @@ export function PhoneShelf({
       middle,
       reveal,
     });
-    edge += slotWidth + (layout === "spines" ? 2 : 6);
+    edge += slotWidth + gap;
   }
+  // One book of travel is one resting book's width of finger, so the shelf
+  // stays under the thumb while it is dragged.
+  if (restingN) pitch.current = Math.max(16, resting / restingN);
+
+  function down(e: ReactPointerEvent<HTMLDivElement>) {
+    if (!e.isPrimary || e.button !== 0) return;
+    // A touch catches a gliding shelf where it is.
+    stop();
+    suppressClick.current = false;
+    drag.current = {
+      id: e.pointerId,
+      x: e.clientX,
+      last: e.clientX,
+      moved: false,
+      trail: [{ t: e.timeStamp, x: e.clientX }],
+    };
+  }
+  function slide(e: ReactPointerEvent<HTMLDivElement>) {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId || count < 2) return;
+    if (!d.moved) {
+      if (Math.abs(e.clientX - d.x) < 4) return;
+      d.moved = true;
+      suppressClick.current = true;
+      d.last = e.clientX;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    move(pos.current + (d.last - e.clientX) / pitch.current);
+    d.last = e.clientX;
+    d.trail.push({ t: e.timeStamp, x: e.clientX });
+    while (d.trail.length > 2 && e.timeStamp - d.trail[0].t > SAMPLE)
+      d.trail.shift();
+  }
+  function lift(e: ReactPointerEvent<HTMLDivElement>) {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (!d.moved) return settle(Math.round(pos.current));
+    // Speed over the last moments of the swipe. A finger that paused before
+    // lifting has no speed to give.
+    const first = d.trail[0];
+    const span = e.timeStamp - first.t;
+    const paused = e.timeStamp - d.trail[d.trail.length - 1].t > 70;
+    const speed =
+      paused || span < 12
+        ? 0
+        : ((first.x - e.clientX) / pitch.current / span) * 1000;
+    settle(null, speed);
+  }
+
   return (
     <div className="phone-case">
       <div className="phone-wall" ref={wood} aria-hidden="true">
@@ -193,51 +299,9 @@ export function PhoneShelf({
           e.preventDefault();
           settle(Math.round(pos.current) + (e.key === "ArrowRight" ? 1 : -1));
         }}
-        onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0) return;
-          stop();
-          suppressClick.current = false;
-          drag.current = {
-            id: e.pointerId,
-            x: e.clientX,
-            y: e.clientY,
-            last: e.clientX,
-            time: e.timeStamp,
-            speed: 0,
-            moved: false,
-          };
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d || d.id !== e.pointerId || count < 2) return;
-          if (!d.moved) {
-            const dx = Math.abs(e.clientX - d.x),
-              dy = Math.abs(e.clientY - d.y);
-            if (dy > dx && dy > 6) {
-              drag.current = null;
-              settle(Math.round(pos.current));
-              return;
-            }
-            if (dx < 5) return;
-            d.moved = true;
-            suppressClick.current = true;
-            e.currentTarget.setPointerCapture(e.pointerId);
-          }
-          const step = (d.last - e.clientX) / stride;
-          const dt = Math.max(8, e.timeStamp - d.time);
-          d.speed = d.speed * 0.35 + (0.65 * step * 1000) / dt;
-          move(pos.current + step);
-          d.last = e.clientX;
-          d.time = e.timeStamp;
-        }}
-        onPointerUp={(e) => {
-          const d = drag.current;
-          if (!d || d.id !== e.pointerId) return;
-          drag.current = null;
-          const speed = e.timeStamp - d.time > 90 ? 0 : d.speed;
-          const coast = Math.max(-12, Math.min(12, speed * 0.13));
-          settle(Math.round(pos.current + (d.moved ? coast : 0)), speed);
-        }}
+        onPointerDown={down}
+        onPointerMove={slide}
+        onPointerUp={lift}
         onPointerCancel={() => {
           drag.current = null;
           settle(Math.round(pos.current));
@@ -259,6 +323,7 @@ export function PhoneShelf({
             const duplicate =
               Math.abs(i - center) > count / 2 ||
               (count % 2 === 0 && i - center === count / 2);
+            const x = width / 2 + middle - origin - slotWidth / 2;
             return (
               <div
                 key={i}
@@ -268,12 +333,12 @@ export function PhoneShelf({
                   {
                     width: slotWidth,
                     height,
-                    left: width / 2 + middle - origin - slotWidth / 2,
+                    "--x": x.toFixed(2) + "px",
                     "--jacket": jacket + "px",
                     "--depth": depth + "px",
-                    "--turn": angle + "deg",
+                    "--turn": angle.toFixed(2) + "deg",
                     "--cloth": art.cloth,
-                    "--pull": reveal * 7 + "px",
+                    "--pull": (reveal * 7).toFixed(2) + "px",
                   } as CSSProperties
                 }
                 ref={(el) => {
@@ -293,6 +358,10 @@ export function PhoneShelf({
                   tabIndex={i === center ? 0 : -1}
                   onClick={(e) => {
                     if (suppressClick.current && e.detail) return;
+                    // A tap on a book to one side brings it to the middle; a
+                    // tap on the book in the middle opens it. A keyboard or
+                    // a screen reader opens whichever it activates.
+                    if (e.detail && i !== center) return settle(i);
                     bookEls.current.set(
                       book.id,
                       e.currentTarget.parentElement as HTMLDivElement,
@@ -304,7 +373,11 @@ export function PhoneShelf({
                     <span className="phone-jacket">
                       {art.front || art.small ? (
                         <img
-                          src={art.small ?? art.front}
+                          src={
+                            scale > 1.15
+                              ? (art.front ?? art.small)
+                              : (art.small ?? art.front)
+                          }
                           alt=""
                           draggable={false}
                         />
@@ -340,7 +413,7 @@ export function PhoneShelf({
           >
             <ChevronLeft />
           </button>
-          <div>
+          <div className="phone-title">
             <strong>{arts.get(current.id)?.title}</strong>
             <small>{current.author}</small>
           </div>
@@ -352,6 +425,33 @@ export function PhoneShelf({
           >
             <ChevronRight />
           </button>
+          {count > 1 && (
+            <label className="phone-scrub">
+              <input
+                type="range"
+                min={0}
+                max={count - 1}
+                step={1}
+                value={wrap(center, count)}
+                aria-label="Place on the shelf"
+                aria-valuetext={`${wrap(center, count) + 1} of ${count}`}
+                style={
+                  {
+                    "--at": wrap(center, count) / (count - 1),
+                  } as CSSProperties
+                }
+                onChange={(e) => {
+                  // Stay on the lap of the shelf the reader is already on.
+                  const lap = Math.floor(center / count) * count;
+                  stop();
+                  place(lap + Number(e.target.value));
+                }}
+              />
+              <span aria-hidden="true">
+                {wrap(center, count) + 1} <i>of</i> {count}
+              </span>
+            </label>
+          )}
         </div>
       )}
     </div>

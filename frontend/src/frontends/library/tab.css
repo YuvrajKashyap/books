@@ -1,0 +1,440 @@
+/* The phone nav: a dock at the foot of the screen, under the thumb. The three
+   rooms are tabs; search and the filters sit beside them. Search opens a
+   field at the top of the screen, where a keyboard cannot cover it, and the
+   filters open a sheet that rises out of the dock. Finishes and colours come
+   from the same variables as the desktop bar (deck.css). */
+
+.fx-tab {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  translate: none;
+  width: auto;
+  max-width: none;
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+  color: var(--k-ink);
+  font: 500 14px/1 var(--k-label);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-tab.is-away {
+  opacity: 0;
+  translate: 0 40px;
+}
+.fx-tab > * {
+  pointer-events: auto;
+}
+.fx-tab.is-away > * {
+  pointer-events: none;
+}
+.fx-tab *,
+.fx-tab *::before,
+.fx-tab *::after {
+  box-sizing: border-box;
+}
+.fx-tab button,
+.fx-tab input,
+.fx-tab a {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fx-tab button,
+.fx-tab a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fx-tab :focus-visible {
+  outline: 2px solid var(--k-mark);
+  outline-offset: 2px;
+}
+.fx-tab p {
+  margin: 0;
+}
+
+/* ---- the dock ---- */
+.fx-tab-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 66px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.fx-tab-rooms,
+.fx-tab-tool,
+.fx-tab-slot,
+.fx-tab-find label,
+.fx-tab-close,
+.fx-tab-sheet {
+  border: 1px solid var(--k-edge);
+  background: var(--k-bg);
+  box-shadow:
+    inset 0 1px 0 var(--k-sheen),
+    var(--k-shadow);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+}
+.fx-tab-rooms {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 24px;
+}
+.fx-tab-rooms button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  border-radius: 18px;
+  color: var(--k-dim);
+  font-size: 11px;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    scale 0.15s ease;
+}
+.fx-tab-rooms button:active {
+  scale: 0.96;
+}
+.fx-tab-rooms button[aria-pressed="true"] {
+  color: var(--k-on-ink);
+  background: var(--k-on-bg);
+  box-shadow: var(--k-on-edge);
+  font-weight: 650;
+}
+.fx-tab-tool {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 58px;
+  border-radius: 24px;
+  color: var(--k-ink);
+  transition:
+    color 0.2s ease,
+    scale 0.15s ease;
+}
+.fx-tab .fx-tab-tool {
+  border: 1px solid var(--k-edge);
+  background: var(--k-bg);
+}
+.fx-tab-tool:active {
+  scale: 0.94;
+}
+.fx-tab .fx-tab-tool[aria-pressed="true"],
+.fx-tab .fx-tab-tool[aria-expanded="true"] {
+  border-color: var(--k-mark);
+  color: var(--k-mark);
+}
+.fx-tab-tool em {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--k-on-bg);
+  color: var(--k-on-ink);
+  font: 600 10px/1 var(--k-mono);
+  font-style: normal;
+}
+
+/* ---- a room's own instrument: a small pill riding on the dock ---- */
+.fx-tab-slot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  height: 40px;
+  margin: 0 auto 8px;
+  padding: 0 4px;
+  border-radius: 20px;
+}
+.fx-tab-slot:empty {
+  display: none;
+}
+.fx-tab.is-open .fx-tab-slot {
+  display: none;
+}
+.fx-tab .fx-dock-tool {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 32px;
+  border-radius: 16px;
+  color: var(--k-dim);
+}
+.fx-tab .fx-dock-tool:active:not(:disabled) {
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+.fx-tab .fx-dock-tool:disabled,
+.fx-tab .fx-dock-tool[aria-disabled="true"] {
+  opacity: 0.3;
+}
+.fx-tab .fx-dock-read {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.fx-tab .fx-dock-read small {
+  color: var(--k-faint);
+  font: 500 9.5px/1 var(--k-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.fx-tab .fx-dock-read b {
+  color: var(--k-ink);
+  font: 500 13px/1 var(--k-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- search: a field at the top of the screen ---- */
+.fx-tab-find {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  top: calc(10px + env(safe-area-inset-top));
+  display: flex;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+  animation: fx-tab-drop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fx-tab-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+.fx-tab-find label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 54px;
+  padding: 0 16px;
+  border-radius: 27px;
+  color: var(--k-dim);
+}
+.fx-tab-find label:focus-within {
+  border-color: var(--k-mark);
+  color: var(--k-ink);
+}
+.fx-tab-find svg {
+  flex: none;
+}
+.fx-tab-find input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: var(--k-ink);
+  font-size: 17px; /* 16px or more: no zoom on focus in iOS */
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.fx-tab-find input::placeholder {
+  color: var(--k-faint);
+  opacity: 1;
+}
+.fx-tab-find input::-webkit-search-cancel-button {
+  display: none;
+}
+.fx-tab-find output {
+  flex: none;
+  color: var(--k-mark);
+  font: 500 13px/1 var(--k-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fx-tab-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  color: var(--k-ink);
+}
+.fx-tab .fx-tab-close {
+  border: 1px solid var(--k-edge);
+  background: var(--k-bg);
+}
+
+/* ---- filters: a sheet that rises out of the dock ---- */
+.fx-tab-sheet {
+  max-width: 520px;
+  max-height: min(70vh, 560px);
+  margin: 0 auto 8px;
+  padding: 10px 14px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 26px;
+  transform-origin: 50% 100%;
+  animation: fx-tab-rise 0.32s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+@keyframes fx-tab-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.97;
+  }
+}
+.fx-tab-grip {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  background: var(--k-edge);
+}
+.fx-tab-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 6px 8px;
+  color: var(--k-faint);
+  font: 500 10.5px/1 var(--k-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.fx-tab-head em {
+  color: var(--k-dim);
+  font: 500 11px/1 var(--k-mono);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.fx-tab-cats {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.fx-tab-cats button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 16px;
+  color: var(--k-ink);
+  font-size: 16px;
+  text-align: left;
+  background-color: var(--k-hover);
+}
+.fx-tab-cats button em {
+  color: var(--k-dim);
+  font: 500 12px/1 var(--k-mono);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.fx-tab-cats button[aria-pressed="true"] {
+  color: var(--k-on-ink);
+  background: var(--k-on-bg);
+  box-shadow: var(--k-on-edge);
+  font-weight: 620;
+}
+.fx-tab-cats button[aria-pressed="true"] em {
+  color: inherit;
+}
+.fx-tab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.fx-tab-chips button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--k-well-edge);
+  border-radius: 21px;
+  color: var(--k-dim);
+  white-space: nowrap;
+}
+.fx-tab .fx-tab-chips button {
+  border: 1px solid var(--k-well-edge);
+}
+.fx-tab .fx-tab-chips button[aria-pressed="true"] {
+  border-color: var(--k-mark);
+  color: var(--k-ink);
+  background-color: var(--k-hover);
+}
+.fx-tab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--k-edge);
+}
+.fx-tab-layout {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 22px;
+  background: var(--k-well);
+}
+.fx-tab .fx-tab-layout {
+  border: 1px solid var(--k-well-edge);
+}
+.fx-tab-layout button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 18px;
+  color: var(--k-dim);
+}
+.fx-tab-layout button[aria-pressed="true"] {
+  color: var(--k-on-ink);
+  background: var(--k-on-bg);
+  box-shadow: var(--k-on-edge);
+  font-weight: 620;
+}
+.fx-tab-owner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--k-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-tab,
+  .fx-tab *,
+  .fx-tab-find,
+  .fx-tab-sheet {
+    transition: none !important;
+    animation: none !important;
+  }
+}

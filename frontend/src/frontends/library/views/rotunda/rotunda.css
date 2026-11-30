@@ -684,6 +684,9 @@ html:has(.fx-rotunda) body {
 }
 .fx-rotunda .dome-shell {
   --dw: max(190vw, 1500px);
+  /* The point every rib and ring of the ceiling is struck from: the middle
+     of the oculus. */
+  --hub: 50% calc(100% - var(--ow) * 0.26);
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -691,25 +694,43 @@ html:has(.fx-rotunda) body {
   height: calc(var(--dw) * 0.3);
   transform: translateX(-50%);
   border-radius: 50%;
+  /* A coffered ceiling: gilt ribs running out from the oculus, crossed by
+     rings that fall away into the dark, with moonlight spilling from the
+     opening across the nearest courses. */
   background:
+    radial-gradient(
+      ellipse 30% 46% at var(--hub),
+      rgba(150, 172, 255, 0.2) 0%,
+      rgba(120, 140, 230, 0.07) 55%,
+      rgba(120, 140, 230, 0) 100%
+    ),
     repeating-conic-gradient(
-      from 0deg at 50% calc(100% - var(--ow) * 0.26),
-      rgba(201, 163, 90, 0.13) 0deg 0.35deg,
-      rgba(201, 163, 90, 0) 0.35deg 10deg
+      from 0deg at var(--hub),
+      rgba(226, 192, 118, 0.26) 0deg 0.3deg,
+      rgba(0, 0, 0, 0.22) 0.3deg 0.9deg,
+      rgba(201, 163, 90, 0) 0.9deg 7.5deg
+    ),
+    repeating-radial-gradient(
+      ellipse 60% 100% at var(--hub),
+      rgba(0, 0, 0, 0) 0 calc(var(--ow) * 0.058),
+      rgba(226, 192, 118, 0.2) calc(var(--ow) * 0.058) calc(var(--ow) * 0.061),
+      rgba(0, 0, 0, 0.3) calc(var(--ow) * 0.061) calc(var(--ow) * 0.07)
     ),
     radial-gradient(
       ellipse 60% 100% at 50% 100%,
-      #171b40 0%,
-      #0d1028 28%,
-      #07080f 62%,
-      #05060d 100%
+      #1c2254 0%,
+      #10143a 26%,
+      #080a1c 58%,
+      #04050b 100%
     );
   box-shadow:
-    0 10px 34px 6px rgba(4, 5, 12, 0.8),
-    inset 0 -1.5px 0 rgba(222, 190, 120, 0.7),
-    inset 0 -7px 0 rgba(10, 12, 30, 0.9),
-    inset 0 -8px 0 rgba(201, 163, 90, 0.35),
-    inset 0 -40px 60px rgba(120, 140, 230, 0.07);
+    0 14px 40px 8px rgba(3, 4, 10, 0.86),
+    inset 0 -1.5px 0 rgba(240, 212, 148, 0.85),
+    inset 0 -5px 0 rgba(126, 96, 44, 0.9),
+    inset 0 -6.5px 0 rgba(236, 204, 136, 0.55),
+    inset 0 -13px 0 rgba(9, 11, 28, 0.92),
+    inset 0 -14px 0 rgba(201, 163, 90, 0.4),
+    inset 0 -60px 80px rgba(120, 140, 230, 0.09);
 }
 .fx-rotunda .oculus {
   position: absolute;
@@ -817,6 +838,7 @@ html:has(.fx-rotunda) body {
 }
 .fx-rotunda .floor-shell {
   --dw: max(190vw, 1500px);
+  --hub: 50% calc(var(--fw) * 0.3);
   position: absolute;
   left: 50%;
   top: -12px;
@@ -824,18 +846,40 @@ html:has(.fx-rotunda) body {
   height: calc(var(--dw) * 0.3);
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse 60% 100% at 50% 0%,
-    #151939 0%,
-    #0b0d22 30%,
-    #06070f 64%,
-    #05060d 100%
-  );
+  /* An inlaid stone floor: alternating wedges and ring courses struck from
+     under the compass, polished enough to hold a pool of the moonlight. */
+  background:
+    radial-gradient(
+      ellipse 26% 34% at 50% 0%,
+      rgba(160, 180, 255, 0.2) 0%,
+      rgba(120, 140, 230, 0.06) 60%,
+      rgba(120, 140, 230, 0) 100%
+    ),
+    repeating-conic-gradient(
+      from 0deg at var(--hub),
+      rgba(255, 255, 255, 0.035) 0deg 7.5deg,
+      rgba(0, 0, 0, 0.16) 7.5deg 15deg
+    ),
+    repeating-radial-gradient(
+      ellipse 60% 100% at var(--hub),
+      rgba(0, 0, 0, 0) 0 calc(var(--fw) * 0.075),
+      rgba(226, 192, 118, 0.16) calc(var(--fw) * 0.075) calc(var(--fw) * 0.078),
+      rgba(0, 0, 0, 0) calc(var(--fw) * 0.078) calc(var(--fw) * 0.15)
+    ),
+    radial-gradient(
+      ellipse 60% 100% at 50% 0%,
+      #191e48 0%,
+      #0d1030 30%,
+      #06071a 64%,
+      #04050b 100%
+    );
   box-shadow:
-    0 -10px 34px 6px rgba(4, 5, 12, 0.8),
-    inset 0 1.5px 0 rgba(222, 190, 120, 0.6),
-    inset 0 7px 0 rgba(10, 12, 30, 0.9),
-    inset 0 8px 0 rgba(201, 163, 90, 0.3);
+    0 -14px 40px 8px rgba(3, 4, 10, 0.86),
+    inset 0 1.5px 0 rgba(240, 212, 148, 0.75),
+    inset 0 5px 0 rgba(126, 96, 44, 0.85),
+    inset 0 6.5px 0 rgba(236, 204, 136, 0.45),
+    inset 0 13px 0 rgba(9, 11, 28, 0.92),
+    inset 0 14px 0 rgba(201, 163, 90, 0.32);
 }
 .fx-rotunda .floor-persp {
   position: absolute;

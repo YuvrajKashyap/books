@@ -1,15 +1,14 @@
-// The way around the shelf, shared by every room. On a desktop it is one low
-// bar across the foot of the room with every control named in plain words:
+// The way around the shelf, shared by every room. On a desktop it is a row of
+// islands along the foot of the room with every control named in plain words:
 // the three rooms, search, the four categories, order and layout, and the
-// room's own instrument. Each room finishes it in its own material: brass on
-// walnut in the study, gilt on navy in the rotunda, glass and amber in
-// gravity. On a phone it becomes a slim bar at the top that steps aside while
-// you scroll down and comes back when you scroll up.
+// room's own instrument. On a phone it is a dock at the foot of the screen,
+// under the thumb: the rooms as tabs, then search and the filters. Each room
+// finishes it in its own material: brass on walnut in the study, gilt on navy
+// in the rotunda, glass and amber in gravity.
 //
 // Everything it sets lives in the address (q, focus, sort, layout, view),
 // which every view already reads. A view lends it one instrument through
-// <DockSlot>, and keeps clear of it with var(--fx-dock-h) (foot, desktop)
-// and var(--fx-top-h) (top, phones).
+// <DockSlot>, and keeps clear of it with var(--fx-dock-h).
 import {
   createContext,
   useContext,
@@ -21,6 +20,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { useOwnerDoor } from "./ownerDoor";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -51,8 +51,8 @@ import {
 } from "../../shared/catalogue";
 import { useShelfView } from "./ViewSwitch";
 import { views, type ViewSlug } from "./views";
-import "./dock.css";
 import "./deck.css";
+import "./tab.css";
 
 const icons = { lamp: Lamp, rotunda: Rotate3d, gravity: Orbit };
 // Each room's own idea of a starting layout.
@@ -195,7 +195,7 @@ export function Dock({
   const phone = useMedia(PHONE);
   const c = useControls();
   return phone ? (
-    <TopBar c={c} skin={skin} onSlot={onSlot} />
+    <TabBar c={c} skin={skin} onSlot={onSlot} />
   ) : (
     <Deck c={c} skin={skin} onSlot={onSlot} />
   );
@@ -214,16 +214,6 @@ function usePublish(left: string, top: string, foot = "0px") {
       s.removeProperty("--fx-dock-h");
     };
   }, [left, top, foot]);
-}
-
-function Mats() {
-  return (
-    <>
-      {views.map((v) => (
-        <span key={v.slug} className="fx-nav-mat" data-k={v.slug} />
-      ))}
-    </>
-  );
 }
 
 function Spines(props: { size?: number }) {
@@ -256,6 +246,22 @@ function countText(c: Controls) {
 
 // The desktop nav: one low bar across the foot of the room, every control
 // named in plain words. Rooms, search, the four categories, order and layout.
+function OwnerLink({ mobile = false }: { mobile?: boolean }) {
+  const door = useOwnerDoor();
+  return (
+    <Link
+      className={mobile ? "fx-tab-owner" : "fx-deck-owner"}
+      to={door.to}
+      state={door.state}
+      title={door.label}
+      aria-label={door.label}
+    >
+      <KeyRound size={15} aria-hidden="true" />
+      {(mobile || door.owner) && <span>{door.label}</span>}
+    </Link>
+  );
+}
+
 function Deck({
   c,
   skin,
@@ -265,7 +271,7 @@ function Deck({
   skin: ViewSlug;
   onSlot: (el: HTMLElement | null) => void;
 }) {
-  usePublish("0px", "0px", "96px");
+  usePublish("0px", "0px", "104px");
   const root = useRef<HTMLElement>(null);
   const sortBtn = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -338,7 +344,7 @@ function Deck({
             ref={input}
             type="search"
             value={c.typed}
-            placeholder="Search title or author"
+            placeholder="Search books"
             aria-label="Search title or author"
             enterKeyHint="search"
             autoComplete="off"
@@ -427,14 +433,7 @@ function Deck({
             ))}
           </div>
           <div className="fx-dock-slot fx-deck-slot" ref={onSlot} />
-          <Link
-            className="fx-deck-owner"
-            to="/admin"
-            aria-label="Owner sign in"
-            title="Owner sign in"
-          >
-            <KeyRound size={15} strokeWidth={1.6} aria-hidden="true" />
-          </Link>
+          <OwnerLink />
         </div>
       </div>
 
@@ -521,9 +520,13 @@ function SortList({
   );
 }
 
-/* -------------------------------------------------------------- top bar */
+/* ------------------------------------------------------------ phone dock */
 
-function TopBar({
+// The phone nav sits at the foot of the screen, under the thumb: the three
+// rooms as tabs, then search and the filters. Search opens a field at the top
+// of the screen, clear of the keyboard, and stays there while a search is
+// set. The filters open a sheet that rises from the dock.
+function TabBar({
   c,
   skin,
   onSlot,
@@ -532,51 +535,24 @@ function TopBar({
   skin: ViewSlug;
   onSlot: (el: HTMLElement | null) => void;
 }) {
+  usePublish("0px", "0px", "92px");
   const root = useRef<HTMLElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [sheet, setSheet] = useState(false);
-  const [tucked, setTucked] = useState(false);
-  const [height, setHeight] = useState(64);
-  usePublish("0px", height + "px");
-
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() =>
-      setHeight(
-        Math.ceil(
-          el.querySelector(".fx-bar-main")!.getBoundingClientRect().height + 16,
-        ),
-      ),
-    );
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // Step aside while scrolling down; come back on the way up.
-  useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      const d = y - last;
-      if (Math.abs(d) < 6) return;
-      const busy = sheet || root.current?.contains(document.activeElement);
-      setTucked(!busy && d > 0 && y > 120);
-      last = y;
-    };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, [sheet]);
+  const [finding, setFinding] = useState(false);
+  const searchOpen = finding || Boolean(c.typed);
 
   useEffect(() => {
     const go = () => {
-      setTucked(false);
-      input.current?.focus();
-      input.current?.select();
+      setSheet(false);
+      setFinding(true);
     };
     window.addEventListener(SEARCH_EVENT, go);
     return () => window.removeEventListener(SEARCH_EVENT, go);
   }, []);
+  useEffect(() => {
+    if (finding) input.current?.focus();
+  }, [finding]);
   useEffect(() => {
     if (!sheet) return;
     const away = (e: PointerEvent) => {
@@ -586,78 +562,46 @@ function TopBar({
     return () => document.removeEventListener("pointerdown", away);
   }, [sheet]);
   useEffect(() => {
-    if (c.reading) setSheet(false);
+    if (c.reading) {
+      setSheet(false);
+      setFinding(false);
+    }
   }, [c.reading]);
 
   const tuned =
     (c.focus ? 1 : 0) +
     (c.sort !== "shelf" ? 1 : 0) +
-    (c.view === "gravity" && c.layout !== defaultLayout[c.view] ? 1 : 0);
+    (c.layout !== defaultLayout[c.view] ? 1 : 0);
 
-  const layoutSwitch = (
-    <div className="fx-bar-layout" role="group" aria-label="Layout">
-      {(["spines", "covers"] as const).map((l) => (
-        <button
-          key={l}
-          type="button"
-          aria-pressed={c.layout === l}
-          onClick={() => c.setLayout(l)}
-        >
-          {l === "spines" ? (
-            <Spines />
-          ) : (
-            <Grid2x2 size={16} strokeWidth={1.5} aria-hidden="true" />
-          )}
-          <span>{l === "spines" ? "Spines" : "Covers"}</span>
-        </button>
-      ))}
-    </div>
-  );
   return (
-    <header
+    <nav
       ref={root}
       className={
-        "fx-bar" +
-        (c.reading ? " is-away" : "") +
-        (tucked ? " is-tucked" : "") +
-        (sheet ? " is-open" : "")
+        "fx-tab" + (c.reading ? " is-away" : "") + (sheet ? " is-open" : "")
       }
       data-skin={skin}
+      aria-label="Shelf"
       inert={c.reading}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && sheet) {
+        if (e.key !== "Escape") return;
+        if (sheet) {
           e.stopPropagation();
           setSheet(false);
+        } else if (finding) {
+          e.stopPropagation();
+          setFinding(false);
         }
       }}
     >
-      <div className="fx-bar-main">
-        <Mats />
-        <div className="fx-bar-row">
-          <div className="fx-bar-rooms" role="group" aria-label="Room">
-            {views.map((v) => {
-              const Icon = icons[v.slug];
-              return (
-                <button
-                  key={v.slug}
-                  type="button"
-                  aria-pressed={v.slug === c.view}
-                  aria-label={v.name}
-                  onClick={() => c.setView(v.slug)}
-                >
-                  <Icon size={15} strokeWidth={1.5} aria-hidden="true" />
-                  <span>{v.name}</span>
-                </button>
-              );
-            })}
-          </div>
-          <label className="fx-bar-search">
-            <Search size={16} strokeWidth={1.5} aria-hidden="true" />
+      {searchOpen && (
+        <div className="fx-tab-find" role="search">
+          <label>
+            <Search size={17} strokeWidth={1.7} aria-hidden="true" />
             <input
               ref={input}
               type="search"
               value={c.typed}
-              placeholder="Search"
+              placeholder="Title or author"
               aria-label="Search title or author"
               enterKeyHint="search"
               autoComplete="off"
@@ -667,47 +611,37 @@ function TopBar({
                 if (e.key === "Enter") {
                   e.preventDefault();
                   e.stopPropagation();
+                  setFinding(false);
                   focusSearchMatch(e.currentTarget);
                 }
               }}
             />
-            {c.typed ? (
-              <button
-                type="button"
-                className="fx-nav-clear"
-                aria-label="Clear search"
-                onClick={() => c.setQuery("")}
-              >
-                <X size={14} aria-hidden="true" />
-              </button>
-            ) : null}
+            {c.typed && (
+              <output aria-live="polite">{c.ready ? c.matching : ""}</output>
+            )}
           </label>
           <button
             type="button"
-            className="fx-bar-tune"
-            aria-label={c.view === "gravity" ? "Category, order and layout" : "Category and order"}
-            aria-expanded={sheet}
-            onClick={() => setSheet((s) => !s)}
+            className="fx-tab-close"
+            aria-label={c.typed ? "Clear search" : "Close search"}
+            onClick={() => {
+              c.setQuery("");
+              setFinding(false);
+            }}
           >
-            <SlidersHorizontal size={17} strokeWidth={1.5} aria-hidden="true" />
-            {tuned > 0 && <em aria-hidden="true">{tuned}</em>}
+            <X size={17} aria-hidden="true" />
           </button>
         </div>
-        <div className="fx-bar-under">
-          {c.view !== "gravity" && layoutSwitch}
-          <span className="fx-bar-count" aria-live="polite">
-            {c.focus ? shortFocus[c.focus] + " · " : ""}
-            {countText(c)}
-          </span>
-          <div className="fx-dock-slot fx-bar-slot" ref={onSlot} />
-        </div>
-      </div>
+      )}
 
       {sheet && (
-        <div className="fx-bar-sheet">
-          <Mats />
-          <p className="fx-nav-head">Category</p>
-          <div className="fx-bar-cats">
+        <div className="fx-tab-sheet">
+          <i className="fx-tab-grip" aria-hidden="true" />
+          <p className="fx-tab-head">
+            <span>Category</span>
+            <em aria-live="polite">{countText(c)}</em>
+          </p>
+          <div className="fx-tab-cats">
             {[null, ...focuses].map((f) => (
               <button
                 key={f ?? "all"}
@@ -728,8 +662,10 @@ function TopBar({
               </button>
             ))}
           </div>
-          <p className="fx-nav-head">Order</p>
-          <div className="fx-bar-chips">
+          <p className="fx-tab-head">
+            <span>Order</span>
+          </p>
+          <div className="fx-tab-chips">
             {sorts.map((s) => (
               <button
                 key={s.value}
@@ -741,15 +677,76 @@ function TopBar({
               </button>
             ))}
           </div>
-          <div className="fx-bar-sheet-foot">
-            {c.view === "gravity" && layoutSwitch}
-            <Link className="fx-bar-owner" to="/admin">
-              <KeyRound size={14} strokeWidth={1.5} aria-hidden="true" />
-              Owner
-            </Link>
+          <div className="fx-tab-foot">
+            <div className="fx-tab-layout" role="group" aria-label="Layout">
+              {(["spines", "covers"] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={c.layout === l}
+                  onClick={() => c.setLayout(l)}
+                >
+                  {l === "spines" ? (
+                    <Spines />
+                  ) : (
+                    <Grid2x2 size={16} strokeWidth={1.6} aria-hidden="true" />
+                  )}
+                  <span>{l === "spines" ? "Spines" : "Covers"}</span>
+                </button>
+              ))}
+            </div>
+            <OwnerLink mobile />
           </div>
         </div>
       )}
-    </header>
+
+      <div className="fx-dock-slot fx-tab-slot" ref={onSlot} />
+
+      <div className="fx-tab-bar">
+        <div className="fx-tab-rooms" role="group" aria-label="Room">
+          {views.map((v) => {
+            const Icon = icons[v.slug];
+            return (
+              <button
+                key={v.slug}
+                type="button"
+                aria-pressed={v.slug === c.view}
+                aria-label={v.name}
+                onClick={() => c.setView(v.slug)}
+              >
+                <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
+                <span>{v.name}</span>
+              </button>
+            );
+          })}
+        </div>
+        <button
+          type="button"
+          className="fx-tab-tool"
+          aria-label={c.typed ? `Search: ${c.typed}` : "Search"}
+          aria-pressed={searchOpen}
+          onClick={() => {
+            setSheet(false);
+            if (finding) setFinding(false);
+            else {
+              setFinding(true);
+              input.current?.focus();
+            }
+          }}
+        >
+          <Search size={19} strokeWidth={1.6} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="fx-tab-tool"
+          aria-label="Category, order and layout"
+          aria-expanded={sheet}
+          onClick={() => setSheet((s) => !s)}
+        >
+          <SlidersHorizontal size={19} strokeWidth={1.6} aria-hidden="true" />
+          {tuned > 0 && <em aria-hidden="true">{tuned}</em>}
+        </button>
+      </div>
+    </nav>
   );
 }

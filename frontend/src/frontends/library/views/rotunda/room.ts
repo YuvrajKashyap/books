@@ -73,10 +73,11 @@ export function measure(vw: number, vh: number, ox = 0, oy = 0): Dims {
     phiVis,
     phiMount: Math.min(phiVis + 0.26, 1.72),
     sigma: (2 * Math.PI) / segments,
-    ow: phone ? Math.min(vw * 1.25, 640) : Math.min(vw * 0.62, vh * 1.02, 940),
+    ow: phone ? Math.min(vw * 1.04, 560) : Math.min(vw * 0.62, vh * 1.02, 940),
     fw: phone ? Math.min(vw * 1.3, 620) : Math.min(vw * 0.74, vh * 1.05, 900),
-    // Phones lift the eye line a touch so the floor has room at the foot.
-    cy: phone ? -Math.round(vh * 0.03) : -Math.round(vh * 0.012),
+    // Phones lift the eye line: the nav's dock lies along the foot, and the
+    // dome above is shallow, so the shelves sit higher in the window.
+    cy: phone ? -Math.round(vh * 0.065) : -Math.round(vh * 0.012),
   };
 }
 
@@ -100,8 +101,6 @@ export type Tier = {
   // Face-out books with room between them, each on its own stand and light.
   spaced: boolean;
 };
-
-
 
 export function layTier(
   index: number,
