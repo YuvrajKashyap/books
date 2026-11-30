@@ -2283,6 +2283,8 @@ html:has(.fx-lamplit.is-reading) {
 }
 
 @media (max-width: 719px) {
+  .fx-lamplit .lm-arm { position: absolute; }
+  .fx-lamplit.is-reading .lm-arm, .fx-lamplit.is-reading .lm-anchor { visibility: hidden; }
   .fx-lamplit .case { padding-inline: max(8px, 2.4vw); }
   .fx-lamplit .case-inner { min-height: 0; }
   .fx-lamplit .pediment { padding: calc(var(--bar) + 136px) 10px 20px; }

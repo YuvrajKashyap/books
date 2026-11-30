@@ -132,7 +132,7 @@ export class Lamp {
   private inHand = false;
 
   grab() {
-    this.user = { x: this.bx, y: this.by };
+    this.moveTo(this.bx, this.by);
     this.inHand = true;
     this.angularSpeed = 0;
   }
@@ -166,6 +166,9 @@ export class Lamp {
   private followers = new Set<HTMLElement>();
   private sceneTop = 0;
   private caseLeft = 0;
+  private hero: HTMLElement | null = null;
+  private roomPageTop = 0;
+  private heroHeight = 0;
   private geometryDirty = true;
   private dustCleared = false;
   private geometryObserver = new ResizeObserver(() => {
@@ -216,13 +219,14 @@ export class Lamp {
       this.resize();
     });
     listen("scroll", () => this.onScroll(), { passive: true });
-    const hero = els.root.closest(".fx-lamplit")?.querySelector(".pediment");
+    const hero = this.hero = els.root.closest(".fx-lamplit")?.querySelector<HTMLElement>(".pediment") ?? null;
     if (hero) {
+      this.geometryObserver.observe(hero);
       const watchHero = new IntersectionObserver(([entry]) => {
         const pastHero = entry.boundingClientRect.bottom <= 0;
         if (pastHero === this.parked) return;
         this.parked = pastHero;
-        if (!this.inHand) {
+        if (this.vw >= 720 && !this.inHand) {
           this.user = null;
           this.angularSpeed = pastHero ? 1.25 : -0.85;
         }
@@ -330,7 +334,7 @@ export class Lamp {
     this.dirty = true;
   }
   moveTo(x: number, y: number) {
-    this.user = { x, y };
+    this.user = { x, y: this.vw < 720 ? y + window.scrollY - this.roomPageTop : y };
   }
 
   private restL() {
@@ -355,7 +359,9 @@ export class Lamp {
     this.geometryDirty = true;
     const { els } = this;
     this.readNav();
-    this.vw = document.documentElement.clientWidth || window.innerWidth;
+    const width = document.documentElement.clientWidth || window.innerWidth;
+    if ((width < 720) !== (this.vw < 720)) this.user = null;
+    this.vw = width;
     this.vh = window.innerHeight;
     this.fixH = this.vw < 720 ? 104 : 136;
     this.R =
@@ -417,16 +423,25 @@ export class Lamp {
     }
 
     if (this.geometryDirty) {
+      if (this.hero && this.vw < 720) {
+        const room = this.hero.closest(".fx-lamplit")!.getBoundingClientRect();
+        this.roomPageTop = room.top + window.scrollY;
+        this.heroHeight = this.hero.getBoundingClientRect().bottom - room.top;
+      }
       this.box = this.scene?.root.getBoundingClientRect() ?? null;
       this.caseLeft = this.scene?.root.closest(".case-body")?.getBoundingClientRect().left ?? this.x0;
       this.sceneTop = (this.box?.top ?? 0) + window.scrollY;
       this.geometryDirty = false;
     }
     if (this.box) this.box.y = this.sceneTop - window.scrollY;
+    const phone = this.vw < 720;
     const margin = this.fixH * 0.32;
-    this.bx = clamp(this.user?.x ?? (this.parked ? this.caseLeft - margin - 5 : this.mid()), this.x0 + margin, this.vw - margin);
+    this.bx = clamp(this.user?.x ?? (!phone && this.parked ? this.caseLeft - margin - 5 : this.mid()), this.x0 + margin, this.vw - margin);
     this.by = clamp(this.user?.y ?? PIVOT_Y + this.restL(), this.y0 + this.fixH * 0.64, this.vh - this.fixH * 0.4);
-    const drop = this.by - PIVOT_Y;
+    // Leave room below the filament for the swung fixture, the fully extended
+    // pull and its touch target. The arm itself scrolls with the phone header.
+    if (phone && this.hero) this.by = Math.min(this.by, this.heroHeight - 118);
+    const drop = Math.max(1, this.by - PIVOT_Y);
     if (this.inHand && !opt.reduced) {
       // Keep the filament under the pointer while the suspension point catches up.
       this.px += (this.bx - this.px) * (1 - Math.exp(-dt * 7));
@@ -450,6 +465,7 @@ export class Lamp {
       this.px = this.bx - drop * Math.sin(this.angle);
       this.by = PIVOT_Y + drop * Math.cos(this.angle);
     }
+    if (phone) this.by += this.roomPageTop - window.scrollY;
     const moved =
       Math.abs(this.bx - this.lastB.x) > 0.05 ||
       Math.abs(this.by - this.lastB.y) > 0.05;
