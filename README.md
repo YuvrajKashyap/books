@@ -20,7 +20,7 @@ The Books migrations in `supabase/migrations/` own its schema and the dedicated 
 
 Send an Authorization Bearer credential over HTTPS. Use the read key for research and the write key only for authorized changes. Local credentials are in `private/agent-read.key` and `private/agent-write.key`. To revoke one, rotate its Vercel value and redeploy. Do not include keys in prompts, URLs, Git, or exports.
 
-- GET /api/library returns version, revision, books, saved views and the rotation cursor. Array order is manual shelf order. Within a category, sort To Read entries by queuePosition for the queue. Use the rotation cursor across Identity, Wealth and Behavior, skipping empty queues.
+- GET /api/library returns version, revision, books, saved views and the rotation cursor. Array order is manual shelf order. Within a category, sort To Read entries by queuePosition for the queue. Use the rotation cursor across Wealth, Identity and Behavior, skipping empty queues.
 - GET /api/archive returns the original Notion database definition, source rows and individual page responses. Linked files or resources remain references.
 - POST /api/command accepts JSON with revision (from the latest read) and action. The commands are save, remove, move, shelfMove, rotation, view, removeView and restore. Consult the command union in backend/app.ts and the schemas in shared/model.ts for exact fields.
 - For save, pass a complete editable book record and its existing id when updating. Omit id when adding. The server records history. Moving a book into Completed sets a missing finish date and records 100% progress. Existing undated completions stay undated.

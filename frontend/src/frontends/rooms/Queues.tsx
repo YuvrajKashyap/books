@@ -94,7 +94,7 @@ export function Queues() {
             Next from {shortFocus(focuses[library.rotation])}
           </h2>
           <p className="note">
-            The rotation runs Identity, then Wealth, then Behavior. Press a stop
+            The rotation runs Wealth, then Identity, then Behavior. Press a stop
             to choose it, then confirm. Nothing changes until you confirm.
           </p>
           {proposal !== null && (

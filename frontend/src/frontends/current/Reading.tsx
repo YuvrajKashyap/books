@@ -314,7 +314,7 @@ export function Queues({
           </span>
           <div>
             <strong>Reading rotation</strong>
-            <small>Identity → Wealth → Behavior</small>
+            <small>Wealth → Identity → Behavior</small>
           </div>
           <label>
             Next category

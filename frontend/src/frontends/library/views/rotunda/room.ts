@@ -96,8 +96,6 @@ export type Tier = {
   lap: number;
   seam: number; // where the brass tier plate stands, centred in its own bay
   bay: number; // arc of the clear bay the plate stands in, in radians
-  // How this tier stands. A tier too short to fill the view as spines is
-  // shown face-out and spaced round the whole lap, whatever was asked for.
   layout: Layout;
   // Face-out books with room between them, each on its own stand and light.
   spaced: boolean;
@@ -122,14 +120,8 @@ export function layTier(
   const minLap = (2 * dims.phiMount + 0.4) * R;
   const spineGap = Math.max(2, 3 * u);
   const n = arts.length;
-  const asSpines =
-    plateBay + arts.reduce((s, a) => s + thickness(a, u) + spineGap, 0);
-  const stands: Layout =
-    layout === "spines" && asSpines < 2 * dims.phiVis * R * 1.15
-      ? "covers"
-      : layout;
-  let gap = stands === "spines" ? spineGap : 18 * u;
-  if (stands === "covers" && n > 1) {
+  let gap = layout === "spines" ? spineGap : 18 * u;
+  if (layout === "covers" && n > 1) {
     // A short tier spreads its books evenly round the lap rather than
     // bunching them up and leaving a bare wall.
     const room = (minLap - plateBay - n * dims.coverW) / (n - 1);
@@ -138,7 +130,7 @@ export function layTier(
   let x = 0;
   const angle: number[] = [];
   for (const art of arts) {
-    const w = stands === "spines" ? thickness(art, u) : dims.coverW;
+    const w = layout === "spines" ? thickness(art, u) : dims.coverW;
     angle.push((x + w / 2) / R);
     x += w + gap;
   }
@@ -161,8 +153,8 @@ export function layTier(
     lap: lap / R,
     seam: seamAt / R + offset,
     bay: (lap - lastEnd) / R,
-    layout: stands,
-    spaced: stands === "covers" && gap > dims.coverW * 0.45,
+    layout,
+    spaced: layout === "covers" && gap > dims.coverW * 0.45,
   };
 }
 

@@ -299,7 +299,7 @@ function NextUp() {
         <div>
           <p className="eyebrow">Next in rotation</p>
           <h2 id="next-title" className="title">
-            Identity, then Wealth, then Behavior
+            Wealth, then Identity, then Behavior
           </h2>
         </div>
         <Link to="/queues" className="btn">

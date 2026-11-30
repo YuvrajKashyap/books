@@ -5,8 +5,8 @@ Yuvraj’s Bookshelf is Yuvraj Kashyap’s public bookshelf and private reading 
 ## Outcomes
 
 - See one collection through a cover shelf, a spine shelf, a configurable table, and a chronological reading history. A book and its notes stay consistent across every view.
-- Maintain exactly four categories: Wealth + Execution, Behavior + Mental Models, Identity + Discipline, and Misc.
-- Keep three independently ordered queues and rotate Identity → Wealth → Behavior. Misc. stays outside the rotation. Queue position expresses preference. Exploring an alternative leaves the queues intact.
+- Maintain exactly four categories: Wealth + Execution, Identity + Discipline, Behavior + Mental Models, and Misc.
+- Keep three independently ordered queues and rotate Wealth → Identity → Behavior. Misc. stays outside the rotation. Queue position expresses preference. Exploring an alternative leaves the queues intact.
 - Track To Read, Reading, and Completed, alongside optional progress, format, finish date, rating, and notes. Unknown dates stay unknown.
 - Let authorized agents read and curate through the same operations as the interface. Suggestions can use notes, history, and the rotation. The product has no priority field, topic taxonomy, or payoff score.
 - Own the library. Preserve the original Notion source, make exports portable, and keep private data inside Books’ access boundary.

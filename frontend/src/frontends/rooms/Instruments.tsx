@@ -121,7 +121,7 @@ const stops = [0, 1, 2].map((i) => {
   return { x: 160 + (x - 160) * 122, y: 104 + (y - 104) * 62 };
 });
 
-// Identity -> Wealth -> Behavior as three stops on one orbit. `next` is the
+// Wealth -> Identity -> Behavior as three stops on one orbit. `next` is the
 // category the library will pick from; `selected` is the stop being looked
 // at. Selecting never changes anything by itself: the caller decides.
 export function Orbit({

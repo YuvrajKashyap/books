@@ -1,3 +1,4 @@
+import { byCategory } from "../../../../../shared/categories";
 // The public catalogue: loading it, searching and ordering it, and packing it
 // onto shelves. The page component only arranges what these return.
 import { useEffect, useState, type RefObject } from "react";
@@ -125,6 +126,7 @@ export function searchShelf(books: ShelfBook[], query: string) {
 export function sortShelf(found: ShelfBook[], sort: string) {
   const byTitle = (a: ShelfBook, b: ShelfBook) =>
     titleOrder.compare(displayTitle(a.title), displayTitle(b.title));
+  if (sort === "shelf") found.sort(byCategory);
   if (sort === "title") found.sort(byTitle);
   if (sort === "author")
     found.sort(

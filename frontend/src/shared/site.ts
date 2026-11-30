@@ -6,7 +6,7 @@ export const site = {
   monogram: "YK",
   description:
     "Explore Yuvraj Kashyap’s personal book collection by title, author, and category.",
-  rotation: "Identity → Wealth → Behavior",
+  rotation: "Wealth → Identity → Behavior",
 };
 export function useTitle(part?: string) {
   useEffect(() => {

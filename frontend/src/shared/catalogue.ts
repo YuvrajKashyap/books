@@ -2,7 +2,7 @@
 // ordering it. No presentation lives here.
 import { useEffect, useState } from "react";
 import type { Book } from "../../../shared/model";
-import { focuses } from "../../../shared/categories";
+import { byCategory, focuses } from "../../../shared/categories";
 import { cachedNote, readNote, readOwnerNote } from "./bookNote";
 import { displayTitle, jacketFor, type Jacket } from "./artwork";
 
@@ -89,6 +89,7 @@ export function sortShelf<T extends ShelfBook>(books: T[], sort: Sort) {
   const found = books.slice();
   const byTitle = (a: T, b: T) =>
     titleOrder.compare(displayTitle(a.title), displayTitle(b.title));
+  if (sort === "shelf") found.sort(byCategory);
   if (sort === "title") found.sort(byTitle);
   if (sort === "author")
     found.sort(
