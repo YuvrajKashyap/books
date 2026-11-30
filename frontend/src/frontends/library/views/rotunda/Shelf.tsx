@@ -103,6 +103,13 @@ const BookSlot = memo(function BookSlot({
         (match ? " match" : "") +
         (out ? " out" : "")
       }
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") {
+          warmNote(book.id);
+          onPeek(book);
+        }
+      }}
+      onPointerLeave={() => onPeek(null)}
       inert={sunk}
       ref={(el) => register(book.id, el)}
       style={
@@ -216,13 +223,6 @@ const BookSlot = memo(function BookSlot({
           marginTop: -h,
         }}
         onClick={() => onOpen(book)}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") {
-            warmNote(book.id);
-            onPeek(book);
-          }
-        }}
-        onPointerLeave={() => onPeek(null)}
         onFocus={() => {
           warmNote(book.id);
           onPeek(book);

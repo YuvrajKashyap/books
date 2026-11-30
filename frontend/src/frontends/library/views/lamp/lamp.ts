@@ -127,6 +127,19 @@ export class Lamp {
   by = 0;
   private px = 0; // the pivot's place on its rail
   private L = 200;
+  private angle = 0;
+  private angularSpeed = 0;
+  private inHand = false;
+
+  grab() {
+    this.user = { x: this.bx, y: this.by };
+    this.inHand = true;
+    this.angularSpeed = 0;
+  }
+
+  release() {
+    this.inHand = false;
+  }
   private heat = 0;
   private fil = 0;
   private shownHeat = -1;
@@ -371,15 +384,37 @@ export class Lamp {
     const margin = this.fixH * 0.32;
     this.bx = clamp(this.user?.x ?? this.mid(), this.x0 + margin, this.vw - margin);
     this.by = clamp(this.user?.y ?? PIVOT_Y + this.restL(), this.y0 + this.fixH * 0.64, this.vh - this.fixH * 0.4);
-    this.px = this.bx;
-    this.L = this.by - PIVOT_Y;
+    const drop = this.by - PIVOT_Y;
+    if (this.inHand && !opt.reduced) {
+      // Keep the filament under the pointer while the suspension point catches up.
+      this.px += (this.bx - this.px) * (1 - Math.exp(-dt * 7));
+      const previous = this.angle;
+      this.angle = clamp(Math.atan2(this.bx - this.px, drop), -0.48, 0.48);
+      this.angularSpeed = clamp((this.angle - previous) / Math.max(dt, 0.001), -2, 2);
+      this.px = this.bx - drop * Math.tan(this.angle);
+      this.L = drop / Math.cos(this.angle);
+    } else {
+      const targetX = this.bx;
+      if (opt.reduced || !this.user) {
+        this.px = targetX;
+        this.angle = this.angularSpeed = 0;
+      } else {
+        this.px += (targetX - this.px) * (1 - Math.exp(-dt * 7));
+        this.angularSpeed += (-5200 / drop * Math.sin(this.angle) - 2.8 * this.angularSpeed) * dt;
+        this.angle += this.angularSpeed * dt;
+      }
+      this.L = drop;
+      this.bx = clamp(this.px + drop * Math.sin(this.angle), this.x0 + margin, this.vw - margin);
+      this.px = this.bx - drop * Math.sin(this.angle);
+      this.by = PIVOT_Y + drop * Math.cos(this.angle);
+    }
     const moved =
       Math.abs(this.bx - this.lastB.x) > 0.05 ||
       Math.abs(this.by - this.lastB.y) > 0.05;
     const warmed =
       Math.abs(this.heat - this.shownHeat) > 0.002 ||
       Math.abs(this.fil - this.shownFil) > 0.002;
-    if (moved || warmed || this.dirty) {
+    if (moved || warmed || this.dirty || this.inHand || Math.abs(this.angularSpeed) > 0.001) {
       this.lastB.x = this.bx;
       this.lastB.y = this.by;
       this.write(warmed || this.shownHeat < 0 || this.holeR < 0);
@@ -394,7 +429,7 @@ export class Lamp {
     const sceneBox = this.box;
     const stageBox = this.reader?.stage.getBoundingClientRect();
 
-    els.arm.style.transform = `translate3d(${this.px.toFixed(2)}px,${PIVOT_Y}px,0)`;
+    els.arm.style.transform = `translate3d(${this.px.toFixed(2)}px,${PIVOT_Y}px,0) rotate(${-this.angle}rad)`;
     els.cord.style.height =
       Math.max(0, this.L - this.fixH * 0.632).toFixed(1) + "px";
     els.anchor.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0)`;

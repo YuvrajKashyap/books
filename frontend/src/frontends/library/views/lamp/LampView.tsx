@@ -98,6 +98,7 @@ export function LampView({
       oy: e.clientY - lamp.by,
       id: e.pointerId,
     };
+    lamp.grab();
     setHeld(true);
   }
   function move(e: PointerEvent<HTMLDivElement>) {
@@ -110,6 +111,7 @@ export function LampView({
   function up(e: PointerEvent<HTMLDivElement>) {
     if (hold.current.id !== e.pointerId) return;
     hold.current.id = -1;
+    lampRef.current?.release();
     setHeld(false);
   }
   function pull() {
