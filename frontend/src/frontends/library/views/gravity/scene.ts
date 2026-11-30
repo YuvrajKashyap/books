@@ -55,12 +55,23 @@ vec3 layer(vec2 p, float cell, float seed) {
   vec2 u = normalize((id + c) * cell - uVanish + vec2(0.001));
   float al = dot(d, u);
   float pe = length(d - al * u);
-  float dd = length(vec2(al / (1.0 + uStretch), pe));
   float b = pow(hash21(id + seed + 3.3), 5.0);
   float rad = 0.75 + b * 1.7;
   float tw = 0.82 + 0.18 * sin(uTime * (0.6 + h * 2.4) + h * 40.0);
-  float s = smoothstep(rad, 0.0, dd) * (0.28 + b * 1.25) * tw / (1.0 + uStretch * 0.1);
-  s += b * b * 0.3 * exp(-dd * dd / (rad * rad * 16.0));
+  // Give the halo a finite elliptical footprint. Even at peak scroll speed
+  // its intensity reaches zero before the procedural cell ends.
+  vec2 room = min(c, 1.0 - c) * cell;
+  float haloWidth = min(rad * 6.0, min(room.x, room.y) * 0.8);
+  vec2 along = sqrt(max(room * room - haloWidth * haloWidth, vec2(0.0))) /
+               max(abs(u), vec2(0.001));
+  float reach = min(along.x, along.y);
+  float coreLength = min(rad * (1.0 + uStretch), reach * 0.72);
+  float haloLength = min(haloWidth * (1.0 + uStretch), reach);
+  float core = length(vec2(al / max(rad, coreLength), pe / rad));
+  float halo = length(vec2(al / max(haloWidth, haloLength), pe / haloWidth));
+  float s = (1.0 - smoothstep(0.0, 1.0, core)) *
+            (0.28 + b * 1.25) * tw / (1.0 + uStretch * 0.1);
+  s += b * b * 0.3 * exp(-3.0 * halo * halo) * (1.0 - smoothstep(0.55, 1.0, halo));
   vec3 tint = mix(vec3(0.72, 0.82, 1.0), vec3(1.0, 0.85, 0.66),
                   step(0.92, hash21(id + seed + 21.0)));
   return tint * s;

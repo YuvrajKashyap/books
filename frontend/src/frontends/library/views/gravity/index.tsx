@@ -445,8 +445,8 @@ export default function GravityWell() {
           {state === "ok" && (
             <>
               <p className="gw-lede">
-                {books.length} books in four categories. {num(stats.pages)}{" "}
-                pages across the {stats.measured} with a known count.
+                {num(books.length)} books in four categories. {num(stats.pages)}{" "}
+                pages across the {num(stats.measured)} with a known count.
               </p>
               <table className="gw-ledger">
                 <thead>
@@ -460,7 +460,7 @@ export default function GravityWell() {
                   {stats.per.map((row) => (
                     <tr key={row.focus}>
                       <th scope="row">{row.focus}</th>
-                      <td>{row.count}</td>
+                      <td>{num(row.count)}</td>
                       <td>{num(row.pages)}</td>
                     </tr>
                   ))}
