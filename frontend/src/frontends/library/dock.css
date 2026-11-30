@@ -585,3 +585,24 @@
     animation: none !important;
   }
 }
+
+.fx-bar-under > .fx-bar-layout {
+  flex-shrink: 0;
+}
+.fx-bar-under > .fx-bar-layout button {
+  min-height: 44px;
+  padding: 0 9px;
+  gap: 4px;
+  letter-spacing: .04em;
+}
+.fx-bar-under > .fx-bar-layout + .fx-bar-count {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  [data-skin="rotunda"] .fx-bar-under > .fx-bar-count { display: none; }
+}
+@media (max-width: 350px) {
+  .fx-bar-under > .fx-bar-layout button { padding: 0 6px; }
+  .fx-bar-under > .fx-bar-layout svg { display: none; }
+}

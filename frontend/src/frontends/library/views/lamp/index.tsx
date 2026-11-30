@@ -31,6 +31,7 @@ import {
 import { site, useTitle } from "../../../../shared/site";
 import { focusShelfSearch } from "../../Dock";
 import { Bookcase, pack, type Layout } from "./Bookcase";
+import { PhoneShelf } from "./PhoneShelf";
 import { LampView } from "./LampView";
 import { Reader } from "./Reader";
 import { Walnut } from "./Walnut";
@@ -84,6 +85,14 @@ export default function OneLamp() {
 
   const [on, setOn] = useState(true);
   const [adjusted, setAdjusted] = useState(false);
+  const [phone, setPhone] = useState(() => window.matchMedia("(max-width: 719px)").matches);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 719px)");
+    const update = () => setPhone(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const [width, setWidth] = useState(0);
   const [switched, setSwitched] = useState(false);
   const [reading, setReading] = useState<Reading | null>(null);
@@ -166,8 +175,8 @@ export default function OneLamp() {
     return () => ro.disconnect();
   }, [ok]);
   const packing = useMemo(
-    () => (width ? pack(order, arts, width, layout) : null),
-    [order, arts, width, layout],
+    () => (width && !phone ? pack(order, arts, width, layout) : null),
+    [order, arts, width, layout, phone],
   );
 
   // ---- the lamp follows what the visitor is doing ------------------------
@@ -241,14 +250,15 @@ export default function OneLamp() {
     if (st?.lamplitOpened) navigate(-1);
     else patch({ book: null });
   }, [location.state, navigate, patch]);
+  const readerOrder = phone && matches?.some(b => b.id === reading?.id) ? matches : order;
   const step = useCallback(
     (dir: 1 | -1) => {
-      if (!reading || !order.length) return;
-      const at = order.findIndex((b) => b.id === reading.id);
-      const next = order[(Math.max(at, 0) + dir + order.length) % order.length];
+      if (!reading || !readerOrder.length) return;
+      const at = readerOrder.findIndex((b) => b.id === reading.id);
+      const next = readerOrder[(Math.max(at, 0) + dir + readerOrder.length) % readerOrder.length];
       patch({ book: next.id });
     },
-    [reading, order, patch],
+    [reading, readerOrder, patch],
   );
   const closed = useCallback(() => {
     setReading((r) => {
@@ -265,9 +275,9 @@ export default function OneLamp() {
   }, []);
   const origin = useCallback((id: string) => {
     const el = bookEls.current.get(id);
-    if (!el || !el.querySelector(".bk-box")) return null;
+    if (!el?.isConnected || !(el.matches(".phone-book") || el.querySelector(".bk-box"))) return null;
     const r = el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight || r.width === 0)
+    if (r.right < 0 || r.left > window.innerWidth || r.bottom < 0 || r.top > window.innerHeight || r.width === 0)
       return null;
     return r;
   }, []);
@@ -361,6 +371,10 @@ export default function OneLamp() {
 
             <div className="case-body">
               <div className="case-inner" ref={innerRef}>
+                {phone && width > 0 && (
+                  <PhoneShelf books={matches ?? order} arts={arts} width={width} layout={layout}
+                    reading={reading?.id ?? null} bookEls={bookEls} lampRef={lampRef} onOpen={open} />
+                )}
                 {packing && (
                   <Bookcase
                     switched={switched}
@@ -385,7 +399,7 @@ export default function OneLamp() {
               <div className="plinth-plate">
                 <p className="plinth-name">{site.name}</p>
                 <p className="plinth-count">
-                  {total} books on {packing ? packing.rows.length : 0} shelves
+                  {total} books{phone ? "" : ` on ${packing?.rows.length ?? 0} shelves`}
                   {pages.known > 0 &&
                     `. ${pages.sum.toLocaleString("en")} pages across the ${pages.known} with a known edition`}
                   .
@@ -430,10 +444,10 @@ export default function OneLamp() {
           place={
             Math.max(
               0,
-              order.findIndex((b) => b.id === reading.id),
+              readerOrder.findIndex((b) => b.id === reading.id),
             ) + 1
           }
-          total={order.length}
+          total={readerOrder.length}
           closing={reading.closing}
           fly={reading.fly}
           layout={layout}

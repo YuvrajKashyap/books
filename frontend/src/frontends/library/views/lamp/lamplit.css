@@ -2281,3 +2281,43 @@ html:has(.fx-lamplit.is-reading) {
     opacity: 0.2;
   }
 }
+
+@media (max-width: 719px) {
+  .fx-lamplit .case-inner { min-height: 0; }
+  .fx-lamplit .phone-case { position: relative; isolation: isolate; }
+  .fx-lamplit .phone-wall { position: absolute; inset: 0; overflow: hidden; }
+  .fx-lamplit .phone-wall::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at calc(var(--lx, 50vw) - 70px) 0%, transparent, #1a0903a6),
+      linear-gradient(#1a0a0380, transparent 75%, #1107008c);
+  }
+  .fx-lamplit .phone-rail {
+    position: relative; display: flex; height: 218px;
+    overflow: auto hidden; overscroll-behavior-x: contain;
+    overflow-anchor: none; scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom;
+  }
+  .fx-lamplit .phone-rail::-webkit-scrollbar { display: none; }
+  .fx-lamplit .phone-run { display: flex; flex: none; align-items: flex-end; }
+  .fx-lamplit .phone-book {
+    position: relative; flex: none; margin-right: 1px;
+    overflow: hidden; border-radius: 2px 2px 0 0; box-shadow: 2px 2px 6px #130801;
+  }
+  .fx-lamplit.is-covers .phone-book { margin-right: 5px; }
+  .fx-lamplit .phone-book .bk-hit {
+    transform: none; width: 100%; height: 100%; padding: 0; color: #ffdfa8;
+    background: transparent; border: 0; outline-offset: -3px;
+  }
+  .fx-lamplit .phone-book img { width: 100%; height: 100%; display: block; object-fit: fill; }
+  .fx-lamplit.is-covers .phone-book img { object-fit: contain; }
+  .fx-lamplit.is-spines .phone-book span { writing-mode: vertical-rl; }
+  .fx-lamplit .phone-book .bk-hit::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, #1e100a50, #ffd7a118 12%, transparent 45%, #19070333);
+  }
+  .fx-lamplit .phone-book .bk-hit:active { filter: brightness(1.15); }
+  .fx-lamplit .phone-board { position: relative; height: 14px; overflow: hidden; }
+}
+.fx-lamplit .phone-swipe {
+  position: absolute; top: 8px; right: 9px; z-index: 1; pointer-events: none;
+  color: #f3d7a8; font: 500 11px/1.2 var(--text); text-shadow: 0 1px 3px #160903;
+}

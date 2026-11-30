@@ -592,8 +592,27 @@ function TopBar({
   const tuned =
     (c.focus ? 1 : 0) +
     (c.sort !== "shelf" ? 1 : 0) +
-    (c.layout !== defaultLayout[c.view] ? 1 : 0);
+    (c.view === "gravity" && c.layout !== defaultLayout[c.view] ? 1 : 0);
 
+  const layoutSwitch = (
+    <div className="fx-bar-layout" role="group" aria-label="Layout">
+      {(["spines", "covers"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          aria-pressed={c.layout === l}
+          onClick={() => c.setLayout(l)}
+        >
+          {l === "spines" ? (
+            <Spines />
+          ) : (
+            <Grid2x2 size={16} strokeWidth={1.5} aria-hidden="true" />
+          )}
+          <span>{l === "spines" ? "Spines" : "Covers"}</span>
+        </button>
+      ))}
+    </div>
+  );
   return (
     <header
       ref={root}
@@ -666,7 +685,7 @@ function TopBar({
           <button
             type="button"
             className="fx-bar-tune"
-            aria-label="Category, order and layout"
+            aria-label={c.view === "gravity" ? "Category, order and layout" : "Category and order"}
             aria-expanded={sheet}
             onClick={() => setSheet((s) => !s)}
           >
@@ -675,6 +694,7 @@ function TopBar({
           </button>
         </div>
         <div className="fx-bar-under">
+          {c.view !== "gravity" && layoutSwitch}
           <span className="fx-bar-count" aria-live="polite">
             {c.focus ? shortFocus[c.focus] + " · " : ""}
             {countText(c)}
@@ -722,23 +742,7 @@ function TopBar({
             ))}
           </div>
           <div className="fx-bar-sheet-foot">
-            <div className="fx-bar-layout" role="group" aria-label="Layout">
-              {(["spines", "covers"] as const).map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  aria-pressed={c.layout === l}
-                  onClick={() => c.setLayout(l)}
-                >
-                  {l === "spines" ? (
-                    <Spines />
-                  ) : (
-                    <Grid2x2 size={16} strokeWidth={1.5} aria-hidden="true" />
-                  )}
-                  <span>{l === "spines" ? "Spines" : "Covers"}</span>
-                </button>
-              ))}
-            </div>
+            {c.view === "gravity" && layoutSwitch}
             <Link className="fx-bar-owner" to="/admin">
               <KeyRound size={14} strokeWidth={1.5} aria-hidden="true" />
               Owner
