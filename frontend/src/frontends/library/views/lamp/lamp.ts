@@ -165,6 +165,7 @@ export class Lamp {
   private box: DOMRect | null = null;
   private followers = new Set<HTMLElement>();
   private sceneTop = 0;
+  private caseLeft = 0;
   private geometryDirty = true;
   private dustCleared = false;
   private geometryObserver = new ResizeObserver(() => {
@@ -417,12 +418,13 @@ export class Lamp {
 
     if (this.geometryDirty) {
       this.box = this.scene?.root.getBoundingClientRect() ?? null;
+      this.caseLeft = this.scene?.root.closest(".case-body")?.getBoundingClientRect().left ?? this.x0;
       this.sceneTop = (this.box?.top ?? 0) + window.scrollY;
       this.geometryDirty = false;
     }
     if (this.box) this.box.y = this.sceneTop - window.scrollY;
     const margin = this.fixH * 0.32;
-    this.bx = clamp(this.user?.x ?? (this.parked ? this.x0 + margin + 18 : this.mid()), this.x0 + margin, this.vw - margin);
+    this.bx = clamp(this.user?.x ?? (this.parked ? this.caseLeft - margin - 5 : this.mid()), this.x0 + margin, this.vw - margin);
     this.by = clamp(this.user?.y ?? PIVOT_Y + this.restL(), this.y0 + this.fixH * 0.64, this.vh - this.fixH * 0.4);
     const drop = this.by - PIVOT_Y;
     if (this.inHand && !opt.reduced) {

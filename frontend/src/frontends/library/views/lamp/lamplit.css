@@ -492,6 +492,10 @@ html:has(.fx-lamplit.is-reading) {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 clamp(8px, 2.4vw, 28px);
+  /* Keep the hanging fixture clear of the wood on narrow layouts, counting
+     any space already supplied by the centered case on wide screens. */
+  --lamp-clearance: 94px;
+  padding-left: max(clamp(8px, 2.4vw, 28px), calc(var(--lamp-clearance) - max(0px, (100% - 1280px) / 2)));
 }
 /* The crown of the case. It used to carry the controls; now it is a plain
    moulding (tall enough to take the foot of the resting bulb) that speaks
@@ -1892,6 +1896,7 @@ html:has(.fx-lamplit.is-reading) {
   .fx-lamplit {
     --post: 7px;
   }
+  .fx-lamplit .case { --lamp-clearance: 74px; }
   .fx-lamplit .lm-fixture {
     width: 66px;
     height: 104px;
