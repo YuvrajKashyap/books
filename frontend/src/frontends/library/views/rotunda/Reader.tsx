@@ -345,11 +345,17 @@ function Synopsis({ book, art }: { book: ShelfBook; art: BookArt }) {
           )}
           {more && (
             <div className="long">
-              {note.synopsis && <p>{note.synopsis}</p>}
+              {note.synopsis.split(/\n{2,}/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               {note.author && (
                 <>
                   <h3>Author background</h3>
                   <p>{note.author}</p>
+                </>
+              )}
+              {note.context && (
+                <>
+                  <h3>Historical context</h3>
+                  <p>{note.context}</p>
                 </>
               )}
               {note.source && (

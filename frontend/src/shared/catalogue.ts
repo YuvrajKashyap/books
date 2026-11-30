@@ -15,6 +15,7 @@ export type ShelfBook = Pick<
 export type Note = {
   brief: string;
   synopsis: string;
+  context?: string;
   author: string;
   source?: string;
 };

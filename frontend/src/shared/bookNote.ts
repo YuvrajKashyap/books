@@ -4,6 +4,7 @@ declare const __BOOK_NOTES_PATH__: string;
 type Note = {
   brief: string;
   synopsis: string;
+  context?: string;
   author: string;
   source?: string;
 };

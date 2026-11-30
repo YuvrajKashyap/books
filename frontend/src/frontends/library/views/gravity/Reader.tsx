@@ -294,6 +294,14 @@ export function Reader(props: Props) {
                       </div>
                     </div>
                   )}
+                  {note.context && (
+                    <div className="gr-row">
+                      <p className="gr-key">Historical context</p>
+                      <div className="gr-val gr-long">
+                        <p>{note.context}</p>
+                      </div>
+                    </div>
+                  )}
                   {note.source && (
                     <div className="gr-row">
                       <p className="gr-key">Source</p>

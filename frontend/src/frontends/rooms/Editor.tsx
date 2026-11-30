@@ -786,11 +786,17 @@ function Synopsis({
           <p className="syn-brief">{note.brief}</p>
           {more && (
             <div className="syn-more">
-              {note.synopsis && <p>{note.synopsis}</p>}
+              {note.synopsis.split(/\n{2,}/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               {note.author && (
                 <>
                   <h4>About the author</h4>
                   <p>{note.author}</p>
+                </>
+              )}
+              {note.context && (
+                <>
+                  <h4>Historical context</h4>
+                  <p>{note.context}</p>
                 </>
               )}
             </div>

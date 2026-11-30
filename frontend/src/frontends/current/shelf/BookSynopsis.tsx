@@ -67,9 +67,10 @@ export function BookSynopsis({
           <ChevronDown aria-hidden="true" size={14} />
         </summary>
         <div className="synopsis-body">
-          <p>{note.synopsis}</p>
+          {note.synopsis.split(/\n{2,}/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
           <h3>Author background</h3>
           <p>{note.author}</p>
+          {note.context && <><h3>Historical context</h3><p>{note.context}</p></>}
           {note.source && (
             <a href={note.source} target="_blank" rel="noreferrer">
               Source <span aria-hidden="true">↗</span>

@@ -532,6 +532,12 @@ export function Reader({
                       <p>{note.author}</p>
                     </>
                   )}
+                  {note.context && (
+                    <>
+                      <h3>Historical context</h3>
+                      <p>{note.context}</p>
+                    </>
+                  )}
                   {note.source && (
                     <p className="rd-source">
                       <a href={note.source} target="_blank" rel="noreferrer">

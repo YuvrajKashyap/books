@@ -20,7 +20,7 @@ test("each manuscript entry builds into a separate public note at its stable ID"
     const source = assets.get(base + "/" + id + ".json");
     assert.equal(typeof source, "string");
     assert.deepEqual(JSON.parse(String(source)), note);
-    assert.ok(note.brief.trim() && note.synopsis.trim() && note.author.trim());
+    assert.ok(note.brief.trim() && note.synopsis.trim() && note.author.trim() && note.context.trim());
   }
 });
 

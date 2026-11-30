@@ -626,7 +626,7 @@ export function Stage(props: Props) {
       m.theta += (theta - m.theta) * (1 - Math.exp(-dt * 5));
       m.ring += ((p ? 1 : 0.8 * pull) - m.ring) * (1 - Math.exp(-dt * 5));
       m.stretch +=
-        (Math.min(15, Math.abs(m.v) * 3.4) - m.stretch) *
+        (Math.min(13.5, Math.abs(m.v) * 3.06) - m.stretch) *
         (1 - Math.exp(-dt * 8));
 
       // The well the open book falls into.
