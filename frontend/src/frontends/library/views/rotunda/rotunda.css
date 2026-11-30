@@ -689,27 +689,69 @@ html:has(.fx-rotunda) body {
   bottom: 0;
   width: var(--dw);
   height: calc(var(--dw) * 0.3);
+  overflow: hidden;
   transform: translateX(-50%);
   border-radius: 50%;
-  background:
-    repeating-conic-gradient(
-      from 0deg at 50% calc(100% - var(--ow) * 0.26),
-      rgba(201, 163, 90, 0.13) 0deg 0.35deg,
-      rgba(201, 163, 90, 0) 0.35deg 10deg
-    ),
-    radial-gradient(
-      ellipse 60% 100% at 50% 100%,
-      #171b40 0%,
-      #0d1028 28%,
-      #07080f 62%,
-      #05060d 100%
-    );
-  box-shadow:
-    0 10px 34px 6px rgba(4, 5, 12, 0.8),
-    inset 0 -1.5px 0 rgba(222, 190, 120, 0.7),
-    inset 0 -7px 0 rgba(10, 12, 30, 0.9),
-    inset 0 -8px 0 rgba(201, 163, 90, 0.35),
-    inset 0 -40px 60px rgba(120, 140, 230, 0.07);
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 100%,
+    #141838 0%,
+    #0c0f26 30%,
+    #07080f 64%,
+    #05060d 100%
+  );
+  box-shadow: 0 10px 34px 6px rgba(4, 5, 12, 0.8);
+}
+/* The coffered vault, drawn once around the oculus. */
+.fx-rotunda .coffers {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--ow) * 0.26);
+  width: calc(var(--ow) * 3.2);
+  height: calc(var(--ow) * 1.8);
+  transform: translate(-50%, 50%);
+}
+.fx-rotunda .coffer-ribs line,
+.fx-rotunda .coffer-ring {
+  fill: none;
+  stroke: url(#fx-rotunda-gilt);
+  stroke-width: 2.2;
+  opacity: 0.5;
+}
+.fx-rotunda .coffer-frame {
+  fill: rgba(22, 28, 74, 0.5);
+  stroke: url(#fx-rotunda-gilt);
+  stroke-width: 1.3;
+  stroke-opacity: 0.6;
+}
+.fx-rotunda .coffer-well {
+  fill: rgba(4, 5, 14, 0.62);
+  stroke: rgba(150, 170, 255, 0.2);
+  stroke-width: 1;
+}
+.fx-rotunda .coffer-rose {
+  fill: url(#fx-rotunda-gilt);
+  opacity: 0.6;
+}
+/* Where the vault lands on the wall: a brass fillet over a row of dentils. */
+.fx-rotunda .cornice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fx-rotunda .cornice ellipse {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.fx-rotunda .cornice .dentil {
+  stroke: #a07c3a;
+  stroke-width: 6px;
+  stroke-dasharray: 4 3;
+  opacity: 0.8;
+}
+.fx-rotunda .cornice .fillet {
+  stroke: #f1dca4;
+  stroke-width: 1.4px;
 }
 .fx-rotunda .oculus {
   position: absolute;
@@ -728,6 +770,16 @@ html:has(.fx-rotunda) body {
 .fx-rotunda .oculus canvas {
   display: block;
 }
+/* The thickness of the vault: shadow under the near lip, moonlight on the far. */
+.fx-rotunda .oculus-depth {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 calc(var(--ow) * 0.035) calc(var(--ow) * 0.05) rgba(2, 3, 10, 0.92),
+    inset 0 calc(var(--ow) * 0.008) 0 rgba(2, 3, 10, 0.75),
+    inset 0 calc(var(--ow) * -0.006) calc(var(--ow) * 0.02) rgba(190, 206, 255, 0.22);
+}
 .fx-rotunda .armillary,
 .fx-rotunda .iris {
   position: absolute;
@@ -735,10 +787,13 @@ html:has(.fx-rotunda) body {
   width: 100%;
   height: 100%;
 }
+.fx-rotunda .armillary {
+  filter: drop-shadow(0 0 3px rgba(255, 214, 140, 0.35));
+}
 .fx-rotunda .armillary * {
   fill: none;
-  stroke: rgba(226, 196, 128, 0.62);
-  stroke-width: 1;
+  stroke: rgba(236, 208, 142, 0.78);
+  stroke-width: 1.3;
   vector-effect: non-scaling-stroke;
 }
 .fx-rotunda .armillary .bead {
@@ -770,29 +825,49 @@ html:has(.fx-rotunda) body {
   height: 100%;
   overflow: visible;
 }
+.fx-rotunda .rim-shadow {
+  fill: none;
+  stroke: rgba(2, 3, 9, 0.6);
+  stroke-width: 26;
+}
 .fx-rotunda .rim-band {
-  fill: #0b0d22;
+  fill: url(#fx-rotunda-enamel);
 }
 .fx-rotunda .rim-line {
   fill: none;
-  stroke: url(#fx-rotunda-brass);
-  stroke-width: 2.4;
+  stroke: url(#fx-rotunda-lip);
+  stroke-width: 5;
 }
-.fx-rotunda .rim-line.bright {
+.fx-rotunda .rim-pearls {
+  fill: none;
+  stroke: #f1dca4;
   stroke-width: 3.4;
-  filter: drop-shadow(0 0 6px rgba(214, 226, 255, 0.5));
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 12;
+  opacity: 0.7;
 }
 .fx-rotunda .rim-hair {
   fill: none;
-  stroke: rgba(201, 163, 90, 0.45);
+  stroke: rgba(201, 163, 90, 0.5);
   stroke-width: 0.9;
+}
+.fx-rotunda .rim-lip {
+  fill: none;
+  stroke: url(#fx-rotunda-lip);
+  stroke-width: 9;
+  filter: drop-shadow(0 0 7px rgba(214, 226, 255, 0.45));
+}
+.fx-rotunda .rim-reveal {
+  fill: none;
+  stroke: rgba(3, 4, 12, 0.8);
+  stroke-width: 4;
 }
 .fx-rotunda .rim-ticks line {
   stroke: #cfae6b;
   stroke-width: 1.2;
 }
 .fx-rotunda .rim-name {
-  fill: #f0dfb0;
+  fill: url(#fx-rotunda-gold);
   font-family: var(--serif);
   font-size: 47px;
   font-weight: 500;
@@ -824,13 +899,35 @@ html:has(.fx-rotunda) body {
   height: calc(var(--dw) * 0.3);
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse 60% 100% at 50% 0%,
-    #151939 0%,
-    #0b0d22 30%,
-    #06070f 64%,
-    #05060d 100%
-  );
+  /* Stone paving: joints run out from the compass and courses ring it. */
+  --fc: 50% calc(var(--fw) * 0.287 + 12px);
+  background:
+    radial-gradient(
+      ellipse calc(var(--fw) * 0.62) calc(var(--fw) * 0.33) at var(--fc),
+      rgba(120, 140, 230, 0.16) 60%,
+      rgba(120, 140, 230, 0) 100%
+    ),
+    repeating-conic-gradient(
+      from 3.75deg at var(--fc),
+      rgba(201, 163, 90, 0.16) 0deg 0.22deg,
+      rgba(201, 163, 90, 0) 0.22deg 7.5deg
+    ),
+    repeating-radial-gradient(
+      ellipse calc(var(--fw) * 0.5) calc(var(--fw) * 0.265) at var(--fc),
+      rgba(201, 163, 90, 0) 0%,
+      rgba(201, 163, 90, 0) 22.4%,
+      rgba(214, 180, 108, 0.2) 22.4%,
+      rgba(214, 180, 108, 0.2) 23%,
+      rgba(4, 5, 12, 0.35) 23%,
+      rgba(4, 5, 12, 0) 26%
+    ),
+    radial-gradient(
+      ellipse 60% 100% at 50% 0%,
+      #171c44 0%,
+      #0c0f28 30%,
+      #06070f 64%,
+      #05060d 100%
+    );
   box-shadow:
     0 -10px 34px 6px rgba(4, 5, 12, 0.8),
     inset 0 1.5px 0 rgba(222, 190, 120, 0.6),
@@ -852,6 +949,31 @@ html:has(.fx-rotunda) body {
   border-radius: 50%;
   transform: rotateX(58deg);
   pointer-events: auto;
+  /* The inlay stands a step proud of the paving. */
+  box-shadow:
+    0 calc(var(--fw) * 0.012) 0 #6d4f1f,
+    0 calc(var(--fw) * 0.016) 0 #2a1f0c,
+    0 calc(var(--fw) * 0.05) calc(var(--fw) * 0.06) rgba(2, 3, 9, 0.85);
+}
+/* Polish: the far side falls into shadow, the near side takes the moon. */
+.fx-rotunda .disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 46% 34% at 54% 70%,
+      rgba(214, 226, 255, 0.13),
+      rgba(214, 226, 255, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 4, 10, 0.66) 0%,
+      rgba(3, 4, 10, 0.22) 30%,
+      rgba(3, 4, 10, 0) 56%
+    );
 }
 .fx-rotunda .rose {
   position: absolute;
@@ -863,20 +985,54 @@ html:has(.fx-rotunda) body {
   width: 100%;
   height: 100%;
 }
+.fx-rotunda .rose .vein {
+  fill: url(#fx-rotunda-vein);
+}
+.fx-rotunda .rose .metal {
+  fill: none;
+  stroke: url(#fx-rotunda-metal);
+  stroke-width: 15;
+}
+.fx-rotunda .rose .metal.slim {
+  stroke-width: 6;
+}
+.fx-rotunda .rose .groove {
+  fill: none;
+  stroke: rgba(40, 28, 8, 0.75);
+  stroke-width: 5;
+  stroke-dasharray: 2 13.2;
+}
+.fx-rotunda .rose .track {
+  fill: none;
+  stroke: #070919;
+  stroke-width: 30;
+}
+.fx-rotunda .rose .tiles {
+  fill: none;
+  stroke: #1d2458;
+  stroke-width: 38;
+}
+.fx-rotunda .rose .tiles.alt {
+  stroke: #0a0d24;
+}
+.fx-rotunda .rose .tiles.gilt {
+  stroke: #8d6c2e;
+}
 .fx-rotunda .rose .band {
   fill: none;
   stroke: var(--brass);
   stroke-width: 1.6;
 }
-.fx-rotunda .rose .band.thick {
-  stroke-width: 5;
-}
 .fx-rotunda .rose .band.faint {
   stroke-width: 1;
   opacity: 0.45;
 }
+.fx-rotunda .rose .rays line {
+  stroke: rgba(201, 163, 90, 0.4);
+  stroke-width: 1.2;
+}
 .fx-rotunda .rose .marks line {
-  stroke: #d2b06a;
+  stroke: #e2c98f;
   stroke-width: 1.7;
 }
 .fx-rotunda .rose .deg {
@@ -898,29 +1054,35 @@ html:has(.fx-rotunda) body {
   font-size: 58px;
   font-weight: 500;
   text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgba(9, 11, 30, 0.85);
+  stroke-width: 7px;
 }
-.fx-rotunda .rose .p1.lightside {
-  fill: #ecd59b;
+.fx-rotunda .rose .cardinal.north {
+  fill: #ffffff;
 }
-.fx-rotunda .rose .p1.darkside {
-  fill: #8d6c2e;
+.fx-rotunda .rose .lightside {
+  fill: url(#fx-rotunda-facet-a);
 }
-.fx-rotunda .rose .p2.lightside {
-  fill: #c9a35a;
+.fx-rotunda .rose .darkside {
+  fill: url(#fx-rotunda-facet-b);
 }
-.fx-rotunda .rose .p2.darkside {
-  fill: #694d1d;
+.fx-rotunda .rose .p2 {
+  opacity: 0.88;
 }
-.fx-rotunda .rose .p3.lightside {
-  fill: #96763a;
+.fx-rotunda .rose .p3 {
+  opacity: 0.62;
 }
-.fx-rotunda .rose .p3.darkside {
-  fill: #4b3714;
+.fx-rotunda .rose .north .lightside {
+  fill: url(#fx-rotunda-facet-n);
 }
 .fx-rotunda .rose .hub {
-  fill: var(--brass-hi);
+  fill: url(#fx-rotunda-boss);
   stroke: #5d4418;
-  stroke-width: 3;
+  stroke-width: 2.5;
+}
+.fx-rotunda .rose .stud {
+  fill: var(--brass-hi);
 }
 .fx-rotunda .tick {
   position: absolute;
@@ -1928,11 +2090,7 @@ html:has(.fx-rotunda) body {
   --shade: 0.56;
 }
 .fx-rotunda.phone .dome-shell {
-  box-shadow:
-    0 6px 18px 2px rgba(4, 5, 12, 0.7),
-    inset 0 -1.5px 0 rgba(222, 190, 120, 0.7),
-    inset 0 -7px 0 rgba(10, 12, 30, 0.9),
-    inset 0 -8px 0 rgba(201, 163, 90, 0.35);
+  box-shadow: 0 6px 18px 2px rgba(4, 5, 12, 0.7);
 }
 .fx-rotunda.phone .floor-shell {
   box-shadow:
