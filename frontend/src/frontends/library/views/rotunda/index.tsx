@@ -42,7 +42,6 @@ import {
   near,
   roman,
   tierWindow,
-  type Anchor,
   type Dims,
   type Layout,
   type Tier,
@@ -130,21 +129,38 @@ export default function Rotunda() {
     [sorted],
   );
   const prevTiers = useRef<Tier[]>([]);
-  const tiers = useMemo(
-    () =>
-      groups.map((g, t) => {
-        // Whatever stands in front of the viewer stays there when the shelf
-        // is re-ordered, re-measured or its books are turned.
-        const before = prevTiers.current[t];
-        let anchor: Anchor;
-        if (before?.books.length) {
-          const f = frontOf(before, motion.turn);
-          anchor = { id: before.books[f.index].id, angle: f.angle };
+  const tiers = useMemo(() => {
+    const rows = groups.map((g, t) =>
+      layTier(t, focuses[t], g.books, g.arts, layout, dims),
+    );
+    const lap = Math.max(...rows.map((row) => row.lap));
+    const bay = Math.min(...rows.map((row) => row.bay));
+    // Share the plaque bay and spread surplus space between books.
+    for (const row of rows) {
+      const extra = lap - bay - (row.lap - row.bay);
+      row.angle = row.angle.map((angle, i, books) =>
+        angle + (books.length > 1 ? extra * i / (books.length - 1) : 0),
+      );
+      row.lap = lap;
+      row.bay = bay;
+      row.seam = -bay / 2;
+    }
+    // Re-anchor the entire room to the active book on resize or layout change.
+    const active = clamp(Math.round(motion.lift), 0, rows.length - 1);
+    const before = prevTiers.current[active];
+    if (before?.books.length) {
+      const front = frontOf(before, motion.turn);
+      const i = rows[active].books.findIndex(b => b.id === before.books[front.index].id);
+      if (i >= 0) {
+        const offset = front.angle - rows[active].angle[i];
+        for (const row of rows) {
+          row.angle = row.angle.map(angle => angle + offset);
+          row.seam += offset;
         }
-        return layTier(t, focuses[t], g.books, g.arts, layout, dims, anchor);
-      }),
-    [groups, layout, dims, motion],
-  );
+      }
+    }
+    return rows;
+  }, [groups, layout, dims, motion]);
   prevTiers.current = tiers;
   const where = useMemo(() => {
     const map = new Map<string, { t: number; i: number }>();
@@ -576,12 +592,11 @@ export default function Rotunda() {
     const at = where.get(shown.book.id);
     const t = at?.t ?? active;
     const h = Math.round(dims.H * bookArt(shown.book).heightScale);
-    const shift = dims.P * Math.tan(((1.5 - t) * 2.2 * Math.PI) / 180);
     landing = flat
       ? (origin.current ?? landing)
       : {
           x: dims.ox + dims.vw / 2,
-          y: dims.oy + dims.vh / 2 + dims.cy + shift + dims.H * 0.53 - h / 2,
+          y: dims.oy + dims.vh / 2 + dims.cy + dims.H * 0.53 - h / 2,
           h,
           spine: tiers[t].layout === "spines",
         };
@@ -811,12 +826,8 @@ export default function Rotunda() {
       }
       m.step(dt, now);
 
-      const tilt = (1.5 - m.lift) * 2.2 - clamp(m.liftVel, -3, 3) * 0.7;
-      const shift = D.P * Math.tan((tilt * Math.PI) / 180);
       if (ring.current)
         ring.current.style.transform = `translateZ(${D.R}px) translateY(${(-m.lift * D.pitch).toFixed(2)}px) rotateY(${m.turn.toFixed(5)}rad)`;
-      if (cam.current)
-        cam.current.style.transform = `rotateX(${tilt.toFixed(3)}deg)`;
       const lookUp = easeInOut(clamp(1 - m.lift, 0, 1));
       const lookDown = easeInOut(clamp(m.lift - 2, 0, 1));
       if (dome.current)
@@ -907,7 +918,6 @@ export default function Rotunda() {
         const y =
           D.vh / 2 +
           D.cy +
-          shift +
           D.H * 0.53 +
           D.lip +
           10 * D.u +

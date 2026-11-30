@@ -101,7 +101,7 @@ export type Tier = {
   spaced: boolean;
 };
 
-export type Anchor = { id: string; angle: number } | undefined;
+
 
 export function layTier(
   index: number,
@@ -110,7 +110,6 @@ export function layTier(
   arts: BookArt[],
   layout: Layout,
   dims: Dims,
-  anchor: Anchor,
 ): Tier {
   const { u, R } = dims;
   // The plate stands alone in a bay: its own width plus a clear margin on
@@ -139,19 +138,14 @@ export function layTier(
   // The plate sits in the middle of whatever wall is left between the last
   // book and the first one round again.
   const seamAt = (lastEnd + lap) / 2;
-  let offset = 0;
-  if (anchor) {
-    const at = books.findIndex((b) => b.id === anchor.id);
-    if (at >= 0) offset = anchor.angle - angle[at];
-  }
   return {
     index,
     focus,
     books,
     arts,
-    angle: angle.map((a) => a + offset),
+    angle,
     lap: lap / R,
-    seam: seamAt / R + offset,
+    seam: seamAt / R,
     bay: (lap - lastEnd) / R,
     layout,
     spaced: layout === "covers" && gap > dims.coverW * 0.45,
