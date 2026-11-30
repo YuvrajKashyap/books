@@ -403,7 +403,9 @@ const ShelfRow = memo(function ShelfRow({
             (leaving !== null && book.focus !== leaving ? " is-leaving" : "") +
             (outId === book.id ? " is-out" : "");
           const turning = covers || switched;
-          const showJacket = turning || p.x + p.t <= width / 2 + 8;
+          // Leave room for perspective at either end of the shelf.
+          const inset = width * 0.035;
+          const jacketLeft = Math.max(inset, Math.min(p.x - p.cw / 2, width - p.cw - inset));
           const showBack = turning || p.x >= width / 2 - 8;
           const src =
             covers && p.cw >= 130 ? art.front : (art.small ?? art.front);
@@ -422,6 +424,7 @@ const ShelfRow = memo(function ShelfRow({
                   "--cw": p.cw + "px",
                   "--set": p.set + "px",
                   "--i": p.col,
+                  "--peek-x": jacketLeft - p.x - p.t + "px",
                   "--fs": p.fs + "px",
                   "--cloth": art.cloth,
                   "--head": shelfH - boardH - p.h + "px",
@@ -455,8 +458,7 @@ const ShelfRow = memo(function ShelfRow({
                       <span className="glint" />
                       <span className="nook" />
                     </span>
-                    {showJacket && (
-                      <span className="f f-cover">
+                    <span className="f f-cover" onClick={() => onOpen(book.id)}>
                         {src ? (
                           <img
                             src={src}
@@ -468,8 +470,7 @@ const ShelfRow = memo(function ShelfRow({
                           <span className="f-plain">{art.title}</span>
                         )}
                         <span className="glint" ref={copySpineLight} />
-                      </span>
-                    )}
+                    </span>
                     {covers ? (
                       <span className="f f-edge" />
                     ) : (
