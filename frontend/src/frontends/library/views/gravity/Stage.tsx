@@ -169,7 +169,7 @@ export function Stage(props: Props) {
   // a phone a little lower still, as the nav's bar pushes the name down).
   const liftAt = (scrollY: number, h: number) =>
     (1 - smooth(0, 1.1, scrollY / STEP)) *
-    (h * (live.current.lite ? 0.11 : 0.13) + live.current.view.top * 0.5);
+    (h * (live.current.lite ? 0.045 : 0.13) + live.current.view.top * 0.5);
 
   // The moment the shelf arrived, noted during render so the entrance needs
   // no timer and no effect to begin.
@@ -491,7 +491,9 @@ export function Stage(props: Props) {
       // Near the top of the page the far shelves stay out of the name's way.
       const heroT = (1 - smooth(0, 1.1, window.scrollY / STEP)) * (1 - rb);
       const farA = 1500 + 400 * heroT;
-      const farB = 4300 - 1300 * heroT;
+      // A phone's screen is tall and its hero short, so the shelves may run
+      // further back under the name before the fog takes them.
+      const farB = 4300 - (L.lite ? 450 : 1300) * heroT;
 
       // Pointer mass.
       m.px += (m.tx - m.px) * (1 - Math.exp(-dt * 11));

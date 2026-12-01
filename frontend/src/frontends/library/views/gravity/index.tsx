@@ -361,6 +361,16 @@ export default function GravityWell() {
               : undefined
           }
         >
+          {gl && (
+            // One mark per shelf for the page to come to rest on, so a swipe
+            // on a phone always lands with a shelf squarely in front.
+            <div className="gw-snaps" aria-hidden="true">
+              {Array.from({ length: Math.floor(maxS) + 1 }, (_, i) => (
+                <i key={i} style={{ top: i * STEP }} />
+              ))}
+              <i style={{ top: Math.round(maxS * STEP) }} />
+            </div>
+          )}
           <header className="gw-hero">
             <h1 className="gw-name" ref={nameRef}>
               <span>{first}</span> <em>{rest.join(" ")}</em>

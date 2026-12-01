@@ -197,12 +197,14 @@ export function viewFor(w: number, h: number, rail = 0, foot = 0) {
   const narrow = w < 760;
   const P = Math.max(
     600,
-    Math.min(1150, Math.min(free * (narrow ? 1.98 : 0.95), h * 1.3)),
+    Math.min(1150, Math.min(free * (narrow ? 2.05 : 0.95), h * 1.3)),
   );
-  const originY = Math.round(h * 0.6 - foot * 0.75);
+  // A phone stands the scene lower: its nav is a short dock, and the tall
+  // screen above is for the shelves running back.
+  const originY = Math.round(h * (narrow ? 0.72 : 0.6) - foot * 0.75);
   // A quiet margin each side of the near shelf (64px on wide screens),
   // measured inside the free area beside the nav.
-  const rails = w >= 900 || rail > 0 ? 128 : 12;
+  const rails = w >= 900 || rail > 0 ? 128 : 6;
   const nearScale = P / (EYE_H * Math.sin(TILT) + NEAR * Math.cos(TILT));
   const cols = Math.max(
     2,

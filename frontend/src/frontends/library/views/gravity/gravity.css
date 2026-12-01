@@ -1856,3 +1856,31 @@ html:has(.fx-gravity.is-reading) {
 .fx-gravity .gs-shelf.is-spine img {
   object-fit: fill;
 }
+
+/* ---- phones: the page comes to rest on a shelf ----
+   The track carries one mark per shelf. On a touch screen the page snaps to
+   them, so a swipe glides and then lands with a shelf squarely in front,
+   never halfway between two. */
+.fx-gravity .gw-snaps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fx-gravity .gw-snaps i {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  html:has(.fx-gravity.is-gl) {
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.fx-gravity.is-gl) {
+    scroll-snap-type: none;
+  }
+}
