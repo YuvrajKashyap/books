@@ -478,6 +478,27 @@
   opacity: 1;
 }
 
+/* The islands rise into place one after another when the room opens. Their
+   resting state is the default, so nothing depends on this running. */
+@keyframes fx-deck-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+.fx-deck-bar > * {
+  animation: fx-deck-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.fx-deck-bar > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.fx-deck-bar > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.fx-deck-bar > :nth-child(4) {
+  animation-delay: 0.18s;
+}
+
 /* Narrower windows: drop words before dropping controls. */
 @media (max-width: 1580px) {
   .fx-deck-layout button span {

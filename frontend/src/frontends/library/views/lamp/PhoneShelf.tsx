@@ -71,7 +71,8 @@ export function PhoneShelf({
 
   // Books stand as tall as the shelf allows, so a tall phone gets large
   // jackets and a short one still fits everything on one screen.
-  const bookH = clamp(railH - 46, 120, 292);
+  // Face-out covers are capped lower, so more than two fit across the screen.
+  const bookH = clamp(railH - 46, 120, layout === "covers" ? 236 : 292);
   const scale = bookH / 196;
 
   // Many pointer events can arrive inside one frame; the shelf is drawn once.

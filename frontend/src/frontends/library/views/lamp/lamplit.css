@@ -2562,7 +2562,7 @@ html:has(.fx-lamplit.is-reading) {
     display: none;
   }
   .fx-lamplit .pediment {
-    padding-top: 96px;
+    padding-top: 116px;
     padding-bottom: 8px;
   }
 }

@@ -159,6 +159,24 @@
   font-style: normal;
 }
 
+/* The dock rises into place when the room opens. Its resting state is the
+   default, so nothing depends on this running. */
+@keyframes fx-tab-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+.fx-tab-bar > * {
+  animation: fx-tab-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.fx-tab-bar > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+.fx-tab-bar > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+
 /* ---- a room's own instrument: a small pill riding on the dock ---- */
 .fx-tab-slot {
   display: flex;
