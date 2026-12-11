@@ -225,6 +225,14 @@
     "author": "Motivational speaker Zig Ziglar drew on his sales and speaking career. His son Tom worked with him on this account of the methods they taught.",
     "context": "Ziglar came to the lecture circuit through direct sales. Rejection was a routine part of that work, which helps explain his interest in what a salesperson can control before a customer decides."
   },
+  "Brief Answers to the Big Questions|Stephen Hawking": {
+    "id": "2228c8466e94c05c7eede698628fd688",
+    "brief": "Hawking answers ten questions people kept asking him, from the beginning of the universe to the future of intelligence.",
+    "synopsis": "The first questions belong close to his research: how the universe began, what a black hole does and whether time travel makes physical sense. Later chapters turn outward to space settlement, artificial intelligence and the choices people might make about both.\n\nThe change in subject also changes the kind of answer Hawking can offer. A calculation about gravity and a hope for humanity’s future carry different kinds of authority.",
+    "author": "Hawking spent decades answering questions in lectures, interviews and letters. His family and colleagues helped finish this volume after his death, drawing on writing he had assembled.",
+    "context": "Published in 2018, the book brings the public conversations of Hawking’s final years into one place. His daughter Lucy supplies an afterword from the family’s side of those conversations.",
+    "source": "https://www.penguinrandomhouse.com/books/600621/brief-answers-to-the-big-questions-by-stephen-hawking/9781984819192/"
+  },
   "Built to Sell|John Warrillow": {
     "id": "16b794713e5b28768727950315ea06a8",
     "brief": "Could a buyer run your business after you walked away?",
@@ -307,6 +315,14 @@
     "synopsis": "Alongside advice on headlines and research are chapters on running the office and handling an account. A bad relationship with a client can ruin an otherwise good campaign.\n\nOgilvy writes as someone who has to sell the campaign twice, first to a client and then to the client's customers. Much of his advice concerns the evidence each audience will accept.",
     "author": "David Ogilvy published the book in 1963, while running the agency he founded on Madison Avenue. Earlier jobs in sales and audience research shaped his interest in evidence.",
     "context": "The original appeared in 1963 during the expansion of American consumer advertising. A small number of national magazines and broadcasters could put the same message before millions of people."
+  },
+  "Consider Phlebas|Iain M. Banks": {
+    "id": "b50fea04c25b5ed51100cc4d160ef3ab",
+    "brief": "A shapeshifter hunts a fugitive machine intelligence for the side fighting the Culture.",
+    "synopsis": "Horza can assume another person’s appearance. His employers, the Idirans, think that talent might get him onto a forbidden world where a Culture Mind has taken shelter. First he has to survive the company of a pirate crew with much smaller ambitions.\n\nHorza distrusts a civilization that lets machines make its decisions. The closer he gets to his quarry, the harder it becomes to keep his convictions apart from the people he has agreed to serve.",
+    "author": "Banks introduced the Culture through one of its enemies. Horza gives its intelligent machines and material abundance a skeptical first witness.",
+    "context": "This 1987 novel opened the Culture series. Later books return to the Idiran war as history remembered differently by its survivors.",
+    "source": "https://store.orbit-books.co.uk/products/consider-phlebas"
   },
   "Content Inc.|Joe Pulizzi": {
     "id": "d02f264f31e3942fba586fd3ce78d26c",
@@ -466,6 +482,14 @@
     "author": "Daniel Cable teaches organizational behavior at London Business School. The book grows out of research into how people respond when others recognize a specific contribution they have made.",
     "context": "Business schools and employers have often organized feedback around deficiencies. Cable's work on strengths asks what colleagues notice when someone is already doing unusually good work."
   },
+  "Excession|Iain M. Banks": {
+    "id": "76275155964f571db6df7e9624828981",
+    "brief": "A silent black sphere returns to space, and the Culture’s cleverest ships begin keeping secrets from each other.",
+    "synopsis": "The object has done something that should be beyond the Culture’s technology. As ships gather to investigate, each has to guess what the others have already learned. Nearby, a brutal civilization called the Affront sees its own opportunity.\n\nMuch of the intrigue takes place in private messages between ship Minds. A conversation that looks instantaneous to a human can contain an argument, a friendship and the beginnings of a conspiracy.",
+    "author": "Banks often gives Culture ships memorable names and the freedom to act on them. Here their correspondence carries much of the novel, making their quarrels as legible as their extraordinary capabilities.",
+    "context": "The Culture calls this an Outside Context Problem. A civilization accustomed to setting the terms of contact must face something it cannot classify or confidently bargain with.",
+    "source": "https://store.orbit-books.co.uk/products/excession"
+  },
   "Expert Secrets|Russell Brunson": {
     "id": "2958757094ec6e359832a8eb616e7895",
     "brief": "How does someone turn specialist knowledge into something others will pay to learn?",
@@ -479,6 +503,14 @@
     "synopsis": "He divides the book around what he calls fake money, fake teachers and fake assets. These labels belong to his argument about currency and financial education and carry his strong personal views.\n\nKiyosaki groups his objections to monetary policy, investment advice and education under the word fake. Following those distinctions helps readers identify which claims concern institutions and which express his own investment preferences.",
     "author": "Robert Kiyosaki built an education business around Rich Dad Poor Dad. This later book returns to the distrust of conventional financial advice that runs through his work.",
     "context": "The book belongs to the aftermath of the financial crisis, when central-bank intervention and low interest rates attracted a wide audience for critiques of conventional saving."
+  },
+  "Feersum Endjinn|Iain M. Banks": {
+    "id": "d0560ff80347c8172f6fbfbd265bb91c",
+    "brief": "A boy looking for an ant may be better placed to save his world than the king who rules it.",
+    "synopsis": "The inhabitants of Serehfa Fastness live inside an immense structure and can carry on after bodily death in a digital crypt. Now the sky is dimming. While the court fights the Engineers, a scientist waits for a message and a count runs short of lives.\n\nBascule’s part of the story is spelled much as he speaks. Reading his words aloud helps, and his small errand opens doors the powerful have overlooked.",
+    "author": "Banks gives four narrators access to different parts of the same emergency. Bascule’s phonetic voice lets a teller who sounds least official describe machinery almost nobody understands.",
+    "context": "A standalone novel from 1994, it builds a civilization around the maintenance of inherited technology. Even its rulers have forgotten much about the structure they occupy.",
+    "source": "https://store.orbit-books.co.uk/products/feersum-endjinn?variant=43065427820722"
   },
   "Filthy Rich|James Patterson": {
     "id": "f6c87d45d75f064cf099096591e7c76c",
@@ -632,6 +664,14 @@
     "context": "Shopping television gave Greiner an unusual test environment. A demonstration had to communicate a product's purpose quickly, and orders supplied immediate feedback.",
     "source": "https://www.penguinrandomhouse.com/books/234661/invent-it-sell-it-bank-it-by-lori-greiner/9780804176446/"
   },
+  "Inversions|Iain M. Banks": {
+    "id": "e2ba15b8783bc93d500c69084e37b18c",
+    "brief": "A foreign physician and a ruler’s bodyguard make very different choices about whose lives they can change.",
+    "synopsis": "In Haspidus, an apprentice records the work of Vosill, a doctor whose influence at court antagonizes men of higher rank. Across the mountains, DeWar guards a revolutionary leader whose survival rests on a precarious balance of loyalties.\n\nEach household has its gossip, its witnesses and its blind spots. Small discrepancies between what the narrators see and what readers might infer carry much of the story.",
+    "author": "Banks tells this Culture novel almost entirely from ground level. People with no reason to imagine a civilization among the stars supply the evidence about two strangers in their midst.",
+    "context": "The paired courts turn a question familiar from the series into a matter of bedside and household conduct. What does intervention look like to the person receiving it?",
+    "source": "https://store.orbit-books.co.uk/products/inversions"
+  },
   "It Doesn’t Have to Be Crazy at Work|Jason Fried & David Heinemeier Hansson": {
     "id": "b000030b567d698a483b78f2bcb4d462",
     "brief": "Fried and Hansson describe how they run a software company without treating chronic overwork as normal.",
@@ -677,6 +717,14 @@
     "context": "Under Nero, retreating from court did not guarantee safety. An emperor could treat private conduct as political disloyalty. The question of what someone can still call their own carries particular weight in letters written under that government.",
     "source": "https://www.penguinrandomhouse.com/books/832441/letters-from-a-stoic-by-seneca/"
   },
+  "Look to Windward|Iain M. Banks": {
+    "id": "f49b229c2cdb03ea7b7dd97813babbf5",
+    "brief": "Light from a star destroyed in wartime reaches a peaceful orbital eight centuries later.",
+    "synopsis": "On Masaq’, the old catastrophe arrives as a spectacle anyone can look up and see. A Chelgrian composer is preparing a performance for the occasion. A visitor from his home world arrives carrying grief and a mission whose terms even he only partly knows.\n\nBetween rehearsals and formal visits sits another witness, the Mind that runs the orbital. Its memories give the anniversary a meaning no public ceremony can quite accommodate.",
+    "author": "Banks returns to the war behind Consider Phlebas from the vantage point of a survivor. Giving a habitat’s governing intelligence memories of its own makes the cost of war personal even at orbital scale.",
+    "context": "The title comes from the same passage of T. S. Eliot’s The Waste Land as Consider Phlebas. The two novels look across the same war from opposite ends of its history.",
+    "source": "https://store.orbit-books.co.uk/products/look-to-windward"
+  },
   "Lost and Founder|Rand Fishkin": {
     "id": "98e5e7ba68275f21bce77f2ee6f459d0",
     "brief": "Fishkin's memoir follows a venture-backed software company through the years when growth stopped feeling simple.",
@@ -715,6 +763,14 @@
     "author": "Robert Greene drew on biographical research and interviews. His own path through a succession of jobs also informed his interest in how people discover what work suits them.",
     "context": "The book puts historical apprenticeships beside modern careers. In the older examples, access to a workshop, a patron or a laboratory could determine who had the opportunity to practice at all.",
     "source": "https://www.penguinrandomhouse.com/books/302099/mastery-by-robert-greene/9781101601020/"
+  },
+  "Matter|Iain M. Banks": {
+    "id": "b3e4c33f0b54b44f641a4434689939b2",
+    "brief": "A prince flees his father’s murder inside an artificial world whose inhabitants occupy different levels of the same planet.",
+    "synopsis": "On one inhabited layer of Sursamen, a royal succession has gone violently wrong. One brother runs, another stays behind, and their sister Djan Seriy Anaplian must decide what to do from her new life as a Culture agent.\n\nThe siblings have access to radically different powers. A court intrigue that fills one brother’s horizon looks quite different to a sister whose colleagues travel between stars.",
+    "author": "Banks gives political hierarchy a physical form in Sursamen. Its stacked worlds let him tell a succession story and a story of galactic intervention in the very same place.",
+    "context": "Sursamen is a Shellworld, a manufactured planet inherited from ancient builders. The people making claims on its future know only fragments of its past.",
+    "source": "https://store.orbit-books.co.uk/products/matter"
   },
   "Measure What Matters|John Doerr": {
     "id": "eb574b414b870765874f6f56d133d3a1",
@@ -792,6 +848,14 @@
     "source": "https://grahamduncan.blog/whats-going-on-here/",
     "context": "Investment partnerships separate ownership from day-to-day decisions. An allocator sees performance numbers regularly but may learn how a manager behaves under pressure only once in a market cycle."
   },
+  "My Brief History|Stephen Hawking": {
+    "id": "d16447bb6ef1045cb5c18afb0759500d",
+    "brief": "A boy who takes clocks apart grows up to ask how time itself began.",
+    "synopsis": "Hawking remembers building model trains, coasting through Oxford and arriving at Cambridge without a clear research problem. His diagnosis at twenty-one changed what he expected of the years ahead. It also left a young researcher with a very immediate reason to find a problem worth solving.\n\nFamily photographs and short recollections put his marriages, children and scientific bets on the same timeline. Writing a bestseller turns out to be a rather different undertaking from finding an equation.",
+    "author": "Hawking had already told millions of readers about the early universe. In this memoir he gets to describe the student, parent and occasionally reluctant celebrity behind those explanations.",
+    "context": "Published in 2013, the memoir looks back across a career that began when cosmologists still seriously debated whether the universe had a beginning.",
+    "source": "https://www.penguinrandomhouse.com/books/219018/my-brief-history-by-stephen-hawking/"
+  },
   "Nail it Then Scale it|Nathan Furr & Paul Ahlstrom": {
     "id": "63b540d610a0f50e0131c53ad21db179",
     "brief": "Furr and Ahlstrom ask founders to test the problem before building a company around the answer.",
@@ -835,6 +899,14 @@
     "synopsis": "He annotates actual campaigns and compares the demands of print, television and direct mail. The examples show how much information he expected an advertisement to carry.\n\nOgilvy opens up the decisions inside a finished advertisement: the photograph, the headline, the factual claim and the placement. Print reproductions allow a reader to examine what the advice produced.",
     "author": "David Ogilvy wrote this later book after decades running an advertising agency. He could revisit campaigns with both their creative decisions and commercial results in view.",
     "context": "By the 1980s Ogilvy could look back on decades of campaigns in print and on television. The reader sees the craft from an agency whose clients bought scarce space in mass media."
+  },
+  "On the Shoulders of Giants|Stephen Hawking (editor)": {
+    "id": "f7e7bf10cfc3b6a2594ccd2c7bf9b11a",
+    "brief": "Hawking introduces the texts in which five scientists worked out how the heavens move and what motion means.",
+    "synopsis": "The volume puts Copernicus, Galileo, Kepler, Newton and Einstein in the reader’s hands through their own arguments. Between the works, Hawking sketches the lives and disputes that gave each author a reason to question the inherited picture.\n\nReading across them changes what a familiar diagram or equation can mean. An answer that settled a problem for one generation becomes the assumption the next has to examine.",
+    "author": "Hawking serves as editor and commentator. His introductions draw on his work in gravitation, while the sustained mathematical arguments belong to the scientists whose texts he selected.",
+    "context": "The collection spans the change from Earth-centered astronomy to relativity. It preserves the differences in how its authors addressed readers, from dialogue to geometrical proof.",
+    "source": "https://www.hachettebookgroup.com/titles/stephen-hawking/on-the-shoulders-of-giants/9780762416981/"
   },
   "One Up On Wall Street|Peter Lynch": {
     "id": "c89f13f7dee44d31d9b89ce90b0245f0",
@@ -1116,6 +1188,14 @@
     "author": "Kindra Hall worked as a storyteller and speaker before writing for business audiences. Her examples come from the kinds of presentations in which a polished claim often fails to stick.",
     "context": "A brand's customers could increasingly publish their own accounts alongside a company's advertising. Who told a story and what they stood to gain became important parts of how it was heard."
   },
+  "Surface Detail|Iain M. Banks": {
+    "id": "42b930ca38a01948b74d360a4b4c527a",
+    "brief": "A murdered woman returns in a new body while entire civilizations fight over whether the dead can be punished forever.",
+    "synopsis": "Lededje Y’breq wakes aboard a Culture ship a long way from the man who owned her life. She wants to go home on her own terms. At the same time, opponents and defenders of digital Hells are fighting a proxy war whose outcome is supposed to bind both sides.\n\nFor the diplomats, the simulations are a matter of policy. For the minds confined inside them, the suffering continues through every round of negotiations.",
+    "author": "Banks had written often about the freedoms made possible by copying a mind. This novel follows the same premise into the hands of people who want ownership or punishment to outlast death.",
+    "context": "The parallel stories test a distinction on which the war depends: how much separates a simulated battlefield from a real one when the combatants remember what happened there?",
+    "source": "https://store.orbit-books.co.uk/products/surface-detail"
+  },
   "Surrounded By Idiots|Thomas Erikson": {
     "id": "05ac801f816238140cb2366536d6268a",
     "brief": "Erikson uses four colors to discuss the different ways people communicate at work.",
@@ -1189,6 +1269,14 @@
     "author": "Scott Galloway founded businesses and taught marketing at NYU Stern. He draws on both successful ventures and costly mistakes in discussing what founders and employees can realistically control.",
     "context": "Published in 2024, the book addresses an American economy marked by high housing costs and large differences in the value of assets households already own.",
     "source": "https://www.penguinrandomhouse.com/books/730881/the-algebra-of-wealth-by-scott-galloway/"
+  },
+  "The Algebraist|Iain M. Banks": {
+    "id": "b1125b8a301d0ec8bea7f699b7c81b49",
+    "brief": "A scholar of gas-giant life is drafted to find a secret buried in the records of beings who count time by the eon.",
+    "synopsis": "Fassin Taak studies the Dwellers of Nasqueron. To his military superiors, their untidy archives might hold the key to a hidden network of wormholes. To the Dwellers, urgency is a peculiar habit of short-lived visitors.\n\nFassin has learned enough about their customs to ask better questions than an invading fleet. Whether he can get an answer before the fleet arrives is another matter.",
+    "author": "Banks built a setting separate from the Culture for this novel. The Dwellers’ immense lifespans let him make a scholar’s patience an advantage neither an empire nor its enemies can easily copy.",
+    "context": "Here, moving between stars depends on access to wormholes. A dispute about an old document matters because the people who control the routes control which systems can help each other.",
+    "source": "https://store.orbit-books.co.uk/products/the-algebraist"
   },
   "The Algorithm|John McNeill": {
     "id": "a224cdcec052f87c7e0b427b4232c4a6",
@@ -1289,6 +1377,14 @@
     "author": "Eliyahu Goldratt developed the theory of constraints. He wrote the novel with Jeff Cox so readers could reason through the plant's problems before being handed a management rule.",
     "context": "Manufacturers in the 1980s were debating inventory, quality and international competition. Goldratt and coauthor Jeff Cox used a novel so a reader could see a production measure fail before hearing its replacement explained."
   },
+  "The Grand Design|Stephen Hawking & Leonard Mlodinow": {
+    "id": "ec5501b1557fe7bd091e7e060330dbcc",
+    "brief": "Hawking and Mlodinow ask what it would mean for physical laws to explain the existence of a universe.",
+    "synopsis": "The authors begin with the problem of a model: different accounts can describe the same observations, even when they give very different pictures of reality. They carry that idea from familiar motion into quantum histories and cosmology.\n\nTheir proposed answer draws on M-theory and the possibility of many universes. The book lays out the reasoning that leads them there, including why our own universe’s apparent fine-tuning matters to their argument.",
+    "author": "Hawking worked on gravitation and quantum cosmology. Mlodinow trained in theoretical physics and wrote extensively for general readers. The two had already collaborated on A Briefer History of Time.",
+    "context": "Published in 2010, the book entered a long-running debate about what counts as an explanation in cosmology when an experiment cannot simply be repeated with a second universe.",
+    "source": "https://www.penguinrandomhouse.com/books/77018/the-grand-design-by-stephen-hawking-and-leonard-mlodinow/9780553384666/"
+  },
   "The Greatest Salesman in the World|Og Mandino": {
     "id": "ecb14d1a3ebc279bd21e29ccfd820f85",
     "brief": "A young camel boy learns the craft of selling through a set of scrolls.",
@@ -1310,6 +1406,14 @@
     "synopsis": "Bankers arrange loans for states, intervene in panics and eventually encounter governments powerful enough to curb them. The family story runs alongside a history of how banking authority moved between institutions.\n\nChernow treats the Morgan houses as institutions whose power depended on relationships across national borders. The ability of a private banker to coordinate a rescue is itself part of the history that needs explaining.",
     "author": "Ron Chernow worked as a journalist before writing this financial history. Archival research let him follow the people and institutions well beyond the lifetime of J. P. Morgan himself.",
     "context": "The narrative spans a transition from personal partnerships to regulated financial institutions. The creation of the Federal Reserve changed what Americans could reasonably expect a private banker to do in a panic."
+  },
+  "The Hydrogen Sonata|Iain M. Banks": {
+    "id": "997ffe4fe04aa51b37409425f6c1ec1e",
+    "brief": "A musician has days to find a witness before almost everyone she knows leaves the material universe.",
+    "synopsis": "The Gzilt have agreed to Sublime, passing together into another order of existence. As the departure approaches, an attack interrupts the preparations. Vyr Cossont, a reservist with a spectacularly inconvenient string instrument, goes looking for someone old enough to settle a question about her civilization’s beginnings.\n\nCulture ships take an interest. Their immense resources can help Vyr find the witness, but they cannot decide what a people should do with unwelcome knowledge on the eve of leaving.",
+    "author": "Banks made the nearly unplayable sonata Vyr practices a private counterpoint to a civilization’s grand final project. She still has something of her own to finish.",
+    "context": "Published in 2012, this was the last Culture book. Subliming, previously glimpsed from outside, becomes an event with a date, a timetable and unfinished business.",
+    "source": "https://store.orbit-books.co.uk/products/the-hydrogen-sonata"
   },
   "The Innovator’s Dilemma|Clayton M. Christensen": {
     "id": "751c6958b63a8f9d9a66c517d0234c85",
@@ -1421,6 +1525,14 @@
     "author": "Josh Kaufman developed his reading project while working at Procter & Gamble. He expanded it into an alternative course of independent study for people considering business school.",
     "context": "The project began as an independent alternative to a business-school reading list. The cost of formal management education gave readers a reason to ask which parts they could study on their own."
   },
+  "The Player of Games|Iain M. Banks": {
+    "id": "c7843f9666ecd8cac0f14a052040eeed",
+    "brief": "A champion who plays for pleasure enters an empire where winning the national game can make you emperor.",
+    "synopsis": "Gurgeh has almost exhausted the pleasures of competition at home. When the Culture offers him passage to Azad, he finds a game intricate enough to occupy his whole attention. For his opponents, rank and livelihood depend on how well they play.\n\nLearning the rules gives Gurgeh an education in the empire’s social order. It also raises an uncomfortable question about who arranged his invitation and what they expect him to win.",
+    "author": "Banks puts a specialist in games at the center of his second published Culture novel. Gurgeh can read a board long before he learns to read the institutions built around it.",
+    "context": "Azad names both the empire and its game. The premise gives an unusually literal test to the idea that the rules of competition can measure who deserves power.",
+    "source": "https://store.orbit-books.co.uk/products/the-player-of-games"
+  },
   "The Replaceable Founder|Ari Meisel": {
     "id": "55fd165bd7d107d276e8b0623d931cc7",
     "brief": "Meisel asks how a business would operate if its founder could no longer answer every question.",
@@ -1512,6 +1624,22 @@
     "author": "Reid Hoffman co-founded LinkedIn. Ben Casnocha founded a company while still in school. Their different starting points inform a book about working in a changing employment market.",
     "context": "Hoffman co-founded LinkedIn, a company built on making professional connections visible. The book appeared as online profiles and recommendations were changing how employers and candidates found each other.",
     "source": "https://www.penguinrandomhouse.com/books/212453/the-startup-of-you-revised-and-updated-by-reid-hoffman-cofounder-and-chairman-of-linkedin-and-ben-casnocha/"
+  },
+  "The State of the Art|Iain M. Banks": {
+    "id": "221387b87b8efaf3751dc67b34d72c2a",
+    "brief": "A Culture ship visits Earth in 1977 and finds its crew divided over whether to introduce themselves.",
+    "synopsis": "In the title novella, Diziet Sma and her crewmates get close enough to enjoy Earth’s food, arguments and music. One visitor becomes attached to staying. Others look at the same planet and see cruelty on a scale that makes standing aside difficult to defend.\n\nThe novella sits among seven shorter pieces. Their abrupt changes of scale and tone make this a different route into Banks’s fiction from one of his long planetary adventures.",
+    "author": "Banks lets Sma, the Culture agent familiar from Use of Weapons, judge a place the reader knows better than she does. The reversal gives even an ordinary souvenir the weight of evidence.",
+    "context": "Most Culture stories place readers among invented societies. Setting this visit on the actual Cold War Earth gives the question of intervention a recognizable address.",
+    "source": "https://store.orbit-books.co.uk/products/the-state-of-the-art"
+  },
+  "The Universe in a Nutshell|Stephen Hawking": {
+    "id": "4837ad0a57cc94c74228aa0e248a2a59",
+    "brief": "Hawking uses pictures to ask what becomes of space and time when gravity meets quantum mechanics.",
+    "synopsis": "Light cones, curved surfaces and branching histories give the reader something to inspect before the equations would ordinarily begin. Hawking follows those pictures from relativity into black holes, imaginary time and the possibility of extra dimensions.\n\nThe chapters open out from a common starting point, so a reader drawn to time travel can take a different path from one interested in the shape of the cosmos.",
+    "author": "Hawking’s work on radiation from black holes brought together two theories that remain difficult to reconcile. The illustrated format gives him a way to show readers exactly where their accounts of nature begin to pull apart.",
+    "context": "By 2001, proposals involving branes and extra dimensions had become part of the search for quantum gravity. The book records that moment, with conjectures presented alongside more established results.",
+    "source": "https://www.penguinrandomhouse.com/books/77020/the-universe-in-a-nutshell-by-stephen-hawking/9780553802023/"
   },
   "The Value of Debt in Building Wealth|Thomas J. Anderson": {
     "id": "09a4364eae697e34b7be04e586c8a971",
@@ -1622,6 +1750,14 @@
     "author": "Russell Brunson wrote this as the traffic volume of his marketing series. Running ClickFunnels put him close to sellers whose results depended on search engines, ads and mailing lists.",
     "context": "Traffic Secrets followed Brunson's earlier books on sales funnels and messaging. Online sellers had learned how quickly changes to search rankings or social feeds could alter their supply of visitors."
   },
+  "Transition|Iain M. Banks": {
+    "id": "65dbf7ad9ee24d09417bdab395793b7d",
+    "brief": "An organization can slip its agents between parallel Earths. Its defectors want to know who chose the missions.",
+    "synopsis": "Temudjin Oh crosses from one version of the world to another on the Concern’s instructions. It presents itself as a guardian against catastrophe, but its agents see only the local consequences of orders issued elsewhere. Mrs Mulverhill has begun asking what the institution protects.\n\nA dealer, a financier and a patient hiding in hospital enter the story from very different directions. Their accounts gradually reveal what an ordinary life looks like to people with other worlds available.",
+    "author": "Banks published fiction under two versions of his name. This American edition credits Iain M. Banks, while the British edition appeared as Iain Banks.",
+    "context": "This standalone novel appeared in 2009. Its alternate Earths give Banks room to place familiar institutions, political violence and financial power under slightly different rules.",
+    "source": "https://www.hachettebookgroup.com/titles/iain-m-banks/transition/9780316071994/"
+  },
   "Trillion Dollar Coach|Eric Schmidt, Jonathan Rosenberg & Alan Eagle": {
     "id": "138822b6f6496ae9768a64719baa939a",
     "brief": "Colleagues remember the coaching of Bill Campbell, a quiet presence behind several Silicon Valley leaders.",
@@ -1658,6 +1794,14 @@
     "author": "The shelf credits Sharon He. Soundarya Basubramani and immigration attorney Sameer Khedekar wrote the published guide, drawing on immigrant experiences and legal practice.",
     "source": "https://feld.com/archives/2023/07/book-unshackled-a-practical-guide-for-highly-skilled-immigrants-to-thrive-in-the-united-states/",
     "context": "International students often face deadlines set by several institutions at once: a university, an employer and immigration authorities. A historical book entry cannot establish which rules apply to a particular reader today."
+  },
+  "Use of Weapons|Iain M. Banks": {
+    "id": "490afa72b6d6b857844e2a6b2f6bf43a",
+    "brief": "The Culture needs an old soldier back on assignment. His handler knows what he can do, and very little about how he learned.",
+    "synopsis": "Cheradenine Zakalwe has helped decide wars on worlds that scarcely know the Culture is involved. Diziet Sma recruits him again. Behind the immediate assignment runs another sequence of episodes, tracing his earlier life in reverse.\n\nA name, an injury or an ordinary piece of furniture can acquire a second meaning many chapters after it first appears. The two timelines ask the reader to reconsider what Sma thinks she knows about her agent.",
+    "author": "Banks first worked on Zakalwe’s story before the Culture novels began appearing. He credited fellow novelist Ken MacLeod with helping him find the structure that brought it into print.",
+    "context": "Published in 1990, the novel follows the human work behind Special Circumstances, the branch of the Culture entrusted with interventions that its citizens seldom see.",
+    "source": "https://store.orbit-books.co.uk/products/use-of-weapons"
   },
   "What Every Real Estate Investor Needs To Know About Cash Flow|Frank Gallinelli": {
     "id": "7d3757942a786401b21c953b52a37c43",

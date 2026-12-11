@@ -318,6 +318,17 @@
     "source": "https://openlibrary.org/works/OL20403148W",
     "spine": "/bindings/8d147a82e981a3c6.webp"
   },
+  "Brief Answers to the Big Questions|Stephen Hawking": {
+    "cloth": "#051150",
+    "depth": 30,
+    "edition": "https://www.penguinrandomhouse.com/books/600621/brief-answers-to-the-big-questions-by-stephen-hawking/9781984819192/",
+    "file": "/jackets/9781984819192-a162c3afe0.webp",
+    "heightScale": 0.97,
+    "pages": 256,
+    "small": "/shelf-covers/9781984819192-a162c3afe0.webp",
+    "source": "https://images.penguinrandomhouse.com/cover/9781984819192",
+    "spine": "/bindings/595b7e31d260b1d8.webp"
+  },
   "Built to Sell|John Warrillow": {
     "cloth": "#ecf5f9",
     "depth": 23,
@@ -436,6 +447,17 @@
     "small": "/shelf-covers/f825853e534c738c.webp",
     "source": "https://images-na.ssl-images-amazon.com/images/P/190491537X.01.L.jpg",
     "spine": "/bindings/1397456c21c9c67e.webp"
+  },
+  "Consider Phlebas|Iain M. Banks": {
+    "cloth": "#082243",
+    "depth": 34,
+    "edition": "https://store.orbit-books.co.uk/products/consider-phlebas",
+    "file": "/jackets/9780356521633-91ac6a87c6.webp",
+    "heightScale": 0.97,
+    "pages": 528,
+    "small": "/shelf-covers/9780356521633-91ac6a87c6.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521633-original.jpg?v=1768458966",
+    "spine": "/bindings/1f62739b0ed12806.webp"
   },
   "Content Inc.|Joe Pulizzi": {
     "cloth": "#c4bfb3",
@@ -656,6 +678,17 @@
     "source": "https://books.apple.com/us/book/id1521312059",
     "spine": "/bindings/5ee4cc4469757fd6.webp"
   },
+  "Excession|Iain M. Banks": {
+    "cloth": "#010100",
+    "depth": 23,
+    "edition": "https://store.orbit-books.co.uk/products/excession",
+    "file": "/jackets/9780356521671-a7528549e5.webp",
+    "heightScale": 0.97,
+    "pages": 464,
+    "small": "/shelf-covers/9780356521671-a7528549e5.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521671-original.jpg?v=1765003340",
+    "spine": "/bindings/637733544d2f6031.webp"
+  },
   "Expert Secrets|Russell Brunson": {
     "cloth": "#5f6474",
     "depth": 32,
@@ -677,6 +710,17 @@
     "small": "/shelf-covers/9adf627804040603.webp",
     "source": "https://openlibrary.org/works/OL20639729W",
     "spine": "/bindings/53ef829b509f86a6.webp"
+  },
+  "Feersum Endjinn|Iain M. Banks": {
+    "cloth": "#0b0101",
+    "depth": 29,
+    "edition": "https://store.orbit-books.co.uk/products/feersum-endjinn?variant=43065427820722",
+    "file": "/jackets/9780356521749-98cb7f2a67.webp",
+    "heightScale": 0.97,
+    "pages": 288,
+    "small": "/shelf-covers/9780356521749-98cb7f2a67.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521749-original.jpg?v=1770803947",
+    "spine": "/bindings/9254d7a376013f2a.webp"
   },
   "Filthy Rich|James Patterson": {
     "cloth": "#171613",
@@ -896,6 +940,17 @@
     "source": "https://openlibrary.org/works/OL16813554W",
     "spine": "/bindings/e7914e0dfd288f51.webp"
   },
+  "Inversions|Iain M. Banks": {
+    "cloth": "#0b0a0b",
+    "depth": 32,
+    "edition": "https://store.orbit-books.co.uk/products/inversions",
+    "file": "/jackets/9780356521688-12850baae2.webp",
+    "heightScale": 0.97,
+    "pages": 416,
+    "small": "/shelf-covers/9780356521688-12850baae2.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521688-original.jpg?v=1763535337",
+    "spine": "/bindings/366f1e1a18d5edeb.webp"
+  },
   "It Doesn’t Have to Be Crazy at Work|Jason Fried & David Heinemeier Hansson": {
     "cloth": "#342f31",
     "depth": 28,
@@ -960,6 +1015,17 @@
     "source": "https://openlibrary.org/works/OL102290W",
     "spine": "/bindings/6bae3d58b3e6ea85.webp"
   },
+  "Look to Windward|Iain M. Banks": {
+    "cloth": "#090620",
+    "depth": 35,
+    "edition": "https://store.orbit-books.co.uk/products/look-to-windward",
+    "file": "/jackets/9780356521695-752f4d9f91.webp",
+    "heightScale": 0.97,
+    "pages": 416,
+    "small": "/shelf-covers/9780356521695-752f4d9f91.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521695-original.jpg?v=1764917307",
+    "spine": "/bindings/f410f9444903f741.webp"
+  },
   "Lost and Founder|Rand Fishkin": {
     "cloth": "#245658",
     "depth": 25,
@@ -1014,6 +1080,17 @@
     "small": "/shelf-covers/9c961844aff41330.webp",
     "source": "https://covers.openlibrary.org/b/isbn/9780143124177-L.jpg",
     "spine": "/bindings/58eb879e0afdea1f.webp"
+  },
+  "Matter|Iain M. Banks": {
+    "cloth": "#590b2e",
+    "depth": 21,
+    "edition": "https://store.orbit-books.co.uk/products/matter",
+    "file": "/jackets/9780356521701-fadb1ab97a.webp",
+    "heightScale": 0.97,
+    "pages": 608,
+    "small": "/shelf-covers/9780356521701-fadb1ab97a.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521701-original.jpg?v=1757470281",
+    "spine": "/bindings/4c376888b305f95d.webp"
   },
   "Measure What Matters|John Doerr": {
     "cloth": "#e0e0e0",
@@ -1134,6 +1211,17 @@
     "small": "/shelf-covers/99c363a76428ad19.webp",
     "spine": "/bindings/f37c70558d377b85.webp"
   },
+  "My Brief History|Stephen Hawking": {
+    "cloth": "#060606",
+    "depth": 27,
+    "edition": "https://www.penguinrandomhouse.com/books/219018/my-brief-history-by-stephen-hawking/",
+    "file": "/jackets/9780345535283-7d9c8db143.webp",
+    "heightScale": 0.97,
+    "pages": 144,
+    "small": "/shelf-covers/9780345535283-7d9c8db143.webp",
+    "source": "https://images.penguinrandomhouse.com/cover/9780345535283",
+    "spine": "/bindings/d21a895befcf603a.webp"
+  },
   "Nail it Then Scale it|Nathan Furr & Paul Ahlstrom": {
     "cloth": "#4f4b4c",
     "depth": 32,
@@ -1199,6 +1287,17 @@
     "small": "/shelf-covers/519ce6f3c949d4b1.webp",
     "source": "https://openlibrary.org/works/OL3346506W",
     "spine": "/bindings/5e9a34d2150a2ec6.webp"
+  },
+  "On the Shoulders of Giants|Stephen Hawking (editor)": {
+    "cloth": "#000000",
+    "depth": 21,
+    "edition": "https://www.hachettebookgroup.com/titles/stephen-hawking/on-the-shoulders-of-giants/9780762416981/",
+    "file": "/jackets/9780762416981-22f63d75e6.webp",
+    "heightScale": 0.97,
+    "pages": 1280,
+    "small": "/shelf-covers/9780762416981-22f63d75e6.webp",
+    "source": "https://www.hachettebookgroup.com/wp-content/uploads/2017/09/9780762416981.jpg",
+    "spine": "/bindings/e059ecc934f8aa8f.webp"
   },
   "One Up On Wall Street|Peter Lynch": {
     "cloth": "#262824",
@@ -1599,6 +1698,17 @@
     "source": "https://openlibrary.org/works/OL20857089W",
     "spine": "/bindings/dfe35702d0617b12.webp"
   },
+  "Surface Detail|Iain M. Banks": {
+    "cloth": "#08090a",
+    "depth": 23,
+    "edition": "https://store.orbit-books.co.uk/products/surface-detail",
+    "file": "/jackets/9780356521718-bc32065b73.webp",
+    "heightScale": 0.97,
+    "pages": 640,
+    "small": "/shelf-covers/9780356521718-bc32065b73.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521718-original.jpg?v=1757211363",
+    "spine": "/bindings/f9a26ca62e8d8ade.webp"
+  },
   "Surrounded By Idiots|Thomas Erikson": {
     "cloth": "#ddd7cd",
     "depth": 25,
@@ -1708,6 +1818,17 @@
     "small": "/shelf-covers/8d97882ecc881e7f.webp",
     "source": "https://openlibrary.org/works/OL43733858W",
     "spine": "/bindings/c6b8e9bdb4558ba4.webp"
+  },
+  "The Algebraist|Iain M. Banks": {
+    "cloth": "#041c19",
+    "depth": 25,
+    "edition": "https://store.orbit-books.co.uk/products/the-algebraist",
+    "file": "/jackets/9780356521756-5138a536b7.webp",
+    "heightScale": 0.97,
+    "pages": 544,
+    "small": "/shelf-covers/9780356521756-5138a536b7.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521756-original.jpg?v=1767076528",
+    "spine": "/bindings/3a07484652cdd301.webp"
   },
   "The Algorithm|John McNeill": {
     "cloth": "#d53322",
@@ -1850,6 +1971,17 @@
     "source": "https://covers.openlibrary.org/b/isbn/9780884271956-L.jpg",
     "spine": "/bindings/8eec520dbd311dde.webp"
   },
+  "The Grand Design|Stephen Hawking & Leonard Mlodinow": {
+    "cloth": "#030304",
+    "depth": 35,
+    "edition": "https://www.penguinrandomhouse.com/books/77018/the-grand-design-by-stephen-hawking-and-leonard-mlodinow/9780553384666/",
+    "file": "/jackets/9780553384666-d5ec5fb79e.webp",
+    "heightScale": 0.97,
+    "pages": 208,
+    "small": "/shelf-covers/9780553384666-d5ec5fb79e.webp",
+    "source": "https://images.penguinrandomhouse.com/cover/9780553384666",
+    "spine": "/bindings/469b84b6d30af27f.webp"
+  },
   "The Greatest Salesman in the World|Og Mandino": {
     "cloth": "#7079b1",
     "depth": 20,
@@ -1882,6 +2014,17 @@
     "small": "/shelf-covers/e8b17ef4bac8131b.webp",
     "source": "https://openlibrary.org/works/OL2665180W",
     "spine": "/bindings/1af8e3701a409cd4.webp"
+  },
+  "The Hydrogen Sonata|Iain M. Banks": {
+    "cloth": "#171b1a",
+    "depth": 34,
+    "edition": "https://store.orbit-books.co.uk/products/the-hydrogen-sonata",
+    "file": "/jackets/9780356521725-a6d5dad890.webp",
+    "heightScale": 0.97,
+    "pages": 640,
+    "small": "/shelf-covers/9780356521725-a6d5dad890.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521725-original.jpg?v=1770803958",
+    "spine": "/bindings/4cbb01117231dbd3.webp"
   },
   "The Innovator’s Dilemma|Clayton M. Christensen": {
     "cloth": "#686976",
@@ -2046,6 +2189,17 @@
     "source": "https://covers.openlibrary.org/b/isbn/9781591845577-L.jpg",
     "spine": "/bindings/823306f4f7d54ba9.webp"
   },
+  "The Player of Games|Iain M. Banks": {
+    "cloth": "#000000",
+    "depth": 23,
+    "edition": "https://store.orbit-books.co.uk/products/the-player-of-games",
+    "file": "/jackets/9780356521640-12ad317bd7.webp",
+    "heightScale": 0.97,
+    "pages": 400,
+    "small": "/shelf-covers/9780356521640-12ad317bd7.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521640-original.jpg?v=1763466011",
+    "spine": "/bindings/a3f2ed1f9cb1da4e.webp"
+  },
   "The Replaceable Founder|Ari Meisel": {
     "cloth": "#d36668",
     "depth": 22,
@@ -2186,6 +2340,28 @@
     "small": "/shelf-covers/96228fb8dcfc680b.webp",
     "source": "https://covers.openlibrary.org/b/isbn/9780307888907-L.jpg",
     "spine": "/bindings/eb989a7ebe537ecc.webp"
+  },
+  "The State of the Art|Iain M. Banks": {
+    "cloth": "#062d3a",
+    "depth": 29,
+    "edition": "https://store.orbit-books.co.uk/products/the-state-of-the-art",
+    "file": "/jackets/9780356521664-4cea1450a5.webp",
+    "heightScale": 0.97,
+    "pages": 224,
+    "small": "/shelf-covers/9780356521664-4cea1450a5.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521664-original.jpg?v=1765003277",
+    "spine": "/bindings/6e06e70a06d657b2.webp"
+  },
+  "The Universe in a Nutshell|Stephen Hawking": {
+    "cloth": "#010101",
+    "depth": 30,
+    "edition": "https://www.penguinrandomhouse.com/books/77020/the-universe-in-a-nutshell-by-stephen-hawking/9780553802023/",
+    "file": "/jackets/9780553802023-595cfdba78.webp",
+    "heightScale": 0.97,
+    "pages": 224,
+    "small": "/shelf-covers/9780553802023-595cfdba78.webp",
+    "source": "https://images.penguinrandomhouse.com/cover/9780553802023",
+    "spine": "/bindings/17ce52918dc5d88f.webp"
   },
   "The Value of Debt in Building Wealth|Thomas J. Anderson": {
     "cloth": "#1b694a",
@@ -2339,6 +2515,17 @@
     "source": "https://openlibrary.org/works/OL20924912W",
     "spine": "/bindings/d594dcd5896fcfa9.webp"
   },
+  "Transition|Iain M. Banks": {
+    "cloth": "#000000",
+    "depth": 30,
+    "edition": "https://www.hachettebookgroup.com/titles/iain-m-banks/transition/9780316071994/",
+    "file": "/jackets/9780316071994-0284c2b9ab.webp",
+    "heightScale": 0.97,
+    "pages": 432,
+    "small": "/shelf-covers/9780316071994-0284c2b9ab.webp",
+    "source": "https://www.hachettebookgroup.com/wp-content/uploads/2017/06/9780316071994.jpg",
+    "spine": "/bindings/81594323c5528a72.webp"
+  },
   "Trillion Dollar Coach|Eric Schmidt, Jonathan Rosenberg & Alan Eagle": {
     "cloth": "#2e6faf",
     "depth": 35,
@@ -2391,6 +2578,17 @@
     "heightScale": 0.982,
     "small": "/shelf-covers/53a68a493d8e27c5.webp",
     "spine": "/bindings/0f67a4489af4f212.webp"
+  },
+  "Use of Weapons|Iain M. Banks": {
+    "cloth": "#0e011a",
+    "depth": 25,
+    "edition": "https://store.orbit-books.co.uk/products/use-of-weapons",
+    "file": "/jackets/9780356521657-a2ecef1019.webp",
+    "heightScale": 0.97,
+    "pages": 432,
+    "small": "/shelf-covers/9780356521657-a2ecef1019.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521657-original.jpg?v=1768633016",
+    "spine": "/bindings/61e6e38a3b5e8eb1.webp"
   },
   "What Every Real Estate Investor Needs To Know About Cash Flow|Frank Gallinelli": {
     "cloth": "#c0c4db",
