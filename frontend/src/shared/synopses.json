@@ -272,6 +272,14 @@
     "context": "Software founders could buy tools and hire remotely while remaining personally responsible for every decision. The book addresses that bottleneck in small owner-led companies.",
     "source": "https://www.penguinrandomhouse.com/books/692744/buy-back-your-time-by-dan-martell/"
   },
+  "Caesar and Christ|Will Durant": {
+    "id": "50066637a60d0a284d02a1cab3f380dc",
+    "brief": "Rome conquered a Mediterranean empire with the institutions of a city. Could those institutions govern what it won?",
+    "synopsis": "Durant follows Roman families, soldiers and landowners through the Republic’s expansion. Victories abroad bring wealth and captives home, altering who owns the land and whose promises a soldier can afford to trust.\n\nOnce the emperors take power, a second history gathers pace. Christian congregations spread along routes held together by Rome, and the state that periodically persecuted them eventually convenes their bishops.",
+    "author": "Durant gives the history of belief as much space in his conception of Rome as the history of government. His paired subjects meet in a practical question about where a Roman owes allegiance.",
+    "context": "Volume III ends in 325, when Constantine summoned the Council of Nicaea. The empire was still very much alive when the bishops met to settle a dispute about the nature of Christ.",
+    "source": "https://www.simonandschuster.com/books/Caesar-and-Christ/Will-Durant/The-Story-of-Civilization/9781451647600"
+  },
   "Can’t Hurt Me|David Goggins": {
     "id": "f4f2a8e86cb7e8e395c9d3d22ed1541c",
     "brief": "Goggins recounts the training, failures and endurance races through which he remade his life.",
@@ -944,6 +952,14 @@
     "author": "British economist John Kay reviewed equity markets for the UK government after the financial crisis. That work informed his interest in the chain of intermediaries handling other people's money.",
     "context": "The 2008 banking crisis made the distinction between useful financial services and transactions among financial firms an urgent political question in Britain and elsewhere."
   },
+  "Our Oriental Heritage|Will Durant": {
+    "id": "51bb73c220a26ecfac59b210255df785",
+    "brief": "What has to happen before a community can afford to keep a poet, a priest or a full-time astronomer?",
+    "synopsis": "Will Durant begins with the work of feeding people, protecting what they produce and passing knowledge to children. From those everyday arrangements he builds an account of how cities, laws, religions and the arts took shape.\n\nIn Egypt and the ancient Near East, a calendar can serve a farmer, a temple and a tax collector at once. As the narrative moves through India, China and Japan, the reader can follow the different uses societies found for the same human inventions.",
+    "author": "Durant had made a living explaining philosophy to general readers. For this first volume he widened his subject to include the material arrangements that gave thinkers time to think. Ariel Durant helped organize the research.",
+    "context": "Volume I appeared in 1935. Its title reflects the vocabulary of the period, grouping under one heading societies that developed over widely different spans of time.",
+    "source": "https://www.simonandschuster.com/books/Our-Oriental-Heritage/Will-Durant/The-Story-of-Civilization/9781451646689"
+  },
   "Outliers|Malcolm Gladwell": {
     "id": "96f7c7c409627d791b3bfeaa16696312",
     "brief": "Gladwell examines the opportunities hidden inside stories of individual success.",
@@ -1119,6 +1135,14 @@
     "context": "Brown wrote after her research and public talks had brought vulnerability into everyday discussions of leadership. The book turns to the less celebrated period after a setback.",
     "source": "https://www.penguinrandomhouse.com/books/234211/rising-strong-by-brene-brown-phd-msw/"
   },
+  "Rousseau and Revolution|Will & Ariel Durant": {
+    "id": "55d54c40b943d0b3bb2a24ad28594332",
+    "brief": "Rousseau won a prize by asking whether Europe’s proudest cultural achievements had made its people any better.",
+    "synopsis": "The Durants follow the quarrel that opened between Rousseau and fellow writers of the Enlightenment. His doubts about the virtues of polished society led him into intimate territory, from how parents raise children to what a person owes a community.\n\nThe scene widens to courts and cities across Europe. While readers debated freedom and equality, the French monarchy faced an increasingly urgent question about who would pay its bills.",
+    "author": "Will and Ariel Durant received the 1968 Pulitzer Prize for General Nonfiction for this volume. Its central dispute had occupied them for years, and they returned to the question of progress in The Lessons of History.",
+    "context": "Volume X brings the series to 1789. The French Revolution lies at the edge of the book, leaving room to encounter Rousseau’s ideas before later political movements claimed them.",
+    "source": "https://www.simonandschuster.com/books/Rousseau-and-Revolution/Will-Durant/The-Story-of-Civilization/9781451647679"
+  },
   "Sapiens|Yuval Noah Harari": {
     "id": "b0a524d7eb47f8d96bd5366a2f3ab77c",
     "brief": "Harari tells a history of humanity through changes in what large groups can believe and do together.",
@@ -1254,6 +1278,46 @@
     "author": "Richard Koch worked as a management consultant and investor. He adapted an observation associated with economist Vilfredo Pareto into a practical guide to allocating time and resources.",
     "context": "The name refers to economist Vilfredo Pareto. Later work on quality control and management used similar observations about concentration, even in settings where the proportions were nowhere near exactly eighty and twenty.",
     "source": "https://www.penguinrandomhouse.com/books/94579/the-8020-principle-expanded-and-updated-by-richard-koch/"
+  },
+  "The Age of Faith|Will Durant": {
+    "id": "6cb78990489543f8c88c747c650b8706",
+    "brief": "A Greek philosophical text passes through several languages and religions on its way to a medieval European classroom.",
+    "synopsis": "Durant follows Christian, Muslim and Jewish communities from the age of Constantine to the world of Dante. The geography keeps shifting as political and intellectual life gathers around Constantinople, Baghdad, Córdoba and Paris.\n\nOne connecting thread is the career of Aristotle. Translation, commentary and fierce disagreement give his work a place in debates about what reason can establish and where revelation begins.",
+    "author": "Ariel Durant began gathering research material herself during work on this volume, after years of sorting and classifying it. Her growing interest in medieval life helped change the way the couple worked together.",
+    "context": "Volume IV spans 325 to 1300. Following several traditions side by side makes it possible to see how a period of political fragmentation in one region could coincide with a flourishing of scholarship in another.",
+    "source": "https://www.simonandschuster.com/books/The-Age-of-Faith/Will-Durant/The-Story-of-Civilization/9781451647617"
+  },
+  "The Age of Louis XIV|Will & Ariel Durant": {
+    "id": "b412dd419b81737ca8e77cf0b162a9d1",
+    "brief": "Versailles made royal power visible in every detail, down to who could watch the king get dressed.",
+    "synopsis": "The Durants follow the making of Louis XIV’s court and the wars that strained the royal treasury. Proximity to the king becomes a currency. A room, a title or an invitation can make a noble family dependent on the monarch it might once have defied.\n\nAcross the Channel, England executes one king and later puts limits on another. Beyond both courts, Newton and Spinoza pursue questions about the laws that govern the world.",
+    "author": "Will and Ariel Durant give the reign its own cultural history. Putting Molière’s dependence on royal protection beside the battles over his plays shows how much freedom an artist could draw from a patron, and how easily it could disappear.",
+    "context": "Volume VIII spans 1648 to 1715. The same decades that produced the palace at Versailles saw English arguments over the powers of Parliament become a matter of European consequence.",
+    "source": "https://www.simonandschuster.com/books/The-Age-of-Louis-XIV/Will-Durant/The-Story-of-Civilization/9781451647655"
+  },
+  "The Age of Napoleon|Will & Ariel Durant": {
+    "id": "161a8719ea2088aa574f1e6572bdc2bf",
+    "brief": "What survived of the French Revolution once a former artillery officer crowned himself emperor?",
+    "synopsis": "The Durants begin in 1789 with a monarchy running out of options. They follow the rise of a general whose armies carried changes in law and administration across Europe along with the costs of occupation.\n\nThe Civil Code and the invasion of Russia suggest different ways of measuring Napoleon’s reach. One reorganized ordinary affairs of property and family. The other exposed how far an army could travel before its supply lines gave out.",
+    "author": "Will and Ariel Durant published this final installment in 1975, forty years after the first volume appeared. They brought the series to a close with a Europe that had spent a generation trying to put its political ideas into practice.",
+    "context": "Volume XI ends in 1815. At Vienna, the powers drawing Europe’s new borders had to decide which parts of the old order they could restore after a quarter century of revolution and war.",
+    "source": "https://www.simonandschuster.com/books/The-Age-of-Napoleon/Will-Durant/The-Story-of-Civilization/9781451647686"
+  },
+  "The Age of Reason Begins|Will & Ariel Durant": {
+    "id": "b1f07692f3a1a7700986867088aaa629",
+    "brief": "While Europe fought over faith, Montaigne, Galileo and Descartes tried out different ways of living with doubt.",
+    "synopsis": "The Durants move between the playhouses of Elizabethan England, the wars of religion and the rooms where natural philosophers worked. Montaigne turns his curiosity on his own habits. Galileo trains a telescope on a sky whose arrangement seems settled.\n\nWhat should a person do when observation contradicts a respected authority? A private essay, a public demonstration and a trial give the question very different stakes.",
+    "author": "This seventh volume was the first to carry Ariel Durant’s name beside Will’s on the title page. She had worked on the series for decades, first organizing material and later researching and writing parts of the history.",
+    "context": "Volume VII begins in 1558 and closes in 1648 with the end of the Thirty Years’ War. The new habits of inquiry developed within a Europe still violently divided over religion.",
+    "source": "https://www.simonandschuster.com/books/The-Age-of-Reason-Begins/Will-Durant/The-Story-of-Civilization/9781451647648"
+  },
+  "The Age of Voltaire|Will & Ariel Durant": {
+    "id": "e6f2c097f9640c9a5ef87bdd81653fa1",
+    "brief": "Voltaire came home from England with a dangerous literary device, a flattering description of another country.",
+    "synopsis": "The Durants follow writers who made philosophy a public argument in the first half of the eighteenth century. Voltaire’s accounts of English religion, commerce and science gave French readers a way to judge their own institutions by comparison.\n\nIdeas traveled through salons, letters and the book trade. The risk of censorship gave a practical edge to questions of style. A joke could carry an argument across a border that a direct accusation might never cross.",
+    "author": "Will Durant had given Voltaire a chapter in The Story of Philosophy. Here the Durants can follow the network of printers, friends, rivals and protectors that helped make a writer into a European public figure.",
+    "context": "Volume IX covers western Europe from 1715 to 1756. Newton’s physics and Locke’s account of knowledge were crossing the Channel just as French readers were finding new venues for discussing them.",
+    "source": "https://www.simonandschuster.com/books/The-Age-of-Voltaire/Will-Durant/The-Story-of-Civilization/9781451647662"
   },
   "The Alchemist|Paulo Coelho": {
     "id": "03acd5b84563cefa90b0535b6a3c5a6b",
@@ -1444,6 +1508,22 @@
     "author": "Eric Ries co-founded IMVU and drew on its early experiments. He developed the book while bringing ideas from lean manufacturing into conversations among software founders.",
     "context": "By 2011 a web company could release a change, observe customers using it, and undo it within days. Manufacturers had developed lean methods around physical inventory. For software founders, months of work on an unwanted feature could be the more costly inventory."
   },
+  "The Lessons of History|Will & Ariel Durant": {
+    "id": "c3c988e48038e05254a2976908560471",
+    "brief": "After ten volumes of history, the Durants ask which patterns they would trust enough to call lessons.",
+    "synopsis": "Will and Ariel Durant put the chronology aside and return to a handful of questions. Does wealth always gather in fewer hands? Can a society keep its freedoms when its members want greater equality? What would count as progress across several thousand years?\n\nTheir chapter on economics traces a recurrent bargain. As fortunes accumulate, those who hold them can surrender part through reform or risk losing much more in an upheaval. The Durants invite the reader to test that proposition against the next example.",
+    "author": "The Durants wrote this short book while taking stock of their work on The Story of Civilization. The distance between their enormous research files and these compressed judgments is part of the pleasure of reading it.",
+    "context": "The book appeared in 1968, the year Rousseau and Revolution won the Pulitzer Prize. The Durants still had one more volume to write, on the aftermath of the French Revolution.",
+    "source": "https://www.simonandschuster.com/books/The-Lessons-of-History/Will-Durant/9781439149959"
+  },
+  "The Life of Greece|Will Durant": {
+    "id": "79322cf4fa9b631cb3c0ae5917b2b460",
+    "brief": "What did it cost a small group of Greek cities to sustain their extraordinary public life?",
+    "synopsis": "Durant moves from the Aegean world of the early palaces to the rival cities of Athens and Sparta. In Athens he follows a citizen from the assembly to the theater, where the choices made in public could return as tragedy.\n\nWho had the time to attend either gathering? The answer leads into the households, workshops and slave labor behind civic freedom. The final chapters follow Greek culture beyond the city-state as Alexander’s successors divide his conquests.",
+    "author": "Durant had introduced many readers to Plato and Aristotle in The Story of Philosophy. Here he reconstructs the cities in which their arguments about government had immediate, sometimes dangerous consequences.",
+    "context": "Volume II follows Greek life well past the height of Athens. Alexandria and other centers of scholarship grew in importance as political power passed to kingdoms and eventually to Rome.",
+    "source": "https://www.simonandschuster.com/books/The-Life-of-Greece/Will-Durant/The-Story-of-Civilization/9781451647587"
+  },
   "The Little Book That Beats the Market|Joel Greenblatt": {
     "id": "899ab8e343448d8f6a4959b192849e16",
     "brief": "Greenblatt offers a simple screen for finding profitable companies at relatively low prices.",
@@ -1532,6 +1612,22 @@
     "author": "Banks puts a specialist in games at the center of his second published Culture novel. Gurgeh can read a board long before he learns to read the institutions built around it.",
     "context": "Azad names both the empire and its game. The premise gives an unusually literal test to the idea that the rules of competition can measure who deserves power.",
     "source": "https://store.orbit-books.co.uk/products/the-player-of-games"
+  },
+  "The Reformation|Will Durant": {
+    "id": "eaf1aa53370ecc2338d75efc5a052b0b",
+    "brief": "How did a dispute over the authority of the Church reach so far into the schoolroom, the marriage bed and the treasury?",
+    "synopsis": "Durant starts with critics of the medieval Church long before Luther. By the time reform reaches the German states, a quarrel about salvation has become entangled with the interests of princes, printers and towns.\n\nEngland and Geneva offer sharply different answers to the question of who should govern religious life. Behind each answer lies the practical work of choosing ministers, paying for worship and deciding which disagreements a community will tolerate.",
+    "author": "Durant had studied for the priesthood before leaving the seminary. His account gives attention to the substance of religious disputes as well as the political opportunities they created.",
+    "context": "Volume VI runs from 1300 to 1564. Its opening chapters overlap with The Renaissance, putting the papal court under scrutiny from the perspective of the people asked to support it.",
+    "source": "https://www.simonandschuster.com/books/The-Reformation/Will-Durant/The-Story-of-Civilization/9781451647631"
+  },
+  "The Renaissance|Will Durant": {
+    "id": "4f2440188f477a6bcbfa2f2b3ef89b46",
+    "brief": "Who paid for the beauty of Renaissance Italy, and what did they expect to get for their money?",
+    "synopsis": "Durant travels from Petrarch’s recovery of the classical past into the competing workshops and courts of Florence, Venice, Milan and Rome. A banker can endow a chapel, a pope can rebuild a city, and an artist can play one patron against another.\n\nMichelangelo’s uneasy dealings with Julius II bring those interests into a single room. The man who has the money and the man who knows what to do with the marble each have a project of their own.",
+    "author": "Durant chose to spend a whole volume in Italy. Moving from city to city lets him place artists alongside the merchants, princes and churchmen who gave them work.",
+    "context": "Volume V covers 1304 to 1576. The next volume turns the clock back to the same centuries in northern Europe, where arguments over the wealth and authority of the Church were taking another course.",
+    "source": "https://www.simonandschuster.com/books/The-Renaissance/Will-Durant/The-Story-of-Civilization/9781451647624"
   },
   "The Replaceable Founder|Ari Meisel": {
     "id": "55fd165bd7d107d276e8b0623d931cc7",

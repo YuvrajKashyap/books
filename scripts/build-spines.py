@@ -24,6 +24,15 @@ directed = {
     "100M Offers": ("#512279", "#fff5de", "#edbb42", "impact", 24),
     "The Millionaire Fastlane": ("#16223a", "#fff4d8", "#b79b55", "ARIALNBI", 34),
     "The Startup of You": ("#eeeae0", "#2d3439", "#4491a3", "bahnschrift", 22),
+    "The Lessons of History": ("#171718", "#74c9e8", "#efc36a", "georgiab", 12),
+}
+
+# Simon & Schuster's matching Story of Civilization jackets use numbered roundels.
+volumes = {
+    "9781451646689": "I", "9781451647587": "II", "9781451647600": "III",
+    "9781451647617": "IV", "9781451647624": "V", "9781451647631": "VI",
+    "9781451647648": "VII", "9781451647655": "VIII", "9781451647662": "IX",
+    "9781451647679": "X", "9781451647686": "XI",
 }
 
 def luminance(rgb):
@@ -55,6 +64,10 @@ for key, jacket in jackets.items():
     font = ("georgiab","ARIALNB","bahnschrift","palab","impact","georgiai")[seed % 6]
     depth = 20 + seed % 16
     if title in directed: base, ink, accent, font, depth = directed[title]
+    volume = volumes.get(Path(jacket["file"]).stem.split("-")[0])
+    if volume:
+        base, ink, font = jacket["cloth"], "#121012", "georgiab"
+        accent = ink
     # The shelf derives physical thickness from page count and height from
     # the edition scale. Typeset at that aspect ratio before mapping the
     # finished binding edge-to-edge onto its 3D face.
@@ -66,11 +79,16 @@ for key, jacket in jackets.items():
     art = Image.new("RGB",(w,h),base)
     draw = ImageDraw.Draw(art)
     # Two small foil rules finish the foot without printing a cropped jacket fragment.
-    cap = 24 + seed % 23
+    cap = 126 if volume else 24 + seed % 23
     margin = max(5, round(h * .12))
     draw.line((w-cap, margin, w-cap, h-margin), fill=ink, width=2)
     draw.line((w-cap+6, margin, w-cap+6, h-margin), fill=accent, width=3)
-    if seed % 3 == 0:
+    if volume:
+        center = (w - 58, h // 2)
+        draw.ellipse((w - 104, center[1] - 46, w - 12, center[1] + 46), fill=ink)
+        draw.text(center, volume, fill="#fff6df", font=fitted(volume, "georgia", 43, 75), anchor="mm")
+        draw.rectangle((0, 0, 8, h), fill=ink)
+    elif seed % 3 == 0:
         draw.rectangle((0,0,9,h),fill=accent)
     elif seed % 3 == 1:
         draw.line((18,10,w-cap-18,10),fill=accent,width=2)

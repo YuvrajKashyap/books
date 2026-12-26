@@ -382,6 +382,18 @@
     "source": "https://openlibrary.org/works/OL27915564W",
     "spine": "/bindings/0ca67e648bf8ada0.webp"
   },
+  "Caesar and Christ|Will Durant": {
+    "cloth": "#d44233",
+    "depth": 48,
+    "edition": "https://www.simonandschuster.com/books/Caesar-and-Christ/Will-Durant/The-Story-of-Civilization/9781451647600",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647600-55fb30f082.webp",
+    "heightScale": 1.0,
+    "pages": 752,
+    "small": "/shelf-covers/9781451647600-55fb30f082.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647600/caesar-and-christ-9781451647600_xlg.jpg",
+    "spine": "/bindings/35175c6445ff884c.webp"
+  },
   "Can’t Hurt Me|David Goggins": {
     "cloth": "#99772e",
     "depth": 32,
@@ -1352,6 +1364,18 @@
     "source": "https://openlibrary.org/works/OL20235380W",
     "spine": "/bindings/58e8f26884732ecb.webp"
   },
+  "Our Oriental Heritage|Will Durant": {
+    "cloth": "#fef898",
+    "depth": 62,
+    "edition": "https://www.simonandschuster.com/books/Our-Oriental-Heritage/Will-Durant/The-Story-of-Civilization/9781451646689",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451646689-0f4247f896.webp",
+    "heightScale": 1.0,
+    "pages": 1049,
+    "small": "/shelf-covers/9781451646689-0f4247f896.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451646689/our-oriental-heritage-9781451646689_xlg.jpg",
+    "spine": "/bindings/498b4b1caf0f119d.webp"
+  },
   "Outliers|Malcolm Gladwell": {
     "cloth": "#e7e7e7",
     "depth": 33,
@@ -1601,6 +1625,18 @@
     "source": "https://openlibrary.org/works/OL19671174W",
     "spine": "/bindings/ec4aa2ac05869c0e.webp"
   },
+  "Rousseau and Revolution|Will & Ariel Durant": {
+    "cloth": "#67dddf",
+    "depth": 62,
+    "edition": "https://www.simonandschuster.com/books/Rousseau-and-Revolution/Will-Durant/The-Story-of-Civilization/9781451647679",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647679-e624d4a882.webp",
+    "heightScale": 1.0,
+    "pages": 1093,
+    "small": "/shelf-covers/9781451647679-e624d4a882.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647679/rousseau-and-revolution-9781451647679_xlg.jpg",
+    "spine": "/bindings/fb19bb9b2e3cbca6.webp"
+  },
   "Sapiens|Yuval Noah Harari": {
     "cloth": "#f3eded",
     "depth": 23,
@@ -1796,6 +1832,66 @@
     "small": "/shelf-covers/5afbfa58d5ed14f8.webp",
     "source": "https://openlibrary.org/works/OL2722133W",
     "spine": "/bindings/965712fff6ef4212.webp"
+  },
+  "The Age of Faith|Will Durant": {
+    "cloth": "#ffb866",
+    "depth": 62,
+    "edition": "https://www.simonandschuster.com/books/The-Age-of-Faith/Will-Durant/The-Story-of-Civilization/9781451647617",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647617-f8784ed60f.webp",
+    "heightScale": 1.0,
+    "pages": 1195,
+    "small": "/shelf-covers/9781451647617-f8784ed60f.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647617/the-age-of-faith-9781451647617_xlg.jpg",
+    "spine": "/bindings/c76e522d4bce2b5e.webp"
+  },
+  "The Age of Louis XIV|Will & Ariel Durant": {
+    "cloth": "#fea390",
+    "depth": 51,
+    "edition": "https://www.simonandschuster.com/books/The-Age-of-Louis-XIV/Will-Durant/The-Story-of-Civilization/9781451647655",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647655-cb7beb125a.webp",
+    "heightScale": 1.0,
+    "pages": 803,
+    "small": "/shelf-covers/9781451647655-cb7beb125a.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647655/the-age-of-louis-xiv-9781451647655_xlg.jpg",
+    "spine": "/bindings/241271d1822cb809.webp"
+  },
+  "The Age of Napoleon|Will & Ariel Durant": {
+    "cloth": "#a399be",
+    "depth": 55,
+    "edition": "https://www.simonandschuster.com/books/The-Age-of-Napoleon/Will-Durant/The-Story-of-Civilization/9781451647686",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647686-1559dd0387.webp",
+    "heightScale": 1.0,
+    "pages": 872,
+    "small": "/shelf-covers/9781451647686-1559dd0387.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647686/the-age-of-napoleon-9781451647686_xlg.jpg",
+    "spine": "/bindings/5d304504f555f0a3.webp"
+  },
+  "The Age of Reason Begins|Will & Ariel Durant": {
+    "cloth": "#7f9ca4",
+    "depth": 47,
+    "edition": "https://www.simonandschuster.com/books/The-Age-of-Reason-Begins/Will-Durant/The-Story-of-Civilization/9781451647648",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647648-dabd3399e2.webp",
+    "heightScale": 1.0,
+    "pages": 731,
+    "small": "/shelf-covers/9781451647648-dabd3399e2.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647648/the-age-of-reason-begins-9781451647648_xlg.jpg",
+    "spine": "/bindings/0c601238daccc21f.webp"
+  },
+  "The Age of Voltaire|Will & Ariel Durant": {
+    "cloth": "#819288",
+    "depth": 51,
+    "edition": "https://www.simonandschuster.com/books/The-Age-of-Voltaire/Will-Durant/The-Story-of-Civilization/9781451647662",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647662-144dbf26a1.webp",
+    "heightScale": 1.0,
+    "pages": 799,
+    "small": "/shelf-covers/9781451647662-144dbf26a1.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647662/the-age-of-voltaire-9781451647662_xlg.jpg",
+    "spine": "/bindings/48b25e4ebd5ad9dc.webp"
   },
   "The Alchemist|Paulo Coelho": {
     "cloth": "#9c8668",
@@ -2068,6 +2164,29 @@
     "source": "https://openlibrary.org/works/OL16086010W",
     "spine": "/bindings/d0df597d8de3b2a6.webp"
   },
+  "The Lessons of History|Will & Ariel Durant": {
+    "cloth": "#171718",
+    "depth": 12,
+    "edition": "https://www.simonandschuster.com/books/The-Lessons-of-History/Will-Durant/9781439149959",
+    "file": "/jackets/9781439149959-800f5d2413.webp",
+    "heightScale": 0.89,
+    "pages": 128,
+    "small": "/shelf-covers/9781439149959-800f5d2413.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781439149959/the-lessons-of-history-9781439149959_xlg.jpg",
+    "spine": "/bindings/1f342b04f53306a2.webp"
+  },
+  "The Life of Greece|Will Durant": {
+    "cloth": "#cef4fe",
+    "depth": 48,
+    "edition": "https://www.simonandschuster.com/books/The-Life-of-Greece/Will-Durant/The-Story-of-Civilization/9781451647587",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647587-380eadbdf4.webp",
+    "heightScale": 1.0,
+    "pages": 756,
+    "small": "/shelf-covers/9781451647587-380eadbdf4.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781451647587/life-of-greece-9781451647587_lg.jpg",
+    "spine": "/bindings/851b934578383718.webp"
+  },
   "The Little Book That Beats the Market|Joel Greenblatt": {
     "cloth": "#312e5f",
     "depth": 26,
@@ -2199,6 +2318,30 @@
     "small": "/shelf-covers/9780356521640-12ad317bd7.webp",
     "source": "https://cdn.shopify.com/s/files/1/0595/2081/1186/products/9780356521640-original.jpg?v=1763466011",
     "spine": "/bindings/a3f2ed1f9cb1da4e.webp"
+  },
+  "The Reformation|Will Durant": {
+    "cloth": "#81e0c0",
+    "depth": 62,
+    "edition": "https://www.simonandschuster.com/books/The-Reformation/Will-Durant/The-Story-of-Civilization/9781451647631",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647631-45d1542e3d.webp",
+    "heightScale": 1.0,
+    "pages": 1027,
+    "small": "/shelf-covers/9781451647631-45d1542e3d.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647631/the-reformation-9781451647631_xlg.jpg",
+    "spine": "/bindings/545ce2aeab5d9e35.webp"
+  },
+  "The Renaissance|Will Durant": {
+    "cloth": "#ddb2bc",
+    "depth": 49,
+    "edition": "https://www.simonandschuster.com/books/The-Renaissance/Will-Durant/The-Story-of-Civilization/9781451647624",
+    "editionLabel": "ebook edition",
+    "file": "/jackets/9781451647624-445e33e183.webp",
+    "heightScale": 1.0,
+    "pages": 777,
+    "small": "/shelf-covers/9781451647624-445e33e183.webp",
+    "source": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781451647624/the-renaissance-9781451647624_xlg.jpg",
+    "spine": "/bindings/2a60ea004aa1f09a.webp"
   },
   "The Replaceable Founder|Ari Meisel": {
     "cloth": "#d36668",
