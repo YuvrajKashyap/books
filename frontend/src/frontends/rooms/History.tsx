@@ -189,10 +189,10 @@ function Frame({
           <small>
             {shortFocus(book.focus)}
             {book.finished && (
-              <>
+              <span className="frame-date">
                 {" · "}
                 <time dateTime={book.finished}>{longDate(book.finished)}</time>
-              </>
+              </span>
             )}
           </small>
           <Stars value={book.rating} />
