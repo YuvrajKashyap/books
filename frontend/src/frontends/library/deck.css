@@ -499,7 +499,9 @@
   animation-delay: 0.18s;
 }
 
-/* Narrower windows: drop words before dropping controls. */
+/* Narrower windows: drop words before dropping controls. Only the search
+   box can shrink, so each step starts while the widest bar (a room with a
+   stepper) still fits with the search at its minimum. */
 @media (max-width: 1580px) {
   .fx-deck-layout button span {
     display: none;
@@ -513,7 +515,7 @@
     width: 240px;
   }
 }
-@media (max-width: 1320px) {
+@media (max-width: 1420px) {
   .fx-deck-rooms button:not([aria-pressed="true"]) span {
     display: none;
   }
@@ -524,7 +526,7 @@
     right: 90px;
   }
 }
-@media (max-width: 1060px) {
+@media (max-width: 1170px) {
   .fx-deck-search {
     width: 150px;
   }
@@ -542,9 +544,9 @@
     right: 8px;
   }
 }
-/* At about 1024 a room's own instrument (the rotunda's stepper is the
-   widest) would push the key off the bar, so the last words go here. */
-@media (max-width: 1120px) {
+/* A room's own instrument (the rotunda's stepper is the widest) would push
+   the key off the bar, so the last words go here. */
+@media (max-width: 1230px) {
   .fx-deck-rooms button span {
     display: none;
   }
@@ -552,7 +554,7 @@
     display: none;
   }
 }
-@media (max-width: 940px) {
+@media (max-width: 1100px) {
   .fx-deck-cats button em {
     display: none;
   }
@@ -593,4 +595,20 @@
   gap: 5px;
   padding-inline: 6px;
   white-space: nowrap;
+}
+/* Signed in, the key carries its name. Other words make room for it first,
+   and it goes back to a plain key once they are all gone. */
+@media (max-width: 1500px) {
+  .fx-deck:has(.fx-deck-owner span) .fx-deck-sort span,
+  .fx-deck:has(.fx-deck-owner span)
+    .fx-deck-rooms
+    button:not([aria-pressed="true"])
+    span {
+    display: none;
+  }
+}
+@media (max-width: 1300px) {
+  .fx-deck-owner span {
+    display: none;
+  }
 }
