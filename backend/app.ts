@@ -1,5 +1,6 @@
 import { ownerLogin } from "./login.js";
 import { movedPositions } from "./reorder.js";
+import { changedFields } from "./changes.js";
 import { publicBookKey } from "../shared/public-book-key.js";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
@@ -164,12 +165,7 @@ app.post("/api/command", async (c) => {
           timeZone: "America/Chicago",
         });
       }
-      const changes = old
-        ? Object.keys(b).filter(
-            (k) =>
-              String(old[k] ?? "") !== String(b[k as keyof typeof b] ?? ""),
-          )
-        : [];
+      const changes = old ? changedFields(old, b) : [];
       const event = !old
         ? "Added to " + b.status
         : old.status !== b.status

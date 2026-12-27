@@ -23,7 +23,7 @@
     "@hono/node-server": "2.1.9",
     "@supabase/supabase-js": "2.119.2",
     "@tanstack/react-table": "8.21.3",
-    "hono": "4.13.19",
+    "hono": "4.13.28",
     "lucide-react": "1.76.0",
     "postgres": "4.1.1",
     "react": "19.3.1",
