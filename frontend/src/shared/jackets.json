@@ -1148,17 +1148,6 @@
     "source": "https://openlibrary.org/works/OL2003465W",
     "spine": "/bindings/1004fa2b6b29d312.webp"
   },
-  "Mindset|Carol S. Dweck": {
-    "cloth": "#b8b8b8",
-    "depth": 33,
-    "edition": "https://openlibrary.org/books/OL30135388M",
-    "file": "/jackets/3faf5e591c198501.webp",
-    "heightScale": 0.995,
-    "pages": 277,
-    "small": "/shelf-covers/4088667e041f6347.webp",
-    "source": "https://openlibrary.org/works/OL2003465W",
-    "spine": "/bindings/acc8a5080516a6d4.webp"
-  },
   "Mini Habits|Stephen Guise": {
     "cloth": "#a2ad53",
     "depth": 28,
@@ -2353,17 +2342,6 @@
     "small": "/shelf-covers/ca2dfe5eedd5a8e5.webp",
     "source": "https://images-na.ssl-images-amazon.com/images/P/1726441857.01.L.jpg",
     "spine": "/bindings/d3ceca525ff42b7c.webp"
-  },
-  "The Replaceable Founder|Ari Weinzweig": {
-    "cloth": "#d36669",
-    "depth": 22,
-    "edition": "https://openlibrary.org/books/OL37017462M",
-    "file": "/jackets/59ce2384d9d7556c.webp",
-    "heightScale": 0.983,
-    "pages": 109,
-    "small": "/shelf-covers/ca2dfe5eedd5a8e5.webp",
-    "source": "https://images-na.ssl-images-amazon.com/images/P/1726441857.01.L.jpg",
-    "spine": "/bindings/59239128b5817210.webp"
   },
   "The Richest Man in Babylon|George S. Clason": {
     "cloth": "#90826b",
