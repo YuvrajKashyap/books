@@ -502,7 +502,7 @@
 /* Narrower windows: drop words before dropping controls. Only the search
    box can shrink, so each step starts while the widest bar (a room with a
    stepper) still fits with the search at its minimum. */
-@media (max-width: 1580px) {
+@media (max-width: 1600px) {
   .fx-deck-layout button span {
     display: none;
   }
@@ -560,7 +560,7 @@
   }
   .fx-deck-search {
     width: 118px;
-    min-width: 110px;
+    min-width: 100px;
   }
   .fx-deck-search:focus-within {
     width: 150px;
