@@ -1391,13 +1391,14 @@
 }
 @media (max-width: 760px) {
   .fx-rooms .room {
+    grid-template-columns: minmax(0, 1fr);
     gap: 44px;
   }
   .fx-rooms .desk {
     min-height: 0;
   }
   .fx-rooms .desk-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
   /* The book, its title and Continue all fit above the fold. */
@@ -1435,7 +1436,6 @@
     font-size: 16px;
   }
   .fx-rooms .desk-words > .row {
-    flex-wrap: nowrap;
     margin-top: 8px;
   }
   .fx-rooms .desk-words > .row .btn-big {
@@ -1845,3 +1845,4 @@
 .fx-rooms .room-progress, .fx-rooms .room-finished li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 12px; }
 .fx-rooms .room-progress input { width: 5em; padding: 6px; font: inherit; }
 .fx-rooms .room-finished { list-style: none; padding: 0; }
+.fx-rooms .room-finished .btn { max-width: 100%; white-space: normal; text-align: left; }
